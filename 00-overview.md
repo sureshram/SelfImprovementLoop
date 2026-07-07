@@ -2,7 +2,7 @@
 
 > **Thesis.** Raw model intelligence is no longer the binding constraint on production agents — *the harness is*. The same model, wrapped in a better loop, can move from average to top-tier; and an 8B model behind disciplined guardrails has been driven from 53% to 99% on agentic workflows. The platform we describe here is the engineering around the model that makes long-horizon autonomy reliable, observable, and continuously improving.
 
-Related: [Research Foundations](01-research-foundations.md) · [Reference Architecture](07-reference-architecture.md)
+Related: [Research Foundations](01-research-foundations.md) · [Reference Architecture](08-reference-architecture.md)
 
 ---
 
@@ -56,23 +56,23 @@ flowchart TB
 
 | Pillar | Owns | Core question | Doc |
 |--------|------|---------------|-----|
-| ① Agent harness | The loop, tool dispatch, context assembly, primitives | *How does one agent think and act, turn by turn?* | [02](02-agent-harness.md) |
-| ② Orchestration | Memory, state, multi-agent topologies, decomposition | *How do we scale beyond one agent / one context window?* | [03](03-orchestration.md) |
-| ③ Guardrails & reliability | Checkpoints, provenance, recovery, policy | *How does it survive failures and bad model behavior?* | [04](04-guardrails-reliability.md) |
-| ④ Extension layer | MCP, sandboxes, onboarding new capabilities | *How fast can we give it a new tool, safely?* | [05](05-extension-layer.md) |
-| ⑤ Eval & observability | Traces, evals, regression gates | *How do we know if it's good, and getting better?* | [06](06-evaluation-observability.md) |
+| ① Agent harness | The loop, tool dispatch, context assembly, primitives | *How does one agent think and act, turn by turn?* | [03](03-agent-harness.md) |
+| ② Orchestration | Memory, state, multi-agent topologies, decomposition | *How do we scale beyond one agent / one context window?* | [04](04-orchestration.md) |
+| ③ Guardrails & reliability | Checkpoints, provenance, recovery, policy | *How does it survive failures and bad model behavior?* | [05](05-guardrails-reliability.md) |
+| ④ Extension layer | MCP, sandboxes, onboarding new capabilities | *How fast can we give it a new tool, safely?* | [06](06-extension-layer.md) |
+| ⑤ Eval & observability | Traces, evals, regression gates | *How do we know if it's good, and getting better?* | [07](07-evaluation-observability.md) |
 
 ## 3. Design tenets
 
 These recur across every pillar; they are the platform's opinions.
 
-1. **The model is a stateless reasoner; the harness is the system.** Keep capability in the runtime, not baked into prompts you cannot version or test. ([02](02-agent-harness.md))
-2. **Context is the scarce resource, not compute.** Performance degrades measurably as context grows ("context rot"); curate what enters the window every turn. Treat tokens as budget. ([01](01-research-foundations.md), [02](02-agent-harness.md))
-3. **Design the loop, not the prompt.** Reliability comes from structured control flow (Plan → Execute → Verify) and recovery, not from a cleverer system prompt. ([01](01-research-foundations.md), [02](02-agent-harness.md))
-4. **Everything is checkpointed and replayable.** Long-horizon work must survive crashes, context exhaustion, and bad turns by resuming from durable state. ([03](03-orchestration.md), [04](04-guardrails-reliability.md))
-5. **Capabilities arrive through one fabric.** New tools/APIs/environments come online via a single typed, sandboxed extension layer (MCP), so onboarding is fast and uniformly governed. ([05](05-extension-layer.md))
-6. **If it isn't evaluated, it doesn't exist.** Every behavior is traced; every change passes offline evals + LLM-judge regression suites + production sampling before it ships. ([06](06-evaluation-observability.md))
-7. **Close the loop.** Observability → eval regressions → improvements to loop/prompt/tools is the *self-improvement flywheel*; automate as much of it as safety allows. ([07](07-reference-architecture.md))
+1. **The model is a stateless reasoner; the harness is the system.** Keep capability in the runtime, not baked into prompts you cannot version or test. ([03](03-agent-harness.md))
+2. **Context is the scarce resource, not compute.** Performance degrades measurably as context grows ("context rot"); curate what enters the window every turn. Treat tokens as budget. ([01](01-research-foundations.md), [03](03-agent-harness.md))
+3. **Design the loop, not the prompt.** Reliability comes from structured control flow (Plan → Execute → Verify) and recovery, not from a cleverer system prompt. ([01](01-research-foundations.md), [03](03-agent-harness.md))
+4. **Everything is checkpointed and replayable.** Long-horizon work must survive crashes, context exhaustion, and bad turns by resuming from durable state. ([04](04-orchestration.md), [05](05-guardrails-reliability.md))
+5. **Capabilities arrive through one fabric.** New tools/APIs/environments come online via a single typed, sandboxed extension layer (MCP), so onboarding is fast and uniformly governed. ([06](06-extension-layer.md))
+6. **If it isn't evaluated, it doesn't exist.** Every behavior is traced; every change passes offline evals + LLM-judge regression suites + production sampling before it ships. ([07](07-evaluation-observability.md))
+7. **Close the loop.** Observability → eval regressions → improvements to loop/prompt/tools is the *self-improvement flywheel*; automate as much of it as safety allows. ([08](08-reference-architecture.md))
 
 ## 4. The reliability gap (why this is hard)
 
@@ -80,4 +80,4 @@ As of 2026, frontier agents score in the **mid-70s on SWE-bench Verified** but o
 
 ## 5. How to navigate
 
-Start with [Research Foundations](01-research-foundations.md) for the conceptual spine (RSI · loop · context engineering), then read the pillars [02](02-agent-harness.md)–[06](06-evaluation-observability.md) in any order, and finish with the [Reference Architecture](07-reference-architecture.md) which ties them into one blueprint and the self-improvement flywheel. The [Benchmarks Appendix](08-benchmarks-appendix.md) and [Bibliography](09-bibliography.md) are reference material.
+Start with [Research Foundations](01-research-foundations.md) for the conceptual spine (RSI · loop · context engineering), then read the pillars [03](03-agent-harness.md)–[07](07-evaluation-observability.md) in any order, and finish with the [Reference Architecture](08-reference-architecture.md) which ties them into one blueprint and the self-improvement flywheel. The [Benchmarks Appendix](09-benchmarks-appendix.md) and [Bibliography](10-bibliography.md) are reference material.

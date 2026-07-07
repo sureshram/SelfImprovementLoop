@@ -28,14 +28,15 @@ python3 -m http.server 8000
 |---|----------|---------------|
 | 00 | [Overview](00-overview.md) | The reliability thesis, the 5-pillar platform, design tenets, system-context diagram |
 | 01 | [Research Foundations](01-research-foundations.md) | Recursive self-improvement · loop engineering · context engineering |
-| 02 | [Agent Harness](02-agent-harness.md) | Agent loop, tools, prompt scaffolding, execution env, capability primitives |
-| 03 | [Orchestration](03-orchestration.md) | Memory, state, multi-agent coordination, task decomposition |
-| 04 | [Guardrails & Reliability](04-guardrails-reliability.md) | Reliability science, failure modes, layered guardrails, recovery |
-| 05 | [Extension Layer](05-extension-layer.md) | MCP, code-execution-with-MCP, capability onboarding, sandboxing |
-| 06 | [Evaluation & Observability](06-evaluation-observability.md) | Three-tier evals, OTel tracing, regression detection |
-| 07 | [Reference Architecture](07-reference-architecture.md) | End-to-end platform blueprint, sequence + deployment views, the flywheel |
-| 08 | [Benchmarks Appendix](08-benchmarks-appendix.md) | Benchmark landscape table + how to use each signal |
-| 09 | [Bibliography](09-bibliography.md) | All sources, grouped, with annotations |
+| 02 | [RAG Systems](02-rag-systems.md) | Retrieval-augmented generation: what/why/how, risks & mitigations, tools, industry landscape |
+| 03 | [Agent Harness](03-agent-harness.md) | Agent loop, tools, prompt scaffolding, execution env, capability primitives |
+| 04 | [Orchestration](04-orchestration.md) | Memory, state, multi-agent coordination, task decomposition |
+| 05 | [Guardrails & Reliability](05-guardrails-reliability.md) | Reliability science, failure modes, layered guardrails, recovery |
+| 06 | [Extension Layer](06-extension-layer.md) | MCP, code-execution-with-MCP, capability onboarding, sandboxing |
+| 07 | [Evaluation & Observability](07-evaluation-observability.md) | Three-tier evals, OTel tracing, regression detection |
+| 08 | [Reference Architecture](08-reference-architecture.md) | End-to-end platform blueprint, sequence + deployment views, the flywheel |
+| 09 | [Benchmarks Appendix](09-benchmarks-appendix.md) | Benchmark landscape table + how to use each signal |
+| 10 | [Bibliography](10-bibliography.md) | All sources, grouped, with annotations |
 
 ## The five pillars at a glance
 
@@ -45,4 +46,4 @@ python3 -m http.server 8000
 4. **Extension layer** — the fast path to bring new tools, APIs, and environments online (MCP + sandboxes).
 5. **Evaluation & observability** — measure agent behavior, catch regressions, iterate quickly.
 
-> **Provenance & scope.** Every non-obvious claim links to a source in the document and in [09-bibliography](09-bibliography.md). Nothing here is sent to external services — it is a local set of files.
+> **Provenance & scope.** Every non-obvious claim links to a source in the document and in [10-bibliography](10-bibliography.md). Nothing here is sent to external services — it is a local set of files.

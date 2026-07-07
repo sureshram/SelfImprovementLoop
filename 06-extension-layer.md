@@ -1,8 +1,8 @@
-# 05 · Extension Layer — Bringing New Capabilities Online, Fast and Safely
+# 06 · Extension Layer — Bringing New Capabilities Online, Fast and Safely
 
 > **Pillar ④.** The value of an agent is bounded by what it can *do* in the world. The extension layer is the fabric between the model and external tools, APIs, and environments — and the metric that matters is **time-to-new-capability**: how fast (and how safely) can you give the agent a new tool? In 2026 the answer is built on **MCP (Model Context Protocol)** plus **sandboxed execution**.
 
-Related: [Agent Harness](02-agent-harness.md) · [Guardrails & Reliability](04-guardrails-reliability.md) · [Orchestration](03-orchestration.md)
+Related: [Agent Harness](03-agent-harness.md) · [Guardrails & Reliability](05-guardrails-reliability.md) · [Orchestration](04-orchestration.md) · [RAG Systems](02-rag-systems.md)
 
 ---
 
@@ -45,7 +45,7 @@ flowchart TB
     end
 ```
 
-Wins: fewer tokens, fewer round-trips, data-heavy intermediate steps stay *out* of the window, and complex control flow (loops, conditionals over results) runs as code instead of as expensive model turns. This is also why `exec` is a core primitive ([02 §3](02-agent-harness.md)).
+Wins: fewer tokens, fewer round-trips, data-heavy intermediate steps stay *out* of the window, and complex control flow (loops, conditionals over results) runs as code instead of as expensive model turns. This is also why `exec` is a core primitive ([03 §3](03-agent-harness.md)).
 
 ## 3. Capability onboarding pipeline
 
@@ -65,9 +65,9 @@ flowchart LR
 1. **Define** the capability and its risk profile.
 2. **Wrap** it as an MCP server with typed tools/resources — the uniform interface.
 3. **Sandbox & scope** it with least-privilege credentials and resource limits ([§4](#4-sandboxing--isolation)).
-4. **Evaluate** it: does the agent use it correctly? unit + integration evals ([06](06-evaluation-observability.md)).
+4. **Evaluate** it: does the agent use it correctly? unit + integration evals ([07](07-evaluation-observability.md)).
 5. **Register** it in a catalog so it's discoverable (heading toward MCP Server Cards).
-6. **Expose selectively** — the harness shows each agent only the tools relevant to its current task ([02 §4](02-agent-harness.md)), keeping context lean.
+6. **Expose selectively** — the harness shows each agent only the tools relevant to its current task ([03 §4](03-agent-harness.md)), keeping context lean.
 
 The uniformity is the point: every capability arrives through the *same* fabric, so it inherits the *same* governance (sandboxing, eval gates, observability) for free.
 
@@ -95,7 +95,7 @@ flowchart TB
     L1-->L2-->L3-->L4-->L5
 ```
 
-Principles (OWASP-aligned, least privilege): scoped credentials per capability; no shared blast radius between tools; egress allow-lists; every action traced for provenance ([04 §2.1](04-guardrails-reliability.md)). MCP Apps' sandboxed-iframe model and the spec's authorization hardening push this into the protocol itself.
+Principles (OWASP-aligned, least privilege): scoped credentials per capability; no shared blast radius between tools; egress allow-lists; every action traced for provenance ([05 §2.1](05-guardrails-reliability.md)). MCP Apps' sandboxed-iframe model and the spec's authorization hardening push this into the protocol itself.
 
 ## 5. Extension-layer design checklist
 
@@ -103,8 +103,8 @@ Principles (OWASP-aligned, least privilege): scoped credentials per capability; 
 - [ ] Data-heavy / multi-step tool use goes through **code execution with MCP**, not dozens of injected schemas.
 - [ ] Onboarding follows the **define → wrap → sandbox → eval → register → expose** pipeline.
 - [ ] Every extension runs under **least-privilege credentials** and **sandboxed isolation** (Docker/gVisor + resource limits + egress allow-list).
-- [ ] Tools are **selectively exposed** per task to keep context lean ([02](02-agent-harness.md)).
+- [ ] Tools are **selectively exposed** per task to keep context lean ([03](03-agent-harness.md)).
 - [ ] Capabilities are **discoverable via a catalog** (toward MCP Server Cards / A2A).
-- [ ] Every extension action is **traced** for semantic + procedural provenance ([04](04-guardrails-reliability.md), [06](06-evaluation-observability.md)).
+- [ ] Every extension action is **traced** for semantic + procedural provenance ([05](05-guardrails-reliability.md), [07](07-evaluation-observability.md)).
 
-→ Continue to [Evaluation & Observability](06-evaluation-observability.md).
+→ Continue to [Evaluation & Observability](07-evaluation-observability.md).

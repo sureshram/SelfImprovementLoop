@@ -1,8 +1,8 @@
-# 03 · Orchestration — Scaling Beyond One Agent and One Window
+# 04 · Orchestration — Scaling Beyond One Agent and One Window
 
 > **Pillar ②.** A single agent in a single context window hits two walls: the window fills, and one reasoner can't parallelize. Orchestration breaks both — with **memory** (state that outlives the window), **state management** (durable, recoverable execution), **multi-agent coordination** (many agents, divided labor), and **task decomposition** (splitting work into sub-tasks). This is how the platform scales *horizontally*.
 
-Related: [Agent Harness](02-agent-harness.md) · [Guardrails & Reliability](04-guardrails-reliability.md) · [Research Foundations](01-research-foundations.md)
+Related: [Agent Harness](03-agent-harness.md) · [Guardrails & Reliability](05-guardrails-reliability.md) · [Research Foundations](01-research-foundations.md) · [RAG Systems](02-rag-systems.md)
 
 ---
 
@@ -48,7 +48,7 @@ Long-horizon work must be **durable and recoverable**. The three dominant models
 - **Event-sourced** (e.g., CrewAI Flows) — record the stream of events; reconstruct state by replay. Strong audit trail.
 - **Ephemeral** — no durable state; cheapest, but useless for long horizons.
 
-The platform mandates **checkpointed or event-sourced** state for any task longer than a single turn, so recovery ([04](04-guardrails-reliability.md)) resumes rather than restarts.
+The platform mandates **checkpointed or event-sourced** state for any task longer than a single turn, so recovery ([05](05-guardrails-reliability.md)) resumes rather than restarts.
 
 ```mermaid
 sequenceDiagram
@@ -102,7 +102,7 @@ Anthropic's Research system uses **orchestrator–worker**: a lead agent (Opus) 
 
 ### 3.3 Coordination failures dominate
 
-Across 1,600+ annotated traces from seven frameworks, **inter-agent coordination failures (~37%)** and **specification failures (~42%)** were the leading causes — **79% of failures are not infrastructure problems** ([04 §2](04-guardrails-reliability.md)). Multi-agent is not free: more agents means more coordination surface to get wrong. Add agents only when parallelism or context isolation clearly pays for the coordination cost.
+Across 1,600+ annotated traces from seven frameworks, **inter-agent coordination failures (~37%)** and **specification failures (~42%)** were the leading causes — **79% of failures are not infrastructure problems** ([05 §2](05-guardrails-reliability.md)). Multi-agent is not free: more agents means more coordination surface to get wrong. Add agents only when parallelism or context isolation clearly pays for the coordination cost.
 
 ## 4. Task decomposition
 
@@ -119,7 +119,7 @@ flowchart TB
     Synth --> R["Result"]
 ```
 
-**AOrchestra** ([arXiv 2602.03786](https://arxiv.org/pdf/2602.03786)) automates *sub-agent creation* for orchestration — generating the right specialized agents for a decomposition rather than hand-authoring them. This is where orchestration meets RSI ([01 §1](01-research-foundations.md)): the system improves not just its prompts but the *shape of its own agent team*. Keep it bounded by evaluation ([06](06-evaluation-observability.md)).
+**AOrchestra** ([arXiv 2602.03786](https://arxiv.org/pdf/2602.03786)) automates *sub-agent creation* for orchestration — generating the right specialized agents for a decomposition rather than hand-authoring them. This is where orchestration meets RSI ([01 §1](01-research-foundations.md)): the system improves not just its prompts but the *shape of its own agent team*. Keep it bounded by evaluation ([07](07-evaluation-observability.md)).
 
 ## 5. Orchestration design checklist
 
@@ -129,6 +129,6 @@ flowchart TB
 - [ ] Topology is chosen deliberately; **add agents only when parallelism/isolation pays for coordination cost**.
 - [ ] Every sub-agent has an explicit **contract** `{objective, output_format, tools, boundaries}`.
 - [ ] Sub-agents run in **isolated context windows**, returning distilled results.
-- [ ] Decomposition output is **observable and evaluated** ([06](06-evaluation-observability.md)).
+- [ ] Decomposition output is **observable and evaluated** ([07](07-evaluation-observability.md)).
 
-→ Continue to [Guardrails & Reliability](04-guardrails-reliability.md).
+→ Continue to [Guardrails & Reliability](05-guardrails-reliability.md).

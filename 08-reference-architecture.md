@@ -1,6 +1,6 @@
-# 07 · Reference Architecture — The Whole Platform, and the Flywheel
+# 08 · Reference Architecture — The Whole Platform, and the Flywheel
 
-> This is the synthesis: the five pillars assembled into one platform, an end-to-end trace of a long-horizon task moving through it, the **self-improvement flywheel** that makes the system get better over time, and a build-order roadmap. Read [00](00-overview.md)–[06](06-evaluation-observability.md) first; this ties them together.
+> This is the synthesis: the five pillars assembled into one platform, an end-to-end trace of a long-horizon task moving through it, the **self-improvement flywheel** that makes the system get better over time, and a build-order roadmap. Read [00](00-overview.md)–[07](07-evaluation-observability.md) first; this ties them together.
 
 Related: every prior doc. This is the capstone.
 
@@ -115,7 +115,7 @@ sequenceDiagram
     Note over T: every span traced → evals → regression gate
 ```
 
-Note how each pillar earns its place: without the **input guardrail** the task is under-specified (the #1 failure mode, [04 §1.2](04-guardrails-reliability.md)); without **checkpoints** a crash restarts from zero; without **sub-agent contracts** the orchestrator sprawls; without **compaction** the window rots; without **provenance** you can't trust the output; without **traces** none of it is measurable.
+Note how each pillar earns its place: without the **input guardrail** the task is under-specified (the #1 failure mode, [05 §1.2](05-guardrails-reliability.md)); without **checkpoints** a crash restarts from zero; without **sub-agent contracts** the orchestrator sprawls; without **compaction** the window rots; without **provenance** you can't trust the output; without **traces** none of it is measurable.
 
 ## 3. The self-improvement flywheel
 
@@ -123,11 +123,11 @@ The platform's reason for being: it improves itself over time, **bounded by the 
 
 ```mermaid
 flowchart LR
-    Run["Agents run<br/>(production + evals)"] --> Obs["Observe<br/>(traces, [06])"]
+    Run["Agents run<br/>(production + evals)"] --> Obs["Observe<br/>(traces, [07])"]
     Obs --> Detect["Detect regressions /<br/>failure modes / drift"]
     Detect --> Propose["Propose improvement<br/>loop · prompt · tool · memory<br/>(human OR RSI proposer [01])"]
-    Propose --> Gate{"Regression gate<br/>[06] — same gate for<br/>human & machine"}
-    Gate -->|pass| Promote["Promote<br/>(version, deploy,<br/>compile if stable [04])"]
+    Propose --> Gate{"Regression gate<br/>[07] — same gate for<br/>human & machine"}
+    Gate -->|pass| Promote["Promote<br/>(version, deploy,<br/>compile if stable [05])"]
     Gate -->|fail| Propose
     Promote --> Run
     classDef hot fill:#fee,stroke:#c66;
@@ -138,7 +138,7 @@ This is RSI ([01 §1](01-research-foundations.md)) made operational and safe:
 
 - **What can improve automatically (low risk):** contexts/playbooks (ACE-style procedural memory, [01 §1.2](01-research-foundations.md)), prompt scaffolding, tool selection, sub-agent contracts, decomposition strategies.
 - **What stays human-gated (high risk):** core safety/policy logic, irreversible-action permissions, the eval gate itself.
-- **The invariant:** *every* change — whether a human edited a prompt or an RSI proposer rewrote a playbook — passes the **same regression gate** ([06 §3](06-evaluation-observability.md)) before promotion. The Darwin-Gödel archive pattern ([01 §1.2](01-research-foundations.md)) is a natural fit: keep an archive of agent/playbook variants, evolve openly, promote only gate-passers.
+- **The invariant:** *every* change — whether a human edited a prompt or an RSI proposer rewrote a playbook — passes the **same regression gate** ([07 §3](07-evaluation-observability.md)) before promotion. The Darwin-Gödel archive pattern ([01 §1.2](01-research-foundations.md)) is a natural fit: keep an archive of agent/playbook variants, evolve openly, promote only gate-passers.
 
 ## 4. Key design decisions & trade-offs
 
@@ -146,10 +146,10 @@ This is RSI ([01 §1](01-research-foundations.md)) made operational and safe:
 |----------|--------|-----------|
 | Loop style | **PEV phase-gate** over raw ReAct | More structure/latency; far better observability & recovery |
 | State | **Checkpointed/event-sourced** | Storage + complexity; enables resume-not-restart |
-| Multi-agent | **Only when parallelism/isolation pays** | ~15× tokens ([03 §3.2](03-orchestration.md)); 90%+ gains when warranted |
+| Multi-agent | **Only when parallelism/isolation pays** | ~15× tokens ([04 §3.2](04-orchestration.md)); 90%+ gains when warranted |
 | Tool interface | **Code-execution-with-MCP** | Sandbox complexity; big token/latency savings |
 | Improvement | **Bounded RSI behind eval gate** | Slower than free self-modify; safe & regression-proof |
-| Stable workflows | **Compile to deterministic code** ([04 §4](04-guardrails-reliability.md)) | Less flexibility; maximal reliability where it counts |
+| Stable workflows | **Compile to deterministic code** ([05 §4](05-guardrails-reliability.md)) | Less flexibility; maximal reliability where it counts |
 | Instrumentation | **OTel GenAI conventions** | Upfront wiring; vendor-neutral, swappable backends |
 
 ## 5. Build-order roadmap
@@ -178,6 +178,6 @@ flowchart TB
     class STATE,MEMDB store;
 ```
 
-Horizontal scaling is **stateless agent workers over shared durable stores**: workers pull tasks, hydrate state from the checkpoint store, retrieve from the memory store, act through the MCP fleet inside sandbox pools, and emit traces. Because state lives outside the worker, any worker can resume any task after a crash — the operational expression of "checkpoint everything" ([03 §2](03-orchestration.md), [04 §3](04-guardrails-reliability.md)).
+Horizontal scaling is **stateless agent workers over shared durable stores**: workers pull tasks, hydrate state from the checkpoint store, retrieve from the memory store, act through the MCP fleet inside sandbox pools, and emit traces. Because state lives outside the worker, any worker can resume any task after a crash — the operational expression of "checkpoint everything" ([04 §2](04-orchestration.md), [05 §3](05-guardrails-reliability.md)).
 
-→ Reference material: [Benchmarks Appendix](08-benchmarks-appendix.md) · [Bibliography](09-bibliography.md).
+→ Reference material: [Benchmarks Appendix](09-benchmarks-appendix.md) · [Bibliography](10-bibliography.md).

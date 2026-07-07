@@ -2,7 +2,7 @@
 
 > Three intellectual currents define how 2025–2026 thinks about agents. **Recursive self-improvement (RSI)** asks whether an agent can rewrite *itself*. **Loop engineering** says reliability lives in the control flow, not the prompt. **Context engineering** says the context window is a managed resource, and its curation is the highest-leverage lever you have. The rest of this dossier is applied versions of these three ideas.
 
-Related: [Overview](00-overview.md) · [Agent Harness](02-agent-harness.md) · [Guardrails & Reliability](04-guardrails-reliability.md)
+Related: [Overview](00-overview.md) · [RAG Systems](02-rag-systems.md) · [Agent Harness](03-agent-harness.md) · [Guardrails & Reliability](05-guardrails-reliability.md)
 
 ---
 
@@ -30,7 +30,7 @@ flowchart LR
 
 ### 1.3 The platform takeaway
 
-RSI is **dangerous if uncontrolled and powerful if sandboxed**. The safe, productive form for a platform is *bounded* self-improvement: the agent proposes changes to its own **context/playbook, prompts, or tools**, those changes are **evaluated offline** ([06](06-evaluation-observability.md)), and only regression-passing changes are promoted. Self-modification of core safety logic stays human-gated. The flywheel in [07](07-reference-architecture.md) is exactly this loop, made operational.
+RSI is **dangerous if uncontrolled and powerful if sandboxed**. The safe, productive form for a platform is *bounded* self-improvement: the agent proposes changes to its own **context/playbook, prompts, or tools**, those changes are **evaluated offline** ([07](07-evaluation-observability.md)), and only regression-passing changes are promoted. Self-modification of core safety logic stays human-gated. The flywheel in [08](08-reference-architecture.md) is exactly this loop, made operational.
 
 ---
 
@@ -59,11 +59,11 @@ stateDiagram-v2
 
 ### 2.3 Long-horizon continuity: the Ralph Loop
 
-Long tasks fail in a characteristic way: the agent develops "context anxiety" near the window limit and tries to *exit prematurely*. The **Ralph Loop** pattern intercepts that exit, **reinjects the original intent into a clean context window**, and continues — preserving continuity even across network crashes or session suspension ([Reliability playbook](https://dev.to/monuminu/llm-agent-guardrails-the-engineering-playbook-for-taking-an-8b-local-model-from-53-to-99-on-18c)). This is loop engineering and context engineering meeting recovery ([04](04-guardrails-reliability.md)).
+Long tasks fail in a characteristic way: the agent develops "context anxiety" near the window limit and tries to *exit prematurely*. The **Ralph Loop** pattern intercepts that exit, **reinjects the original intent into a clean context window**, and continues — preserving continuity even across network crashes or session suspension ([Reliability playbook](https://dev.to/monuminu/llm-agent-guardrails-the-engineering-playbook-for-taking-an-8b-local-model-from-53-to-99-on-18c)). This is loop engineering and context engineering meeting recovery ([05](05-guardrails-reliability.md)).
 
 ### 2.4 The platform takeaway
 
-The harness ([02](02-agent-harness.md)) implements PEV as an explicit state machine, with every state transition checkpointed ([03](03-orchestration.md)) and traced ([06](06-evaluation-observability.md)). Reliability is a property of the *loop*, designed and tested, not hoped for.
+The harness ([03](03-agent-harness.md)) implements PEV as an explicit state machine, with every state transition checkpointed ([04](04-orchestration.md)) and traced ([07](07-evaluation-observability.md)). Reliability is a property of the *loop*, designed and tested, not hoped for.
 
 ---
 
@@ -78,14 +78,14 @@ Chroma's 2025 study of 18 frontier models found **performance degrades at every 
 Anthropic names three techniques for working across long horizons ([Anthropic — Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)):
 
 1. **Compaction** — when a conversation nears the window limit, summarize it and *reinitialize a fresh window* from the summary. Now a production API feature (`compact-2026-01-12`, working across Claude API / Bedrock / Vertex / Foundry with zero-data-retention support) ([Automatic context compaction cookbook](https://platform.claude.com/cookbook/tool-use-automatic-context-compaction)).
-2. **Structured note-taking** — the agent writes durable notes to an external store and reads them back, instead of relying on the window to hold everything. (This is the bridge to **memory**, [03](03-orchestration.md).)
-3. **Sub-agent context isolation** — spawn sub-agents with their own clean windows for sub-tasks, returning only distilled results to the parent. (The bridge to **multi-agent orchestration**, [03](03-orchestration.md).)
+2. **Structured note-taking** — the agent writes durable notes to an external store and reads them back, instead of relying on the window to hold everything. (This is the bridge to **memory**, [04](04-orchestration.md).)
+3. **Sub-agent context isolation** — spawn sub-agents with their own clean windows for sub-tasks, returning only distilled results to the parent. (The bridge to **multi-agent orchestration**, [04](04-orchestration.md).)
 
 > Notable signal: Anthropic reports that with a *more capable* base model (Opus 4.6) they could drop multi-session handoff complexity and **rely on compaction alone** — improving the model reduces the context-management engineering burden. The platform must therefore make these techniques *pluggable*, not load-bearing forever.
 
 ### 3.3 The context-assembly mental model
 
-Every turn, the harness decides which tokens enter the window. That decision *is* context engineering, and it's a pipeline — covered in detail in [02 §Context assembly](02-agent-harness.md).
+Every turn, the harness decides which tokens enter the window. That decision *is* context engineering, and it's a pipeline — covered in detail in [03 §Context assembly](03-agent-harness.md).
 
 ```mermaid
 flowchart LR
@@ -119,6 +119,6 @@ flowchart TB
 - **Loop engineering** decides what the model *does* with each turn and how failures are handled.
 - **RSI** lets the system improve its own contexts and loops over time — bounded by evaluation.
 
-ACE is the clearest synthesis: it's RSI *implemented as* context engineering *inside* a loop. The platform in [07](07-reference-architecture.md) is built so all three can be exercised safely.
+ACE is the clearest synthesis: it's RSI *implemented as* context engineering *inside* a loop. The platform in [08](08-reference-architecture.md) is built so all three can be exercised safely.
 
-→ Continue to [Agent Harness](02-agent-harness.md).
+→ Continue to [Agent Harness](03-agent-harness.md).

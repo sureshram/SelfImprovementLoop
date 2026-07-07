@@ -1,8 +1,8 @@
-# 04 · Guardrails & Reliability — Surviving Failures, Bad Behavior, and Edge Cases
+# 05 · Guardrails & Reliability — Surviving Failures, Bad Behavior, and Edge Cases
 
 > **Pillar ③.** Long-horizon autonomy means more chances to fail: a tool times out, the model hallucinates a step, a sub-agent goes off-contract, context rots, the process crashes at hour two. Reliability engineering is the discipline of making the *whole task* succeed despite unreliable *parts*. As one result put it: disciplined guardrails took an 8B model from **53% to 99%** on agentic workflows — reliability, not raw intelligence, was the bottleneck.
 
-Related: [Orchestration](03-orchestration.md) · [Agent Harness](02-agent-harness.md) · [Evaluation & Observability](06-evaluation-observability.md)
+Related: [Orchestration](04-orchestration.md) · [Agent Harness](03-agent-harness.md) · [Evaluation & Observability](07-evaluation-observability.md)
 
 ---
 
@@ -21,11 +21,11 @@ flowchart LR
     note["Two models can share a 50% horizon<br/>for opposite reasons:<br/>• consistent strategy, hard instances<br/>• inconsistent execution, lucky runs"]
 ```
 
-**Platform implication:** measure *reliability distributions*, not single-shot pass rates — run each eval task multiple times and look at variance ([06](06-evaluation-observability.md)). A high-variance agent needs *recovery and verification* engineering; a low-variance-but-failing agent needs *capability or strategy* work.
+**Platform implication:** measure *reliability distributions*, not single-shot pass rates — run each eval task multiple times and look at variance ([07](07-evaluation-observability.md)). A high-variance agent needs *recovery and verification* engineering; a low-variance-but-failing agent needs *capability or strategy* work.
 
 ### 1.2 Where failures actually come from
 
-Analysis of **1,600+ annotated traces across seven frameworks** found the dominant failure modes are **specification failures (~41.8%)** — under-specified tasks, missing constraints, ambiguous success criteria — and **inter-agent coordination failures (~36.9%)**. Crucially, **~79% of failures are *not* infrastructure problems** ([Reliability research summarized in the harness/guardrails literature](https://dev.to/monuminu/llm-agent-guardrails-the-engineering-playbook-for-taking-an-8b-local-model-from-53-to-99-on-18c)). You cannot retry your way out of a badly specified task — so guardrails must start at *specification* (clear objectives, success criteria, contracts) and *coordination* ([03 §3](03-orchestration.md)), not just at the output filter.
+Analysis of **1,600+ annotated traces across seven frameworks** found the dominant failure modes are **specification failures (~41.8%)** — under-specified tasks, missing constraints, ambiguous success criteria — and **inter-agent coordination failures (~36.9%)**. Crucially, **~79% of failures are *not* infrastructure problems** ([Reliability research summarized in the harness/guardrails literature](https://dev.to/monuminu/llm-agent-guardrails-the-engineering-playbook-for-taking-an-8b-local-model-from-53-to-99-on-18c)). You cannot retry your way out of a badly specified task — so guardrails must start at *specification* (clear objectives, success criteria, contracts) and *coordination* ([04 §3](04-orchestration.md)), not just at the output filter.
 
 ## 2. Layered guardrails
 
@@ -51,7 +51,7 @@ flowchart TB
 | Layer | Mechanisms |
 |-------|------------|
 | **Input** | Sanitize/validate; detect prompt injection; **resolve under-specification** before acting (the #1 failure source) |
-| **Runtime** | Action allow/deny lists; least-privilege tool/scopes ([05](05-extension-layer.md)); rate & resource limits; **probabilistic runtime monitoring** of agent behavior ([ProbGuard, arXiv 2508.00500](https://arxiv.org/pdf/2508.00500)); human-in-the-loop gate for irreversible/high-risk actions |
+| **Runtime** | Action allow/deny lists; least-privilege tool/scopes ([06](06-extension-layer.md)); rate & resource limits; **probabilistic runtime monitoring** of agent behavior ([ProbGuard, arXiv 2508.00500](https://arxiv.org/pdf/2508.00500)); human-in-the-loop gate for irreversible/high-risk actions |
 | **Output** | Verify claims against retrieved evidence (semantic provenance); check execution followed authorized steps (procedural provenance); schema/format validation |
 
 ### 2.1 Provenance: semantic + procedural
@@ -61,7 +61,7 @@ Effective guardrails need **two kinds of provenance** ([From Agent Traces to Tru
 - **Semantic provenance** — does the *evidence* actually support the claim the agent made?
 - **Procedural provenance** — did the *execution* follow the authorized sequence of steps?
 
-Both require complete, queryable traces — which is exactly what the observability spine provides ([06](06-evaluation-observability.md)). Guardrails and observability are two views of the same trace data.
+Both require complete, queryable traces — which is exactly what the observability spine provides ([07](07-evaluation-observability.md)). Guardrails and observability are two views of the same trace data.
 
 ## 3. Failure recovery
 
@@ -81,9 +81,9 @@ flowchart TB
 ```
 
 - **Retry with backoff** for transient tool/network errors (standard external-call hygiene).
-- **Checkpoint/replay** — resume from durable state ([03 §2](03-orchestration.md)), never restart a long task from zero.
+- **Checkpoint/replay** — resume from durable state ([04 §2](04-orchestration.md)), never restart a long task from zero.
 - **Ralph Loop** — intercept "context anxiety" premature exits, reinject the original intent into a clean window, preserving continuity across crashes/suspension ([01 §2.3](01-research-foundations.md)).
-- **Human escalation** — for irreversible or out-of-policy actions, the `ask` primitive ([02 §3](02-agent-harness.md)) hands the decision back.
+- **Human escalation** — for irreversible or out-of-policy actions, the `ask` primitive ([03 §3](03-agent-harness.md)) hands the decision back.
 
 ## 4. Determinism where you can get it
 
@@ -91,7 +91,7 @@ For validated, repeatable workflows, the most reliable agent is **no agent at al
 
 ## 5. Reliability & guardrails design checklist
 
-- [ ] Evals measure **reliability distributions** (multiple runs, variance), not single-shot pass@1 ([06](06-evaluation-observability.md)).
+- [ ] Evals measure **reliability distributions** (multiple runs, variance), not single-shot pass@1 ([07](07-evaluation-observability.md)).
 - [ ] Guardrails start at **specification** (clear objective + success criteria) — the #1 failure source.
 - [ ] Three layers in place: **input validation**, **runtime constraints/monitoring**, **output/provenance verification**.
 - [ ] High-risk / irreversible actions require **human-in-the-loop**.
@@ -99,4 +99,4 @@ For validated, repeatable workflows, the most reliable agent is **no agent at al
 - [ ] Recovery **resumes from checkpoints**; transient errors retry with backoff; premature exits trigger Ralph-style reinjection.
 - [ ] Proven workflows are **compiled to deterministic code** where feasible.
 
-→ Continue to [Extension Layer](05-extension-layer.md).
+→ Continue to [Extension Layer](06-extension-layer.md).

@@ -1,8 +1,8 @@
-# 09 · Bibliography
+# 10 · Bibliography
 
 > All sources, grouped by theme, with one-line annotations. Research is capped at **2026**. arXiv IDs in the 2510–2606 range correspond to Oct 2025–Jun 2026.
 
-Related: [Overview](00-overview.md) · back to any pillar [02](02-agent-harness.md)–[06](06-evaluation-observability.md).
+Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.md)–[07](07-evaluation-observability.md).
 
 ---
 
@@ -73,6 +73,21 @@ Related: [Overview](00-overview.md) · back to any pillar [02](02-agent-harness.
 - **AI Agent Benchmarks 2026: 6 Tests That Matter** — [Decode the Future](https://decodethefuture.org/en/ai-agent-benchmarks-2026/).
 - **Gaia2: Benchmarking LLM Agents on Dynamic and Asynchronous Environments** — [arXiv 2602.11964](https://arxiv.org/pdf/2602.11964).
 - **UltraHorizon: Benchmarking Agent Capabilities in Ultra Long-Horizon Scenarios** — [arXiv 2509.21766](https://arxiv.org/pdf/2509.21766).
+
+## RAG systems
+
+> Full annotated appendix (including tools & industry sources) lives inside [02 · RAG Systems §A](02-rag-systems.md). Key research anchors:
+
+- **Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks** — [arXiv 2005.11401](https://arxiv.org/abs/2005.11401). The original RAG paper (Lewis et al., 2020).
+- **Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG** — [arXiv 2501.09136](https://arxiv.org/abs/2501.09136). Naive→Advanced→Modular→Graph→Agentic evolution; agentic design patterns.
+- **SoK: Agentic RAG — Taxonomy, Architectures, Evaluation, and Research Directions** — [arXiv 2603.07379](https://arxiv.org/abs/2603.07379). 2026 systematization; agentic loop as finite-horizon POMDP.
+- **Engineering the RAG Stack: Architecture and Trust Frameworks** — [arXiv 2601.05264](https://arxiv.org/abs/2601.05264). Full-stack architecture review.
+- **A-RAG: Scaling Agentic RAG via Hierarchical Retrieval Interfaces** — [arXiv 2602.03442](https://arxiv.org/abs/2602.03442).
+- **Graph-based Approaches and Functionalities in RAG: A Comprehensive Survey** — [arXiv 2504.10499](https://arxiv.org/abs/2504.10499). GraphRAG foundations.
+- **Detecting Hallucinations in GraphRAG via Attention Patterns and Semantic Alignment** — [arXiv 2512.09148](https://arxiv.org/abs/2512.09148). Graph-linearization hallucination class.
+- **Self-RAG** — [arXiv 2310.11511](https://arxiv.org/abs/2310.11511) · **CRAG** — [arXiv 2401.15884](https://arxiv.org/abs/2401.15884) · **FAIR-RAG** — [arXiv 2510.22344](https://arxiv.org/abs/2510.22344) · **FVA-RAG** — [arXiv 2512.07015](https://arxiv.org/abs/2512.07015). The self-checking / corrective retrieval lineage.
+- **Faithfulness-QA: Counterfactual Entity Substitution for Context-Faithful RAG** — [arXiv 2604.25313](https://arxiv.org/abs/2604.25313). Training models to follow context over priors.
+- **GraphRAG-Bench** — [arXiv 2506.02404](https://arxiv.org/abs/2506.02404). Domain-specific reasoning benchmark for graph RAG.
 
 ---
 

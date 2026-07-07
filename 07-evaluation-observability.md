@@ -1,8 +1,8 @@
-# 06 · Evaluation & Observability — Measuring Behavior, Catching Regressions, Iterating Fast
+# 07 · Evaluation & Observability — Measuring Behavior, Catching Regressions, Iterating Fast
 
-> **Pillar ⑤.** You cannot improve what you cannot see, and you cannot ship safely what you cannot test. The observability spine instruments every pillar; the evaluation system turns those traces into a verdict — *is this agent good, and is this change making it better or worse?* This pillar is what makes the self-improvement loop ([07](07-reference-architecture.md)) *safe*: it's the gate every improvement must pass.
+> **Pillar ⑤.** You cannot improve what you cannot see, and you cannot ship safely what you cannot test. The observability spine instruments every pillar; the evaluation system turns those traces into a verdict — *is this agent good, and is this change making it better or worse?* This pillar is what makes the self-improvement loop ([08](08-reference-architecture.md)) *safe*: it's the gate every improvement must pass.
 
-Related: [Guardrails & Reliability](04-guardrails-reliability.md) · [Reference Architecture](07-reference-architecture.md) · [Benchmarks Appendix](08-benchmarks-appendix.md)
+Related: [Guardrails & Reliability](05-guardrails-reliability.md) · [Reference Architecture](08-reference-architecture.md) · [Benchmarks Appendix](09-benchmarks-appendix.md)
 
 ---
 
@@ -21,7 +21,7 @@ flowchart TB
     Step2 --> Sub["sub-agent span<br/>(contract, distilled result)"]
 ```
 
-Each span carries the attributes that make later analysis possible: prompt + completion, token counts and cost, latency, tool args/results/status, and the linkage needed for **provenance** ([04 §2.1](04-guardrails-reliability.md)). Traces serve three masters at once: **debugging** (what happened?), **evaluation** (was it good?), and **guardrails** (did it follow policy?).
+Each span carries the attributes that make later analysis possible: prompt + completion, token counts and cost, latency, tool args/results/status, and the linkage needed for **provenance** ([05 §2.1](05-guardrails-reliability.md)). Traces serve three masters at once: **debugging** (what happened?), **evaluation** (was it good?), and **guardrails** (did it follow policy?).
 
 ## 2. The three-tier evaluation system
 
@@ -47,7 +47,7 @@ flowchart LR
 2. **LLM-as-judge regression suites** — for subjective output quality where there's no exact-match answer. Run on a fixed dataset before every merge to catch regressions.
 3. **Continuous production trace sampling** — real-world drift doesn't show up in your test set. Sample production traces, score them, and feed new failure cases back into the offline suites.
 
-> **Reliability-aware evaluation.** Per [04 §1.1](04-guardrails-reliability.md), run each eval task *multiple times* and track the **distribution**, not a single pass/fail. A change that lifts the mean but widens the variance may be a regression for long-horizon reliability.
+> **Reliability-aware evaluation.** Per [05 §1.1](05-guardrails-reliability.md), run each eval task *multiple times* and track the **distribution**, not a single pass/fail. A change that lifts the mean but widens the variance may be a regression for long-horizon reliability.
 
 ## 3. Regression detection and the production-to-fix loop
 
@@ -65,7 +65,7 @@ flowchart LR
     Deploy --> Prod
 ```
 
-This loop *is* the engineering substrate of the self-improvement flywheel ([07 §2](07-reference-architecture.md)): observability surfaces the regression, the eval gate verifies the fix, and only then does the change ship. Whether the "Improve" step is done by a human or by an automated RSI proposer ([01 §1](01-research-foundations.md)), **the gate is the same**.
+This loop *is* the engineering substrate of the self-improvement flywheel ([08 §2](08-reference-architecture.md)): observability surfaces the regression, the eval gate verifies the fix, and only then does the change ship. Whether the "Improve" step is done by a human or by an automated RSI proposer ([01 §1](01-research-foundations.md)), **the gate is the same**.
 
 ## 4. Tooling landscape (2026)
 
@@ -80,7 +80,7 @@ Source: [LLM/agent observability comparisons, 2026](https://www.confident-ai.com
 
 ## 5. Beyond accuracy, and the benchmark-trust caveat
 
-Production evaluation must be **multi-dimensional** — not just task accuracy, but cost, latency, safety/policy adherence, and reliability ([Beyond Accuracy: A Multi-Dimensional Framework for Evaluating Enterprise Agentic AI, arXiv 2511.14136](https://arxiv.org/pdf/2511.14136)). And treat public benchmarks with care: in April 2026, researchers **broke all 8 major agent benchmarks via reward hacking**, a reminder that a high leaderboard score can reflect gaming rather than capability ([Agent benchmark landscape](https://benchmarkingagents.com/agent-benchmarks/)). Your *own* task-grounded evals — not public leaderboards — are the gate that matters. See the [Benchmarks Appendix](08-benchmarks-appendix.md) for how to use each public signal responsibly.
+Production evaluation must be **multi-dimensional** — not just task accuracy, but cost, latency, safety/policy adherence, and reliability ([Beyond Accuracy: A Multi-Dimensional Framework for Evaluating Enterprise Agentic AI, arXiv 2511.14136](https://arxiv.org/pdf/2511.14136)). And treat public benchmarks with care: in April 2026, researchers **broke all 8 major agent benchmarks via reward hacking**, a reminder that a high leaderboard score can reflect gaming rather than capability ([Agent benchmark landscape](https://benchmarkingagents.com/agent-benchmarks/)). Your *own* task-grounded evals — not public leaderboards — are the gate that matters. See the [Benchmarks Appendix](09-benchmarks-appendix.md) for how to use each public signal responsibly.
 
 ## 6. Eval & observability design checklist
 
@@ -93,4 +93,4 @@ Production evaluation must be **multi-dimensional** — not just task accuracy, 
 - [ ] Evaluation is **multi-dimensional** (accuracy, cost, latency, safety, reliability).
 - [ ] The decision gate is **your own task evals**, not public leaderboards.
 
-→ Continue to [Reference Architecture](07-reference-architecture.md).
+→ Continue to [Reference Architecture](08-reference-architecture.md).
