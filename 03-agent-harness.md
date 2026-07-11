@@ -108,7 +108,7 @@ Principles: keep scaffolding **versioned and evaluated** (it's code, not prose y
 
 The context manager is arguably the most important harness component. Each turn it must fit **system + policy + tools + memory + history + observations** into a finite window without triggering context rot ([01 §3](01-research-foundations.md)). Strategies:
 
-- **Retrieve, don't dump.** Pull only the memory/notes relevant to the current step ([03 memory](04-orchestration.md)).
+- **Retrieve, don't dump.** Pull only the memory/notes relevant to the current step ([04 §1](04-orchestration.md)).
 - **Selective tool exposure.** Show the model only the tools plausibly needed for the current phase.
 - **Compaction on pressure.** Summarize-and-reinitialize when nearing the limit ([01 §3.2](01-research-foundations.md)).
 - **Externalize state.** Push durable facts to notes/memory so the window holds *working set*, not *everything*.

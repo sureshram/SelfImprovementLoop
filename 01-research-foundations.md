@@ -23,7 +23,7 @@ flowchart LR
 ### 1.2 The key papers
 
 - **Gödel Agent** ([arXiv 2410.04444](https://arxiv.org/abs/2410.04444), ACL 2025) — a self-evolving framework where the agent uses an LLM to *dynamically modify its own logic and behavior*, guided only by high-level objectives, with no predefined optimization routine. It demonstrates continuous self-improvement that surpasses hand-crafted agents in performance, efficiency, and generalizability.
-- **Darwin Gödel Machine** ([arXiv 2505.22954](https://s-rsa.com/index.php/agi/article/view/15063)) — replaces "prove it's better" with *open-ended evolutionary search*: maintain an **archive** of agent variants and keep exploring self-modifications even when they don't immediately improve score, which avoids getting stuck in local optima. This is the single most important RSI design pattern for a platform: **propose → evaluate → select → integrate, over a growing archive.**
+- **Darwin Gödel Machine** ([arXiv 2505.22954](https://arxiv.org/abs/2505.22954)) — replaces "prove it's better" with *open-ended evolutionary search*: maintain an **archive** of agent variants and keep exploring self-modifications even when they don't immediately improve score, which avoids getting stuck in local optima. This is the single most important RSI design pattern for a platform: **propose → evaluate → select → integrate, over a growing archive.**
 - **Agentic Context Engineering (ACE)** ([arXiv 2510.04618](https://arxiv.org/abs/2510.04618)) — self-improvement *without* fine-tuning: treat the context as an evolving "playbook" maintained by three roles — **Generator, Reflector, Curator** — that merge small *delta* updates incrementally. It avoids **brevity bias** (summaries dropping hard-won detail) and **context collapse** (iterative rewrites eroding information), reporting +10.6% on agent tasks and +8.6% on finance, adapting from natural execution feedback with no labels. This is RSI you can actually ship safely.
 - **Self-Improvement of LLMs: A Technical Overview** ([arXiv 2603.25681](https://arxiv.org/pdf/2603.25681)) — survey framing the design space.
 - **DARWIN: Dynamic Agentically Rewriting Self-Improving Network** ([arXiv 2602.05848](https://arxiv.org/pdf/2602.05848)) and **From Language Models to Practical Self-Improving Computer Agents** ([arXiv 2404.11964](https://arxiv.org/pdf/2404.11964)) — practical agents that rewrite their own tools/scaffolding.
@@ -38,7 +38,7 @@ RSI is **dangerous if uncontrolled and powerful if sandboxed**. The safe, produc
 
 ### 2.1 The shift
 
-Through mid-2026 the field's framing moved from *prompt engineering* (craft the perfect instruction) → *context engineering* (curate the window) → **loop engineering**: design the control flow that drives the agent, treating the prompt as just one input to a structured machine ([Loop Engineering guide, 2026](https://tosea.ai/blog/loop-engineering-ai-agents-complete-guide-2026)). LangChain's widely-cited result — *change the harness, keep the model, and an agent goes from average to top-tier* — is the empirical backbone.
+Through mid-2026 the field's framing moved from *prompt engineering* (craft the perfect instruction) → *context engineering* (curate the window) → **loop engineering**: design the control flow that drives the agent, treating the prompt as just one input to a structured machine ([Loop Engineering guide, 2026](https://tosea.ai/blog/loop-engineering-ai-agents-complete-guide-2026)). The empirical backbone is a widely-circulated LangChain result — *change the harness, keep the model, and an agent goes from average to top-tier* — recounted in the same guide.
 
 ### 2.2 The dominant pattern: Plan–Execute–Verify (PEV)
 
@@ -71,7 +71,7 @@ The harness ([03](03-agent-harness.md)) implements PEV as an explicit state mach
 
 ### 3.1 Context rot is real and measurable
 
-Chroma's 2025 study of 18 frontier models found **performance degrades at every increment of context growth** — not just at the limit — with a pronounced **"lost-in-the-middle"** effect causing 30%+ accuracy drops for information buried mid-conversation ([Fighting context rot](https://inkeep.com/blog/fighting-context-rot)). The corollary, echoed by Anthropic, JetBrains, and the SWE-agent team: **context *quality* matters more than context *size*** ([Anthropic — Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)).
+Chroma's 2025 study of 18 frontier models found **performance degrades at every increment of context growth** — not just at the limit ([Chroma — Context Rot technical report](https://research.trychroma.com/context-rot); practitioner summary: [Fighting context rot](https://inkeep.com/blog/fighting-context-rot)) — compounding the earlier-established **"lost-in-the-middle"** effect, where accuracy drops 30%+ for information buried mid-context ([Liu et al., arXiv 2307.03172](https://arxiv.org/abs/2307.03172)). The corollary, echoed by Anthropic, JetBrains, and the SWE-agent team: **context *quality* matters more than context *size*** ([Anthropic — Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)).
 
 ### 3.2 The three techniques
 

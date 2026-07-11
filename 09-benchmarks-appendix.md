@@ -15,7 +15,7 @@ Six benchmarks carry most of the signal across the agent skill surface ([AI agen
 | **SWE-bench Verified** | Coding | Resolve real GitHub issues in real repos | Gate for code-agent harness changes |
 | **GAIA** / **Gaia2** | General assistant | Multi-step reasoning + tool use; Gaia2 adds **dynamic & async** environments ([arXiv 2602.11964](https://arxiv.org/pdf/2602.11964)) | End-to-end orchestration + tool fabric |
 | **OSWorld** | Computer use | Real OS/GUI task completion | Hardest frontier; computer-use primitives |
-| **τ²-bench (tau2)** | Tool-agent-user | Multi-turn dialogue + **policy adherence** | Guardrails + conversational reliability |
+| **τ²-bench (tau2)** ([arXiv 2506.07982](https://arxiv.org/abs/2506.07982)) | Tool-agent-user | Multi-turn dialogue + **policy adherence** | Guardrails + conversational reliability |
 | **WebArena** | Browser | Realistic web navigation tasks | Web extension capabilities |
 | **METR HCAST / Time Horizons** | Long-horizon | Longest task finishable at 50% success | Reliability science ([05 §1.1](05-guardrails-reliability.md)) |
 

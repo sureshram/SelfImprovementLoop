@@ -1,6 +1,6 @@
 # 05 · Guardrails & Reliability — Surviving Failures, Bad Behavior, and Edge Cases
 
-> **Pillar ③.** Long-horizon autonomy means more chances to fail: a tool times out, the model hallucinates a step, a sub-agent goes off-contract, context rots, the process crashes at hour two. Reliability engineering is the discipline of making the *whole task* succeed despite unreliable *parts*. As one result put it: disciplined guardrails took an 8B model from **53% to 99%** on agentic workflows — reliability, not raw intelligence, was the bottleneck.
+> **Pillar ③.** Long-horizon autonomy means more chances to fail: a tool times out, the model hallucinates a step, a sub-agent goes off-contract, context rots, the process crashes at hour two. Reliability engineering is the discipline of making the *whole task* succeed despite unreliable *parts*. As one practitioner case study reports: disciplined guardrails took an 8B model from **53% to 99%** on agentic workflows — reliability, not raw intelligence, was the bottleneck.
 
 Related: [Orchestration](04-orchestration.md) · [Agent Harness](03-agent-harness.md) · [Evaluation & Observability](07-evaluation-observability.md)
 
@@ -14,18 +14,17 @@ The headline metric `pass@1` (does it succeed once?) hides the thing that matter
 
 ```mermaid
 flowchart LR
-    T["Task duration →"] 
-    subgraph curve["Success rate ↓ as tasks get longer"]
+    subgraph curve["Success rate falls as task duration grows →"]
         h1["short task: ~95%"] --> h2["medium: ~75%"] --> h3["50% horizon"] --> h4["long: ~20%"]
     end
-    note["Two models can share a 50% horizon<br/>for opposite reasons:<br/>• consistent strategy, hard instances<br/>• inconsistent execution, lucky runs"]
+    h3 -.- note["Two models can share a 50% horizon<br/>for opposite reasons:<br/>• consistent strategy, hard instances<br/>• inconsistent execution, lucky runs"]
 ```
 
 **Platform implication:** measure *reliability distributions*, not single-shot pass rates — run each eval task multiple times and look at variance ([07](07-evaluation-observability.md)). A high-variance agent needs *recovery and verification* engineering; a low-variance-but-failing agent needs *capability or strategy* work.
 
 ### 1.2 Where failures actually come from
 
-Analysis of **1,600+ annotated traces across seven frameworks** found the dominant failure modes are **specification failures (~41.8%)** — under-specified tasks, missing constraints, ambiguous success criteria — and **inter-agent coordination failures (~36.9%)**. Crucially, **~79% of failures are *not* infrastructure problems** ([Reliability research summarized in the harness/guardrails literature](https://dev.to/monuminu/llm-agent-guardrails-the-engineering-playbook-for-taking-an-8b-local-model-from-53-to-99-on-18c)). You cannot retry your way out of a badly specified task — so guardrails must start at *specification* (clear objectives, success criteria, contracts) and *coordination* ([04 §3](04-orchestration.md)), not just at the output filter.
+Analysis of **1,600+ annotated traces across seven frameworks** found the dominant failure modes are **specification failures (~41.8%)** — under-specified tasks, missing constraints, ambiguous success criteria — and **inter-agent coordination failures (~36.9%)**. Crucially, **~79% of failures are *not* infrastructure problems** (MAST failure taxonomy, [*Why Do Multi-Agent LLM Systems Fail?*, arXiv 2503.13657](https://arxiv.org/abs/2503.13657); popularized in the [guardrails engineering playbook](https://dev.to/monuminu/llm-agent-guardrails-the-engineering-playbook-for-taking-an-8b-local-model-from-53-to-99-on-18c)). You cannot retry your way out of a badly specified task — so guardrails must start at *specification* (clear objectives, success criteria, contracts) and *coordination* ([04 §3](04-orchestration.md)), not just at the output filter.
 
 ## 2. Layered guardrails
 

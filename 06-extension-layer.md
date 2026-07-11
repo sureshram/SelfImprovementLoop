@@ -8,7 +8,7 @@ Related: [Agent Harness](03-agent-harness.md) · [Guardrails & Reliability](05-g
 
 ## 1. MCP: the universal extension standard
 
-MCP, introduced by Anthropic in November 2024, is the open standard that cleanly separates an AI client's **core loop** from **tool implementation** — the USB-C of agent tooling. By 2026 it is the de-facto standard: **97M+ monthly SDK downloads, 81k+ GitHub stars**, and native support from Anthropic, OpenAI, Google, Microsoft, and AWS ([MCP 2026 developer guide](https://essamamdani.com/blog/complete-guide-model-context-protocol-mcp-2026)).
+MCP, introduced by Anthropic in November 2024, is the open standard that cleanly separates an AI client's **core loop** from **tool implementation** — the USB-C of agent tooling. By 2026 it is the de-facto standard — one 2026 developer guide tallies **97M+ monthly SDK downloads and 81k+ GitHub stars** ([MCP 2026 developer guide](https://essamamdani.com/blog/complete-guide-model-context-protocol-mcp-2026)) — with native support from Anthropic, OpenAI, Google, Microsoft, and AWS.
 
 ```mermaid
 flowchart LR

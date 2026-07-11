@@ -8,7 +8,7 @@ Related: [Guardrails & Reliability](05-guardrails-reliability.md) · [Reference 
 
 ## 1. The trace data model
 
-Everything starts with a **trace**. The 2026 standard is **OpenTelemetry GenAI semantic conventions**, which keep traces vendor-neutral so you can swap or stack observability platforms without rewriting instrumentation ([OTel + agent observability](https://callsphere.ai/blog/ai-agent-observability-opentelemetry-langsmith-tracing)). A long-horizon agent run is a nested span tree:
+Everything starts with a **trace**. The 2026 standard is **OpenTelemetry GenAI semantic conventions** ([official spec](https://opentelemetry.io/docs/specs/semconv/gen-ai/)), which keep traces vendor-neutral so you can swap or stack observability platforms without rewriting instrumentation ([OTel + agent observability](https://callsphere.ai/blog/ai-agent-observability-opentelemetry-langsmith-tracing)). A long-horizon agent run is a nested span tree:
 
 ```mermaid
 flowchart TB
@@ -80,7 +80,7 @@ Source: [LLM/agent observability comparisons, 2026](https://www.confident-ai.com
 
 ## 5. Beyond accuracy, and the benchmark-trust caveat
 
-Production evaluation must be **multi-dimensional** — not just task accuracy, but cost, latency, safety/policy adherence, and reliability ([Beyond Accuracy: A Multi-Dimensional Framework for Evaluating Enterprise Agentic AI, arXiv 2511.14136](https://arxiv.org/pdf/2511.14136)). And treat public benchmarks with care: in April 2026, researchers **broke all 8 major agent benchmarks via reward hacking**, a reminder that a high leaderboard score can reflect gaming rather than capability ([Agent benchmark landscape](https://benchmarkingagents.com/agent-benchmarks/)). Your *own* task-grounded evals — not public leaderboards — are the gate that matters. See the [Benchmarks Appendix](09-benchmarks-appendix.md) for how to use each public signal responsibly.
+Production evaluation must be **multi-dimensional** — not just task accuracy, but cost, latency, safety/policy adherence, and reliability ([Beyond Accuracy: A Multi-Dimensional Framework for Evaluating Enterprise Agentic AI, arXiv 2511.14136](https://arxiv.org/pdf/2511.14136)). And treat public benchmarks with care: in April 2026, researchers **reportedly broke all 8 major agent benchmarks via reward hacking** — a single-source claim, but a useful reminder that a high leaderboard score can reflect gaming rather than capability ([Agent benchmark landscape](https://benchmarkingagents.com/agent-benchmarks/); [09 §3](09-benchmarks-appendix.md)). Your *own* task-grounded evals — not public leaderboards — are the gate that matters. See the [Benchmarks Appendix](09-benchmarks-appendix.md) for how to use each public signal responsibly.
 
 ## 6. Eval & observability design checklist
 

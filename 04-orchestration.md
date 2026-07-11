@@ -36,7 +36,7 @@ flowchart TB
 | **Semantic (LTM)** | Facts, domain knowledge | Vector / keyword / graph retrieval | Fact extraction |
 | **Procedural (LTM)** | Skills, playbooks, tools | Skill selection | Promote validated strategies |
 
-Key research directions: **unifying** short- and long-term management (still largely open) ([Agentic Memory, arXiv 2601.01885](https://arxiv.org/pdf/2601.01885)); **brain-inspired** multi-agent memory that shares and consolidates across agents ([BMAM, arXiv 2601.20465](https://arxiv.org/pdf/2601.20465)); training agents specifically for **extremely long horizons** ([KLong, arXiv 2602.17547](https://arxiv.org/pdf/2602.17547)). The connection to context engineering is direct: memory + **structured note-taking** is how compaction ([01 §3.2](01-research-foundations.md)) avoids losing detail.
+Key research directions: **unifying** short- and long-term management (still largely open) ([Agentic Memory, arXiv 2601.01885](https://arxiv.org/pdf/2601.01885)); **brain-inspired** multi-agent memory that shares and consolidates across agents ([BMAM, arXiv 2601.20465](https://arxiv.org/pdf/2601.20465)); training agents specifically for **extremely long horizons** ([KLong, arXiv 2602.17547](https://arxiv.org/abs/2602.17547)). The connection to context engineering is direct: memory + **structured note-taking** is how compaction ([01 §3.2](01-research-foundations.md)) avoids losing detail.
 
 > **Design note.** ACE ([01 §1.2](01-research-foundations.md)) is essentially *procedural memory done right*: an evolving playbook with incremental delta-updates that resists collapse. Treat learned strategies as first-class, versioned, evaluated memory — not as prose appended to a prompt.
 
@@ -96,13 +96,13 @@ Anthropic's Research system uses **orchestrator–worker**: a lead agent (Opus) 
 - The multi-agent setup **outperformed a single agent by 90%+** on their research eval.
 - **Token usage alone explained ~80% of performance variance** — gains come mainly from *more parallel context*, not cleverer prompts.
 - Cost: multi-agent burns **~15× the tokens** of a chat — use it only when outcome value justifies it.
-- Failure modes were coordination, not capability: agents spawning 50 sub-agents for trivial queries, searching endlessly, distracting each other. The fix was a **explicit sub-agent contract**: objective, output format, tool/source guidance, and clear task boundaries.
+- Failure modes were coordination, not capability: agents spawning 50 sub-agents for trivial queries, searching endlessly, distracting each other. The fix was an **explicit sub-agent contract**: objective, output format, tool/source guidance, and clear task boundaries.
 
 > **Design rule.** Every delegated sub-agent gets a *contract*: `{objective, output_format, tools, boundaries}`. Context isolation ([01 §3.2](01-research-foundations.md)) means the sub-agent works in its own clean window and returns only distilled results — keeping the parent's context lean.
 
 ### 3.3 Coordination failures dominate
 
-Across 1,600+ annotated traces from seven frameworks, **inter-agent coordination failures (~37%)** and **specification failures (~42%)** were the leading causes — **79% of failures are not infrastructure problems** ([05 §2](05-guardrails-reliability.md)). Multi-agent is not free: more agents means more coordination surface to get wrong. Add agents only when parallelism or context isolation clearly pays for the coordination cost.
+Across 1,600+ annotated traces from seven frameworks, **inter-agent coordination failures (~37%)** and **specification failures (~42%)** were the leading causes — **79% of failures are not infrastructure problems** (MAST taxonomy, [*Why Do Multi-Agent LLM Systems Fail?*, arXiv 2503.13657](https://arxiv.org/abs/2503.13657); discussed in [05 §1.2](05-guardrails-reliability.md)). Multi-agent is not free: more agents means more coordination surface to get wrong. Add agents only when parallelism or context isolation clearly pays for the coordination cost.
 
 ## 4. Task decomposition
 
