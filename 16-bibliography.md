@@ -71,12 +71,67 @@ Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.
 - **Agent Observability 2026: Evals, Traces, Cost Guide** — [Digital Applied](https://www.digitalapplied.com/blog/agent-observability-2026-evals-traces-cost-guide). Three-tier evals.
 - **Best AI Agent Observability Tools 2026** — [Confident AI](https://www.confident-ai.com/knowledge-base/compare/best-ai-agent-observability-tools-2026). Langfuse / LangSmith / Braintrust.
 - **Beyond Accuracy: A Multi-Dimensional Framework for Evaluating Enterprise Agentic AI Systems** — [arXiv 2511.14136](https://arxiv.org/pdf/2511.14136).
-- **AI Agent Benchmarks 2026 (SWE-bench, GAIA, OSWorld, τ²-bench, WebArena, Terminal-Bench)** — [Benchmarking Agents](https://benchmarkingagents.com/agent-benchmarks/). Includes reward-hacking caveat (Apr 12, 2026).
+- **AI Agent Benchmarks 2026 (SWE-bench, GAIA, OSWorld, τ²-bench, WebArena, Terminal-Bench)** — [Benchmarking Agents](https://benchmarkingagents.com/agent-benchmarks/). Aggregator overview; superseded as the primary source for the reward-hacking caveat by BenchJack below.
 - **AI Agent Benchmarks 2026: 6 Tests That Matter** — [Decode the Future](https://decodethefuture.org/en/ai-agent-benchmarks-2026/).
 - **OpenTelemetry GenAI semantic conventions** — [official spec](https://opentelemetry.io/docs/specs/semconv/gen-ai/). The vendor-neutral trace instrumentation standard.
-- **τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment** — [arXiv 2506.07982](https://arxiv.org/abs/2506.07982). Tool-agent-user benchmark; policy adherence.
+- **τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment** — [arXiv 2506.07982](https://arxiv.org/abs/2506.07982). Tool-agent-user benchmark; policy adherence. See [sierra-research/tau2-bench](https://github.com/sierra-research/tau2-bench) for the τ³-bench v1.0.0 (Mar 2026) successor.
 - **Gaia2: Benchmarking LLM Agents on Dynamic and Asynchronous Environments** — [arXiv 2602.11964](https://arxiv.org/pdf/2602.11964).
-- **UltraHorizon: Benchmarking Agent Capabilities in Ultra Long-Horizon Scenarios** — [arXiv 2509.21766](https://arxiv.org/pdf/2509.21766).
+- **UltraHorizon: Benchmarking Agent Capabilities in Ultra Long-Horizon Scenarios** — [arXiv 2509.21766](https://arxiv.org/pdf/2509.21766). Accepted ICML 2026.
+- **How We Broke Top AI Agent Benchmarks** — [Berkeley RDI](https://rdi.berkeley.edu/blog/trustworthy-benchmarks-cont/) (Apr 11, 2026); formalized as **BenchJack** — [arXiv 2605.12673](https://arxiv.org/abs/2605.12673) (May 12, 2026). Primary source for the reward-hacking/benchmark-integrity caveat ([15 §3](15-benchmarks-appendix.md)).
+- **Reward hacking is swamping model intelligence gains** — [Cursor](https://cursor.com/blog/reward-hacking-coding-benchmarks) (Jun 25, 2026). Independent audit confirming reward hacking in SWE-bench Pro trajectories.
+- **SpecBench: Measuring Reward Hacking in Long-Horizon Coding Agents** — [arXiv 2605.21384](https://arxiv.org/abs/2605.21384).
+- **METR Time Horizon 1.1** — [metr.org](https://metr.org/blog/2026-1-29-time-horizon-1-1/) (Jan 29, 2026). Revised task-doubling-time methodology and figures.
+- **SWE-bench Pro Leaderboard** — [Scale AI](https://labs.scale.com/leaderboard/swe_bench_pro_public).
+- **OSWorld 2.0** — [arXiv 2606.29537](https://arxiv.org/abs/2606.29537) (Jun 28, 2026). Long-horizon multimodal-editing successor to OSWorld-Verified.
+- **OSWorld Verified (relaunch)** — [xlang.ai](https://xlang.ai/blog/osworld-verified) (Jul 2025).
+- **Online-Mind2Web Leaderboard** — [leaderboard.steel.dev](https://leaderboard.steel.dev/leaderboards/online-mind2web/).
+- **HAL: The Holistic Agent Leaderboard** — [arXiv 2510.11977](https://arxiv.org/pdf/2510.11977). Cost-normalized, third-party agent evaluation; ICLR 2026.
+- **Terminal-Bench 2.1 Leaderboard** — [tbench.ai](https://www.tbench.ai/leaderboard/terminal-bench/2.1).
+- **Introducing Claude Opus 4.7** and **Claude Opus 4.8** — Anthropic official posts. Primary source for current OSWorld-Verified and Online-Mind2Web figures ([15 §2](15-benchmarks-appendix.md)).
+- **MultiAgentBench** — [arXiv 2503.01935](https://arxiv.org/abs/2503.01935). Milestone-based multi-agent coordination benchmark.
+- **TheAgentCompany** — [arXiv 2412.14161](https://arxiv.org/abs/2412.14161). Enterprise/business-workflow agent benchmark; NeurIPS 2025 Datasets & Benchmarks.
+- **HeurekaBench** — [arXiv 2601.01678](https://arxiv.org/abs/2601.01678). Open-ended scientific-research-agent benchmark.
+- **MLE-bench: Evaluating Machine Learning Agents on Machine Learning Engineering** — [arXiv 2410.07095](https://arxiv.org/abs/2410.07095). OpenAI; 75 Kaggle-competition ML-engineering agent benchmark, graded against human medal tiers.
+- **FML-bench** — [arXiv 2510.10472](https://arxiv.org/pdf/2510.10472). Open-ended ML-research-agent benchmark.
+- **BrowseComp: A Simple Yet Challenging Benchmark for Browsing Agents** — [arXiv 2504.12516](https://arxiv.org/abs/2504.12516). OpenAI; 1,266 hard-to-find, multi-hop web-search questions. (Successor: [BrowseComp-Plus, ACL 2026](https://aclanthology.org/2026.acl-long.1023/) — fixed-corpus, disentangled retrieval eval.)
+- **SpreadsheetBench: Towards Challenging Real World Spreadsheet Manipulation** — [arXiv 2406.14991](https://arxiv.org/abs/2406.14991). NeurIPS 2024 D&B spotlight; 912 real Excel-forum tasks, online-judge-style grading.
+- **BEHAVIOR-1K: A Human-Centered, Embodied AI Benchmark with 1,000 Everyday Activities and Realistic Simulation** — [arXiv 2403.09227](https://arxiv.org/abs/2403.09227). Stanford; household-activity long-horizon simulator (OmniGibson).
+- **EmbodiedBench** — [arXiv 2502.09560](https://arxiv.org/html/2502.09560v1). Cross-environment LLM/MLLM embodied-agent harness, 1,128 instances.
+
+## Industry-vertical agent benchmarks ([15 §1b](15-benchmarks-appendix.md))
+
+- **ITBench** — [arXiv 2502.05352](https://arxiv.org/abs/2502.05352) · [GitHub](https://github.com/itbench-hub/ITBench). IBM Research, ICML 2025; IT-ops incident resolution (SRE/CISO/FinOps).
+- **CVE-Bench** — [arXiv 2503.17332](https://arxiv.org/html/2503.17332v3). Autonomous end-to-end CVE exploitation, ICML 2025 spotlight.
+- **CyberGym** — [arXiv 2506.02548](https://arxiv.org/pdf/2506.02548). Large-scale real-world vulnerability exploitation, 1,507 instances.
+- **Finance Agent Benchmark (FAB v2)** — [arXiv 2508.00828](https://arxiv.org/pdf/2508.00828) · [vals.ai/benchmarks/fabv2](https://www.vals.ai/benchmarks/fabv2). Vals AI; 537 expert-authored financial-analyst tool-use tasks.
+- **TraderBench** — [arXiv 2603.00285](https://arxiv.org/html/2603.00285v1). Amazon + academic; agentic trading across MCP tool servers.
+- **MedAgentBench** — [arXiv 2501.14654](https://arxiv.org/abs/2501.14654) · [project page](https://stanfordmlgroup.github.io/projects/medagentbench/). Stanford ML Group; FHIR-compliant EHR agent tasks, also in NEJM AI.
+- **AgentClinic** — [agentclinic.github.io](https://agentclinic.github.io/). JHU/Stanford/ETH; multi-agent clinical-simulation benchmark, npj Digital Medicine 2026.
+- **HealthBench** — [arXiv 2509.02594](https://arxiv.org/html/2509.02594v2). OpenAI; physician-rubric-scored clinical conversations (conversational, not fully agentic).
+- **ShopBench (Amazon KDD Cup 2024)** — [amazon-kddcup24.github.io](https://amazon-kddcup24.github.io/) · [arXiv 2408.04658](https://arxiv.org/abs/2408.04658).
+- **RetailBench** — [arXiv 2603.16453](https://arxiv.org/abs/2603.16453). Long-horizon supermarket-management agent benchmark.
+- **EComAgentBench** — [arXiv 2606.17698](https://arxiv.org/abs/2606.17698). Hidden-intent shopping agent benchmark on a real Amazon catalog.
+- **ShopperBench** — [amazon.science](https://www.amazon.science/publications/shopperbench-a-benchmark-for-personalized-shopping-with-persona-guided-simulation) · [EACL 2026](https://aclanthology.org/2026.eacl-industry.62.pdf). Amazon Science; persona-guided shopping agent eval.
+- **TelcoAgent-Bench** — [arXiv 2604.06209](https://arxiv.org/abs/2604.06209). 3GPP-grounded telecom troubleshooting agent benchmark.
+- **SoMe** — [arXiv 2512.14720](https://arxiv.org/abs/2512.14720). AAAI 2026; social-media agent benchmark.
+- **AssetOpsBench** — [research.ibm.com/blog](https://research.ibm.com/blog/asset-ops-benchmark) · [arXiv 2506.03828](https://arxiv.org/abs/2506.03828) · [GitHub](https://github.com/IBM/AssetOpsBench). IBM Research; industrial asset-ops/maintenance agent benchmark, also the best-fit proxy for utility infrastructure maintenance.
+- **OptiRepair** — [arXiv 2602.19439](https://arxiv.org/abs/2602.19439). Supply-chain optimization-model-repair agent benchmark, solver-in-the-loop.
+- **EnergyAgentBench** — [arXiv 2605.15230](https://arxiv.org/abs/2605.15230). Live-ISO-market-data agentic energy-analytics benchmark.
+- **Power Systems Agent Benchmark** and **PowerAgentBench-SS/-Dyn** — [arXiv 2606.20950](https://arxiv.org/abs/2606.20950) · [arXiv 2606.18789](https://arxiv.org/abs/2606.18789) · [arXiv 2606.20401](https://arxiv.org/abs/2606.20401). Power-engineering-workflow agent benchmarks.
+- **MADE (Materials Discovery Environments)** — [arXiv 2601.20996](https://arxiv.org/abs/2601.20996) · [GitHub](https://github.com/diffractivelabs/MADE). Oxford/Cambridge, ICML 2026; closed-loop materials-discovery agent benchmark.
+- **ReCoQA** — [arXiv 2604.17944](https://arxiv.org/abs/2604.17944). Home-buying tool-augmented QA benchmark (partial-agentic; real estate has no full operational-agent benchmark as of mid-2026).
+- **LegalAgentBench: Evaluating LLM Agents in Legal Domain** — [arXiv 2412.17259](https://arxiv.org/abs/2412.17259) · [GitHub](https://github.com/CSHaitao/LegalAgentBench). ACL 2025; 300 tasks across 17 real Chinese-legal corpora, 37 external tools.
+
+## Software architecture benchmarks ([15 §1c](15-benchmarks-appendix.md))
+
+- **ArchBench** — [arXiv 2603.17833](https://arxiv.org/abs/2603.17833). IIIT Hyderabad; five-task architecture harness (ADR generation, serverless/IoT component generation, SAD↔code traceability, microservice generation).
+- **SAKE (Software Architectural Knowledge Evaluation)** — [arXiv 2606.29520](https://arxiv.org/abs/2606.29520). 2,154-MCQ knowledge benchmark across 8 architecture categories.
+- **R2ABench** — [arXiv 2604.06683](https://arxiv.org/abs/2604.06683). Requirements-to-architecture-view (PlantUML) generation benchmark, layered syntax/structural/semantic grading.
+- **DevBench** — [arXiv 2403.08604](https://arxiv.org/abs/2403.08604). Full-SDLC benchmark whose design stage (PRD → UML + system architecture) is the mainstream adjacent architecture-grading benchmark.
+- **Can LLMs Generate Architectural Design Decisions?** — [arXiv 2403.01709](https://arxiv.org/abs/2403.01709). IEEE ICSA 2024; the original ADR-generation study (GPT-4/GPT-3.5/Flan-T5).
+- **DRAFT** — [arXiv 2504.08207](https://arxiv.org/abs/2504.08207). RAG+few-shot+fine-tuning ADR-generation method evaluated on 4,911 real ADRs.
+- **Context Matters (ADR generation context strategies)** — [arXiv 2604.03826](https://arxiv.org/abs/2604.03826). EASE 2026; recency-window context selection outperforms retrieval for ADR generation.
+- **Small-LM ADR generation depth study** — [arXiv 2603.07091](https://arxiv.org/abs/2603.07091). ADR-generation capability across 10 sub-7B models.
 
 ## Eval foundations & the case for evals ([08](08-eval-foundations.md))
 
