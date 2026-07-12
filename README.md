@@ -34,9 +34,15 @@ python3 -m http.server 8000
 | 05 | [Guardrails & Reliability](05-guardrails-reliability.md) | Reliability science, failure modes, layered guardrails, recovery |
 | 06 | [Extension Layer](06-extension-layer.md) | MCP, code-execution-with-MCP, capability onboarding, sandboxing |
 | 07 | [Evaluation & Observability](07-evaluation-observability.md) | Three-tier evals, OTel tracing, regression detection |
-| 08 | [Reference Architecture](08-reference-architecture.md) | End-to-end platform blueprint, sequence + deployment views, the flywheel |
-| 09 | [Benchmarks Appendix](09-benchmarks-appendix.md) | Benchmark landscape table + how to use each signal |
-| 10 | [Bibliography](10-bibliography.md) | All sources, grouped, with annotations |
+| 08 | [Eval Foundations](08-eval-foundations.md) | Why evals exist: LLM/RAG/agent failure modes, why unit tests don't work, terminology, the four evaluation types |
+| 09 | [Eval Metrics](09-eval-metrics.md) | The metrics catalog: correctness, generation quality, embedding similarity, LLM-as-judge, pairwise ranking |
+| 10 | [RAG Evaluation](10-rag-evaluation.md) | Per-stage RAG eval: retrieval metrics, context quality, faithfulness, groundedness, frameworks |
+| 11 | [Agent Evaluation](11-agent-evaluation.md) | Trajectory, tool-selection, planning, multi-turn evaluation + agent-eval frameworks |
+| 12 | [Eval Pipelines & Production](12-eval-pipelines-production.md) | Evals as CI/CD: golden datasets, versioning, regression gates; online eval & observability platforms |
+| 13 | [Advanced Eval & Program](13-eval-advanced-and-program.md) | Safety/red-teaming/synthetic-data topics, landmark papers, hands-on projects, 12-week plan, capstone |
+| 14 | [Reference Architecture](14-reference-architecture.md) | End-to-end platform blueprint, sequence + deployment views, the flywheel |
+| 15 | [Benchmarks Appendix](15-benchmarks-appendix.md) | Benchmark landscape table + how to use each signal |
+| 16 | [Bibliography](16-bibliography.md) | All sources, grouped, with annotations |
 
 ## The five pillars at a glance
 
@@ -46,4 +52,4 @@ python3 -m http.server 8000
 4. **Extension layer** — the fast path to bring new tools, APIs, and environments online (MCP + sandboxes).
 5. **Evaluation & observability** — measure agent behavior, catch regressions, iterate quickly.
 
-> **Provenance & scope.** Every non-obvious claim links to a source in the document and in [10-bibliography](10-bibliography.md). Nothing here is sent to external services — it is a local set of files.
+> **Provenance & scope.** Every non-obvious claim links to a source in the document and in [16-bibliography](16-bibliography.md). Nothing here is sent to external services — it is a local set of files.

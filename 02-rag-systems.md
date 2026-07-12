@@ -176,7 +176,7 @@ flowchart LR
     Prod["Production traces<br/>+ user feedback"] --> Eval
 ```
 
-This is the dossier's flywheel ([08 §3](08-reference-architecture.md)) applied to retrieval: production failures become eval cases, mitigations must pass the gate, and the RAG system improves in bounded, verified steps.
+This is the dossier's flywheel ([14 §3](14-reference-architecture.md)) applied to retrieval: production failures become eval cases, mitigations must pass the gate, and the RAG system improves in bounded, verified steps.
 
 ## 6. Tools & technologies
 
@@ -276,7 +276,7 @@ Note how the industries with the strongest ROI are exactly those where **the cos
 - **Agentic RAG is the harness loop specialized for evidence** ([03](03-agent-harness.md)): plan the query, execute retrieval, *verify sufficiency* — PEV with a library card.
 - **Ragas-style metrics slot into the three-tier eval system** ([07 §2](07-evaluation-observability.md)) as the retrieval-specific unit evals; retrieved-content sanitization is an instance of the input guardrail layer ([05 §2](05-guardrails-reliability.md)).
 
-→ Continue to [Agent Harness](03-agent-harness.md) · all sources also indexed in the [Bibliography](10-bibliography.md).
+→ Continue to [Agent Harness](03-agent-harness.md) · all sources also indexed in the [Bibliography](16-bibliography.md).
 
 ---
 

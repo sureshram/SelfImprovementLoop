@@ -30,7 +30,7 @@ flowchart LR
 
 ### 1.3 The platform takeaway
 
-RSI is **dangerous if uncontrolled and powerful if sandboxed**. The safe, productive form for a platform is *bounded* self-improvement: the agent proposes changes to its own **context/playbook, prompts, or tools**, those changes are **evaluated offline** ([07](07-evaluation-observability.md)), and only regression-passing changes are promoted. Self-modification of core safety logic stays human-gated. The flywheel in [08](08-reference-architecture.md) is exactly this loop, made operational.
+RSI is **dangerous if uncontrolled and powerful if sandboxed**. The safe, productive form for a platform is *bounded* self-improvement: the agent proposes changes to its own **context/playbook, prompts, or tools**, those changes are **evaluated offline** ([07](07-evaluation-observability.md)), and only regression-passing changes are promoted. Self-modification of core safety logic stays human-gated. The flywheel in [14](14-reference-architecture.md) is exactly this loop, made operational.
 
 ---
 
@@ -119,6 +119,6 @@ flowchart TB
 - **Loop engineering** decides what the model *does* with each turn and how failures are handled.
 - **RSI** lets the system improve its own contexts and loops over time — bounded by evaluation.
 
-ACE is the clearest synthesis: it's RSI *implemented as* context engineering *inside* a loop. The platform in [08](08-reference-architecture.md) is built so all three can be exercised safely.
+ACE is the clearest synthesis: it's RSI *implemented as* context engineering *inside* a loop. The platform in [14](14-reference-architecture.md) is built so all three can be exercised safely.
 
 → Continue to [Agent Harness](03-agent-harness.md).

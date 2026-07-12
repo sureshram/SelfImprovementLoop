@@ -1,4 +1,4 @@
-# 08 · Reference Architecture — The Whole Platform, and the Flywheel
+# 14 · Reference Architecture — The Whole Platform, and the Flywheel
 
 > This is the synthesis: the five pillars assembled into one platform, an end-to-end trace of a long-horizon task moving through it, the **self-improvement flywheel** that makes the system get better over time, and a build-order roadmap. Read [00](00-overview.md)–[07](07-evaluation-observability.md) first; this ties them together.
 
@@ -180,4 +180,4 @@ flowchart TB
 
 Horizontal scaling is **stateless agent workers over shared durable stores**: workers pull tasks, hydrate state from the checkpoint store, retrieve from the memory store, act through the MCP fleet inside sandbox pools, and emit traces. Because state lives outside the worker, any worker can resume any task after a crash — the operational expression of "checkpoint everything" ([04 §2](04-orchestration.md), [05 §3](05-guardrails-reliability.md)).
 
-→ Reference material: [Benchmarks Appendix](09-benchmarks-appendix.md) · [Bibliography](10-bibliography.md).
+→ Reference material: [Benchmarks Appendix](15-benchmarks-appendix.md) · [Bibliography](16-bibliography.md).

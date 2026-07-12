@@ -1,4 +1,4 @@
-# 09 · Benchmarks Appendix — The Agent Evaluation Landscape (≤2026)
+# 15 · Benchmarks Appendix — The Agent Evaluation Landscape (≤2026)
 
 > Public benchmarks are *signal sources*, not the gate (the gate is your own task evals, [07 §5](07-evaluation-observability.md)). This appendix maps the benchmarks that carry the most signal as of 2026, what each actually measures, and how a platform should use it.
 
@@ -56,4 +56,4 @@ flowchart LR
 
 Use public benchmarks to **choose what to measure** and to **sanity-check** against the field; use *your own* adapted, task-grounded evals — fed continuously by production traces — as the **actual gate**. That keeps you honest against reward-hacking while still benefiting from the community's signal.
 
-→ Reference: [Bibliography](10-bibliography.md).
+→ Reference: [Bibliography](16-bibliography.md).
