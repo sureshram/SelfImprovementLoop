@@ -2,7 +2,7 @@
 
 > **Thesis.** Raw model intelligence is no longer the binding constraint on production agents — *the harness is*. The same model, wrapped in a better loop, can move from average to top-tier; and one practitioner case study reports driving an 8B model behind disciplined guardrails from 53% to 99% on agentic workflows. The platform we describe here is the engineering around the model that makes long-horizon autonomy reliable, observable, and continuously improving.
 
-Related: [Research Foundations](01-research-foundations.md) · [Reference Architecture](14-reference-architecture.md)
+Related: [Research Foundations](01-research-foundations.md) · [Reference Architecture](15-reference-architecture.md)
 
 ---
 
@@ -72,7 +72,7 @@ These recur across every pillar; they are the platform's opinions.
 4. **Everything is checkpointed and replayable.** Long-horizon work must survive crashes, context exhaustion, and bad turns by resuming from durable state. ([04](04-orchestration.md), [05](05-guardrails-reliability.md))
 5. **Capabilities arrive through one fabric.** New tools/APIs/environments come online via a single typed, sandboxed extension layer (MCP), so onboarding is fast and uniformly governed. ([06](06-extension-layer.md))
 6. **If it isn't evaluated, it doesn't exist.** Every behavior is traced; every change passes offline evals + LLM-judge regression suites + production sampling before it ships. ([07](07-evaluation-observability.md))
-7. **Close the loop.** Observability → eval regressions → improvements to loop/prompt/tools is the *self-improvement flywheel*; automate as much of it as safety allows. ([14](14-reference-architecture.md))
+7. **Close the loop.** Observability → eval regressions → improvements to loop/prompt/tools is the *self-improvement flywheel*; automate as much of it as safety allows. ([15](15-reference-architecture.md))
 
 ## 4. The reliability gap (why this is hard)
 
@@ -80,4 +80,4 @@ As of 2026, frontier agents score in the **mid-70s on SWE-bench Verified** but o
 
 ## 5. How to navigate
 
-Start with [Research Foundations](01-research-foundations.md) for the conceptual spine (RSI · loop · context engineering), then read the pillars [03](03-agent-harness.md)–[07](07-evaluation-observability.md) in any order. Pillar ⑤ has a six-part deep dive — [Eval Foundations](08-eval-foundations.md), [Eval Metrics](09-eval-metrics.md), [RAG Evaluation](10-rag-evaluation.md), [Agent Evaluation](11-agent-evaluation.md), [Eval Pipelines & Production](12-eval-pipelines-production.md), and [Advanced Eval & Program](13-eval-advanced-and-program.md) — then finish with the [Reference Architecture](14-reference-architecture.md) which ties them into one blueprint and the self-improvement flywheel. The [Benchmarks Appendix](15-benchmarks-appendix.md) and [Bibliography](16-bibliography.md) are reference material.
+Start with [Research Foundations](01-research-foundations.md) for the conceptual spine (RSI · loop · context engineering), then read the pillars [03](03-agent-harness.md)–[07](07-evaluation-observability.md) in any order. Pillar ⑤ has a six-part deep dive — [Eval Foundations](08-eval-foundations.md), [Eval Metrics](09-eval-metrics.md), [RAG Evaluation](10-rag-evaluation.md), [Agent Evaluation](11-agent-evaluation.md), [Eval Pipelines & Production](12-eval-pipelines-production.md), and [Advanced Eval & Program](13-eval-advanced-and-program.md) — then read [Platform Services](14-platform-services.md) for the production ring around the runtime (gateway, identity, tenancy, sessions, registry, jobs, governance), and finish with the [Reference Architecture](15-reference-architecture.md) which ties them into one blueprint and the self-improvement flywheel. The [Benchmarks Appendix](16-benchmarks-appendix.md) and [Bibliography](17-bibliography.md) are reference material.

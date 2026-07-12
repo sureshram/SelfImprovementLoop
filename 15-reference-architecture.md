@@ -1,6 +1,6 @@
-# 14 · Reference Architecture — The Whole Platform, and the Flywheel
+# 15 · Reference Architecture — The Whole Platform, and the Flywheel
 
-> This is the synthesis: the five pillars assembled into one platform, an end-to-end trace of a long-horizon task moving through it, the **self-improvement flywheel** that makes the system get better over time, and a build-order roadmap. Read [00](00-overview.md)–[07](07-evaluation-observability.md) first; this ties them together.
+> This is the synthesis: the five pillars assembled into one platform, an end-to-end trace of a long-horizon task moving through it, the **self-improvement flywheel** that makes the system get better over time, and a build-order roadmap. The production ring *around* this runtime — model gateway, identity, secrets, tenancy, sessions, agent registry, durable jobs, cost & data governance — is [14 · Platform Services](14-platform-services.md). Read [00](00-overview.md)–[07](07-evaluation-observability.md) first; this ties them together.
 
 Related: every prior doc. This is the capstone.
 
@@ -8,7 +8,7 @@ Related: every prior doc. This is the capstone.
 
 ## 1. The platform blueprint
 
-Four planes plus the model, instrumented by a fifth (observability) that cuts across all of them.
+Four planes plus the model, instrumented by a fifth (observability) that cuts across all of them — and wrapped by the **platform-services ring** ([14](14-platform-services.md)), which every external interaction crosses.
 
 ```mermaid
 flowchart TB
@@ -25,6 +25,17 @@ flowchart TB
     subgraph DP["Data Plane — ② State & Memory"]
         Ckpt["Checkpoint / event store"]
         Mem["Tiered memory<br/>working·episodic·semantic·procedural"]
+        RAG["RAG — indexing pipeline<br/>· retrieval + rerank"]
+    end
+
+    subgraph PS["Platform Services ring — ⑥ [14]"]
+        APIs["Session / API surface"]
+        IAM["Identity & access"]
+        GW["Model gateway"]
+        SecV["Secrets"]
+        AReg["Agent registry"]
+        Sched["Job scheduler"]
+        Gov["Cost & data governance"]
     end
 
     subgraph RP["Reliability Plane — ③ Guardrails"]
@@ -47,8 +58,16 @@ flowchart TB
 
     World["🌐 External world (APIs · code · web · OS)"]
 
-    Model <--> Loop
+    Model <--> GW
+    GW <--> Loop
+    IAM --> APIs --> GIn
+    Sched --> Loop
+    Orch --> AReg
+    SecV -.inject.-> Sbx
+    GW -.usage.-> Gov
+    Trace -.feeds.-> Gov
     Loop --> Ctx --> Mem
+    Ctx --> RAG
     Loop --> Prim --> GRun
     Loop --> Orch --> Decomp
     Orch <--> Ckpt
@@ -71,6 +90,7 @@ flowchart TB
 | **Reliability** | ③ | Guard input/runtime/output, recover from failure |
 | **Extension fabric** | ④ | Typed, sandboxed access to the world via MCP |
 | **Observability spine** | ⑤ | Trace everything, evaluate, gate changes |
+| **Platform services ring** | ⑥ ([14](14-platform-services.md)) | Gateway, identity, secrets, tenancy, sessions, agent registry, jobs, cost & data governance |
 
 ## 2. End-to-end: a long-horizon task
 
@@ -164,20 +184,25 @@ flowchart LR
 
 Rationale: **observability and the loop come first** (you can't improve what you can't see, and the loop is where reliability lives). Reliability before scale (a fast way to fail in parallel is not progress). The extension fabric once the core is trustworthy. The self-improvement flywheel **last** — it depends on a working regression gate, which depends on everything before it.
 
+The platform-services ring slots into these phases rather than extending them ([14 §11](14-platform-services.md)): **gateway + secrets in Phase 0–1** (cheap early, painful to retrofit), **sessions/API + job infrastructure in Phase 2**, **tenancy + agent identity + registry in Phase 3**, and **cost/data-governance hardening alongside the Phase 4 flywheel** — the registry is where gate-passing versions get promoted.
+
 ## 6. Deployment & scaling view
 
 ```mermaid
 flowchart TB
-    LB["Task queue / scheduler"] --> W1["Agent worker"] & W2["Agent worker"] & W3["Agent worker"]
+    CL["Clients (REST · SSE/WS)"] --> APIL["API / session layer"] --> LB
+    LB["Task queue / scheduler<br/>(durable execution)"] --> W1["Agent worker"] & W2["Agent worker"] & W3["Agent worker"]
     W1 & W2 & W3 --> SBX["Sandbox pool (gVisor microVMs)"]
+    W1 & W2 & W3 --> GWY["Model gateway"] --> PROV["Model providers"]
     W1 & W2 & W3 --> STATE[("State / checkpoint store")]
     W1 & W2 & W3 --> MEMDB[("Memory store<br/>vector + KV + graph")]
     W1 & W2 & W3 --> MCPF["MCP server fleet"]
+    SEC[("Secrets service")] -.inject.-> SBX
     W1 & W2 & W3 -.OTel.-> OBSV["Observability + eval backend"]
     classDef store fill:#efe,stroke:#6a6;
-    class STATE,MEMDB store;
+    class STATE,MEMDB,SEC store;
 ```
 
-Horizontal scaling is **stateless agent workers over shared durable stores**: workers pull tasks, hydrate state from the checkpoint store, retrieve from the memory store, act through the MCP fleet inside sandbox pools, and emit traces. Because state lives outside the worker, any worker can resume any task after a crash — the operational expression of "checkpoint everything" ([04 §2](04-orchestration.md), [05 §3](05-guardrails-reliability.md)).
+Horizontal scaling is **stateless agent workers over shared durable stores**: clients hold resumable streams against the API/session layer ([14 §6](14-platform-services.md)), workers pull tasks from the durable queue ([14 §8](14-platform-services.md)), hydrate state from the checkpoint store, retrieve from the memory store, call models through the gateway ([14 §2](14-platform-services.md)), and act through the MCP fleet inside sandbox pools with runtime-injected credentials ([14 §4](14-platform-services.md)) — emitting traces throughout. Because state lives outside the worker, any worker can resume any task after a crash — the operational expression of "checkpoint everything" ([04 §2](04-orchestration.md), [05 §3](05-guardrails-reliability.md)). Every store and queue in this view is tenant-partitioned ([14 §5](14-platform-services.md)).
 
-→ Reference material: [Benchmarks Appendix](15-benchmarks-appendix.md) · [Bibliography](16-bibliography.md).
+→ Reference material: [Benchmarks Appendix](16-benchmarks-appendix.md) · [Bibliography](17-bibliography.md).

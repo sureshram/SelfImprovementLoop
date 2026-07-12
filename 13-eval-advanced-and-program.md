@@ -2,7 +2,7 @@
 
 > **The last mile of evaluation maturity is specialization — then internalization.** Beyond the pipelines of [12](12-eval-pipelines-production.md) lie the frontier disciplines: generating your own test data, training your own judges, attacking your own system, and evaluating the surfaces (safety, bias, long context, code, SQL) where generic metrics fail. This doc covers those topics, distills what the landmark papers teach a platform team, and closes with the hands-on program — four builds, a 12-week plan, and a capstone evaluation platform — that turns the dossier from reading into capability.
 
-Related: [Evaluation & Observability](07-evaluation-observability.md) · [Eval Foundations](08-eval-foundations.md) · [Eval Metrics](09-eval-metrics.md) · [RAG Evaluation](10-rag-evaluation.md) · [Agent Evaluation](11-agent-evaluation.md) · [Eval Pipelines & Production](12-eval-pipelines-production.md) · [Benchmarks Appendix](15-benchmarks-appendix.md)
+Related: [Evaluation & Observability](07-evaluation-observability.md) · [Eval Foundations](08-eval-foundations.md) · [Eval Metrics](09-eval-metrics.md) · [RAG Evaluation](10-rag-evaluation.md) · [Agent Evaluation](11-agent-evaluation.md) · [Eval Pipelines & Production](12-eval-pipelines-production.md) · [Benchmarks Appendix](16-benchmarks-appendix.md)
 
 ---
 
@@ -38,11 +38,11 @@ Distinct from security red teaming: safety evals measure *harm in cooperative us
 
 ### 1.7 Code-generation evaluation
 
-Code is the lucky modality: outputs are **executable**, so evaluation can be objective. **HumanEval** established the pattern — 164 hand-written problems, generated code judged by hidden unit tests — and defined **pass@k**: the probability that at least one of k samples passes, estimated with the paper's unbiased estimator rather than naive resampling ([Codex paper, arXiv 2107.03374](https://arxiv.org/abs/2107.03374)). pass@1 measures deployment reality (one shot must work); pass@k with k>1 measures capability given selection — the gap between them is what verifiers and best-of-n buy you. Caveat: execution-based eval is only as strong as its tests — EvalPlus showed HumanEval's tests were weak enough that scores dropped sharply under 80× test augmentation ([arXiv 2305.01210](https://arxiv.org/abs/2305.01210)). For your own code-agent evals, the recipe is sandboxed execution ([06](06-extension-layer.md)) + rigorous test suites + repo-realistic tasks; the public repo-scale benchmark, SWE-bench, lives in [15](15-benchmarks-appendix.md).
+Code is the lucky modality: outputs are **executable**, so evaluation can be objective. **HumanEval** established the pattern — 164 hand-written problems, generated code judged by hidden unit tests — and defined **pass@k**: the probability that at least one of k samples passes, estimated with the paper's unbiased estimator rather than naive resampling ([Codex paper, arXiv 2107.03374](https://arxiv.org/abs/2107.03374)). pass@1 measures deployment reality (one shot must work); pass@k with k>1 measures capability given selection — the gap between them is what verifiers and best-of-n buy you. Caveat: execution-based eval is only as strong as its tests — EvalPlus showed HumanEval's tests were weak enough that scores dropped sharply under 80× test augmentation ([arXiv 2305.01210](https://arxiv.org/abs/2305.01210)). For your own code-agent evals, the recipe is sandboxed execution ([06](06-extension-layer.md)) + rigorous test suites + repo-realistic tasks; the public repo-scale benchmark, SWE-bench, lives in [16](16-benchmarks-appendix.md).
 
 ### 1.8 SQL / text-to-SQL evaluation
 
-The metric that matters is **execution accuracy** — run predicted and gold SQL against the live database and compare result sets — because string-matching SQL fails on the many syntactically different, semantically identical queries. **Spider** established cross-domain generalization (10K+ questions over 200 databases, unseen schemas at test time — [arXiv 1809.08887](https://arxiv.org/abs/1809.08887)); **BIRD** made it enterprise-realistic with 95 large, *dirty* databases, external-knowledge requirements, and efficiency scoring — where human experts hit ~93% while early GPT-4 managed ~52% ([arXiv 2305.03111](https://arxiv.org/abs/2305.03111)), with 2025 SOTA around ~72% ([Snowflake Arctic-Text2SQL-R1](https://www.snowflake.com/en/blog/engineering/arctic-text2sql-r1-sql-generation-benchmark/)). Then the trust caveat, rhyming with [15 §3](15-benchmarks-appendix.md): a VLDB 2026 audit found pervasive annotation errors — ~53% of sampled BIRD tasks affected, and binary execution-match agreeing with human experts only ~62% of the time ([arXiv 2601.08778](https://arxiv.org/html/2601.08778v3)). Lesson for your NL→SQL surface: build execution-based evals on *your* schemas with hand-verified gold results, score result-set equivalence (not exact match), and audit the gold answers — the benchmark's biggest failure mode was wrong answer keys, and yours will be too.
+The metric that matters is **execution accuracy** — run predicted and gold SQL against the live database and compare result sets — because string-matching SQL fails on the many syntactically different, semantically identical queries. **Spider** established cross-domain generalization (10K+ questions over 200 databases, unseen schemas at test time — [arXiv 1809.08887](https://arxiv.org/abs/1809.08887)); **BIRD** made it enterprise-realistic with 95 large, *dirty* databases, external-knowledge requirements, and efficiency scoring — where human experts hit ~93% while early GPT-4 managed ~52% ([arXiv 2305.03111](https://arxiv.org/abs/2305.03111)), with 2025 SOTA around ~72% ([Snowflake Arctic-Text2SQL-R1](https://www.snowflake.com/en/blog/engineering/arctic-text2sql-r1-sql-generation-benchmark/)). Then the trust caveat, rhyming with [16 §3](16-benchmarks-appendix.md): a VLDB 2026 audit found pervasive annotation errors — ~53% of sampled BIRD tasks affected, and binary execution-match agreeing with human experts only ~62% of the time ([arXiv 2601.08778](https://arxiv.org/html/2601.08778v3)). Lesson for your NL→SQL surface: build execution-based evals on *your* schemas with hand-verified gold results, score result-set equivalence (not exact match), and audit the gold answers — the benchmark's biggest failure mode was wrong answer keys, and yours will be too.
 
 ## 2. Landmark papers — what each teaches a platform team
 
@@ -56,7 +56,7 @@ The metric that matters is **execution accuracy** — run predicted and gold SQL
 | **MMLU** ([arXiv 2009.03300](https://arxiv.org/abs/2009.03300)) | No broad knowledge yardstick | 57-subject multiple-choice exam corpus | Contamination, flawed keys, saturated at frontier; multiple-choice ≠ generation | The lifecycle warning: every static benchmark **saturates and contaminates** — plan your internal suites' retirement the day you adopt them ([12 §2](12-eval-pipelines-production.md) refresh cadence) |
 | **SimpleQA** ([OpenAI](https://openai.com/index/introducing-simpleqa/); [arXiv 2411.04368](https://arxiv.org/abs/2411.04368)) | Factuality + calibration in short answers | 4,326 adversarially-collected questions; graded correct / incorrect / **not attempted** | Short-form, parametric knowledge only | The three-way grading is the keeper: **rewarding abstention** measures whether the model knows what it knows — adopt it in your rubrics ([09](09-eval-metrics.md)); even the gold keys needed fixing later ([SimpleQA Verified, arXiv 2509.07968](https://huggingface.co/papers/2509.07968)) |
 
-One-line pointers: the **Ragas** paper and RAG metric suite are covered in [10](10-rag-evaluation.md); **GAIA** and **SWE-bench** as agent benchmarks are covered in [15](15-benchmarks-appendix.md).
+One-line pointers: the **Ragas** paper and RAG metric suite are covered in [10](10-rag-evaluation.md); **GAIA** and **SWE-bench** as agent benchmarks are covered in [16](16-benchmarks-appendix.md).
 
 ## 3. Recommended tooling stack
 
@@ -70,7 +70,7 @@ Reconciled with the platform picks in [07 §4](07-evaluation-observability.md) a
 | RAG evaluation | Ragas, ARES, TruLens | Metrics and mechanics in [10](10-rag-evaluation.md) |
 | Agent evaluation | Framework table in [11](11-agent-evaluation.md) | Trajectory, tool-choice, multi-turn |
 | Red teaming / safety | PyRIT, garak, promptfoo red-team, HarmBench harness | §1.3–1.4 above |
-| Benchmark datasets | HELM scenarios, MMLU, TruthfulQA, SimpleQA, RULER, BIRD, HumanEval(+)  | Directional signal only — the gate is your own suite ([15 §3](15-benchmarks-appendix.md)) |
+| Benchmark datasets | HELM scenarios, MMLU, TruthfulQA, SimpleQA, RULER, BIRD, HumanEval(+)  | Directional signal only — the gate is your own suite ([16 §3](16-benchmarks-appendix.md)) |
 | Labeling & annotation | **Label Studio** ([labelstud.io](https://labelstud.io/)), **Argilla** ([argilla.io](https://argilla.io/), HF-acquired) | Human review queues for golden-set promotion and judge calibration |
 | Judge models (self-hosted) | Prometheus 2, tuned open-weights + RewardBench for judge QA | §1.2 above |
 | Visualization / dashboards | Platform-native dashboards; Grafana on OTel metrics for ops overlays | Trend lines per slice, per version |
@@ -94,10 +94,10 @@ Four progressive builds; each produces a running artifact and exercises a specif
 | 7–8 | Agent evaluation: trajectories, tools, multi-turn | [11](11-agent-evaluation.md) | Project 3 complete |
 | 9 | Pipelines & production: CI/CD, versioning, online signals | [12](12-eval-pipelines-production.md) | Project 4 complete |
 | 10 | Advanced topics: synthetic data, red teaming, safety, long-context, code/SQL | [13 §1](13-eval-advanced-and-program.md) | Red-team run + synthetic-data expansion of project 1's dataset |
-| 11 | Integration: pipeline build hardening | [12](12-eval-pipelines-production.md), [14](14-reference-architecture.md) | Capstone skeleton running end-to-end |
-| 12 | Papers week: read §2's landmarks; **replicate one published eval** (e.g., MT-Bench judging on 20 prompts, or a RULER length-sweep on one model) | [13 §2](13-eval-advanced-and-program.md), [15](15-benchmarks-appendix.md) | Replication memo: where your numbers diverged and why |
+| 11 | Integration: pipeline build hardening | [12](12-eval-pipelines-production.md), [15](15-reference-architecture.md) | Capstone skeleton running end-to-end |
+| 12 | Papers week: read §2's landmarks; **replicate one published eval** (e.g., MT-Bench judging on 20 prompts, or a RULER length-sweep on one model) | [13 §2](13-eval-advanced-and-program.md), [16](16-benchmarks-appendix.md) | Replication memo: where your numbers diverged and why |
 
-**Capstone — an AI Evaluation Platform.** The platform-engineering-leader's capstone: not another chatbot, but the *system that judges them* — a working miniature of pillar ⑤ and the flywheel's gate ([14 §3](14-reference-architecture.md)).
+**Capstone — an AI Evaluation Platform.** The platform-engineering-leader's capstone: not another chatbot, but the *system that judges them* — a working miniature of pillar ⑤ and the flywheel's gate ([15 §3](15-reference-architecture.md)).
 
 ```mermaid
 flowchart TB
@@ -140,4 +140,4 @@ Required capabilities, each mapped to where the dossier specifies it: dataset ma
 - [ ] Every landmark-paper lesson has a local instantiation: multi-dimensional matrices (HELM), calibrated judges (MT-Bench), separability-measured internal benchmarks (Arena-Hard), abstention-aware grading (SimpleQA), and planned benchmark retirement (MMLU).
 - [ ] The team has **built, not just read**: the four projects shipped, and the capstone eval platform gates a real change end-to-end.
 
-→ Continue to [Reference Architecture](14-reference-architecture.md).
+→ Continue to [Reference Architecture](15-reference-architecture.md).
