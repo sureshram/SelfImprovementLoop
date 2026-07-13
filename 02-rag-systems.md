@@ -2,7 +2,7 @@
 
 > **TL;DR.** A RAG system lets a language model **look things up before it answers** — it retrieves relevant documents from an external knowledge store and generates a response *grounded in* what it found. It solves hallucination, stale knowledge, and the "model has never seen my private data" problem far more cheaply than fine-tuning. It works through two pipelines (index the knowledge; retrieve + generate at query time), fails most often at the **retrieval step and the input data**, is fixed with hybrid retrieval, reranking, self-checking loops, and evaluation gates, and is served by a mature 2026 ecosystem: open-source frameworks (LangChain, LlamaIndex, Haystack), vector databases (pgvector, Qdrant, Weaviate, Milvus vs managed Pinecone), and enterprise platforms (Glean, Squirro, hyperscaler RAG stacks).
 
-Related: [Research Foundations](01-research-foundations.md) (context engineering is RAG's sibling discipline) · [Orchestration](04-orchestration.md) (semantic memory *is* internal RAG) · [Extension Layer](06-extension-layer.md) (retrieval as a capability) · [Evaluation & Observability](07-evaluation-observability.md)
+Related: [Research Foundations](01-research-foundations.md) (context engineering is RAG's sibling discipline) · [Orchestration](04-orchestration.md) (semantic memory *is* internal RAG) · [AI Memory Architecture](14-ai-memory-architecture.md) (why memory and RAG are not the same problem, §2.3 there) · [Extension Layer](06-extension-layer.md) (retrieval as a capability) · [Evaluation & Observability](07-evaluation-observability.md)
 
 ---
 
@@ -176,7 +176,7 @@ flowchart LR
     Prod["Production traces<br/>+ user feedback"] --> Eval
 ```
 
-This is the dossier's flywheel ([15 §3](15-reference-architecture.md)) applied to retrieval: production failures become eval cases, mitigations must pass the gate, and the RAG system improves in bounded, verified steps.
+This is the dossier's flywheel ([16 §3](16-reference-architecture.md)) applied to retrieval: production failures become eval cases, mitigations must pass the gate, and the RAG system improves in bounded, verified steps.
 
 ## 6. Tools & technologies
 
@@ -276,7 +276,7 @@ Note how the industries with the strongest ROI are exactly those where **the cos
 - **Agentic RAG is the harness loop specialized for evidence** ([03](03-agent-harness.md)): plan the query, execute retrieval, *verify sufficiency* — PEV with a library card.
 - **Ragas-style metrics slot into the three-tier eval system** ([07 §2](07-evaluation-observability.md)) as the retrieval-specific unit evals; retrieved-content sanitization is an instance of the input guardrail layer ([05 §2](05-guardrails-reliability.md)).
 
-→ Continue to [Agent Harness](03-agent-harness.md) · all sources also indexed in the [Bibliography](17-bibliography.md).
+→ Continue to [Agent Harness](03-agent-harness.md) · all sources also indexed in the [Bibliography](18-bibliography.md).
 
 ---
 

@@ -1,14 +1,14 @@
-# 14 · Platform Services — The Production Ring Around the Runtime
+# 15 · Platform Services — The Production Ring Around the Runtime
 
 > The five pillars make an agent *good*; platform services make it a *product*. Everything in [00](00-overview.md)–[13](13-eval-advanced-and-program.md) lives inside the runtime boundary — the loop, memory, guardrails, tools, evals. This document covers the ring of services *around* that boundary that every multi-user, multi-agent deployment needs: the model gateway, identity for humans **and** agents, secrets, tenancy, the session/API surface, the agent registry, durable jobs, cost governance, and audit. None of it is agent-specific in origin — all of it changes shape when the workload is an autonomous loop that spends money and takes actions.
 
-Related: [Extension Layer](06-extension-layer.md) · [Orchestration](04-orchestration.md) · [Evaluation & Observability](07-evaluation-observability.md) · [Reference Architecture](15-reference-architecture.md)
+Related: [Extension Layer](06-extension-layer.md) · [Orchestration](04-orchestration.md) · [Evaluation & Observability](07-evaluation-observability.md) · [Reference Architecture](16-reference-architecture.md)
 
 ---
 
 ## 1. The sixth plane
 
-The reference architecture ([15 §1](15-reference-architecture.md)) organizes the runtime into five planes. Platform services form a **sixth plane — the boundary ring**: every request enters through it, every credential is issued by it, every dollar is metered by it, and every action is attributable because of it.
+The reference architecture ([16 §1](16-reference-architecture.md)) organizes the runtime into five planes. Platform services form a **sixth plane — the boundary ring**: every request enters through it, every credential is issued by it, every dollar is metered by it, and every action is attributable because of it.
 
 ```mermaid
 flowchart TB
@@ -75,7 +75,7 @@ Trade-off: a self-hosted gateway (LiteLLM, Portkey OSS) keeps data residency; ma
 
 [06 §4](06-extension-layer.md) covers authz at the **tool boundary** (scoped tokens per capability). The platform needs two more layers above it:
 
-1. **Human identity.** SSO for the people who build, deploy, and operate agents; RBAC over environments and agent configs (who may edit a prompt that ships to production — the flywheel gate in [15 §3](15-reference-architecture.md) assumes this exists).
+1. **Human identity.** SSO for the people who build, deploy, and operate agents; RBAC over environments and agent configs (who may edit a prompt that ships to production — the flywheel gate in [16 §3](16-reference-architecture.md) assumes this exists).
 2. **Agent identity.** Agents become **first-class principals** with their own identities — distinct from the users they serve — so their actions can be independently permissioned, rate-limited, and audited ("Agent as Principal", [Auth0 for AI Agents, May 2026](https://www.okta.com/newsroom/articles/auth0-may-2026-product-innovations/)). A 2026 survey frames agent identity as six capabilities — authentication, authorization/delegation, credentials, portable identity, provenance, governance — and finds no current solution covers them all ([arXiv 2604.23280](https://arxiv.org/pdf/2604.23280)).
 3. **Delegation.** The hard part: an agent acting *on behalf of* a user. The mechanism is **OAuth 2.0 token exchange (RFC 8693)** — the agent trades its identity token for a short-lived, down-scoped token carrying the user's delegated permissions, never the user's credentials ([Okta token-exchange guide](https://developer.okta.com/docs/guides/ai-agent-token-exchange/authserver/main/)). Cross App Access (XAA) extends this pattern across app boundaries ([Okta](https://www.okta.com/blog/ai/agent-security-identity-authorization/)).
 
@@ -112,7 +112,7 @@ The standard architecture is **hybrid/namespace isolation** — shared infrastru
 
 ## 6. Session & API surface
 
-The deployment view ([15 §6](15-reference-architecture.md)) shows stateless workers over durable stores — the session layer is how *clients* get the same property. Plain SSE token streaming works for chat, but agentic workloads (tool calls, minutes-long tasks, multi-device users) need **durable sessions**: the server tracks delivery offsets so a client that drops at minute 4 of a 5-minute task reconnects and resumes at the exact token, on any device — instead of restarting and re-spending the compute ([WebSocket.org — AI streaming](https://websocket.org/guides/use-cases/ai-streaming/)).
+The deployment view ([16 §6](16-reference-architecture.md)) shows stateless workers over durable stores — the session layer is how *clients* get the same property. Plain SSE token streaming works for chat, but agentic workloads (tool calls, minutes-long tasks, multi-device users) need **durable sessions**: the server tracks delivery offsets so a client that drops at minute 4 of a 5-minute task reconnects and resumes at the exact token, on any device — instead of restarting and re-spending the compute ([WebSocket.org — AI streaming](https://websocket.org/guides/use-cases/ai-streaming/)).
 
 - **Transport:** SSE for one-way token streams; WebSockets when the client must interject mid-run (approvals, corrections) ([WebSockets and AI](https://websocket.org/guides/websockets-and-ai/)).
 - **Protocol:** **AG-UI** is the emerging open standard for the agent↔frontend edge — typed event streams (state deltas, messages, generative UI, **intervention requests**) over pluggable transports ([AG-UI overview](https://starlog.is/articles/ai-agents/ag-ui-protocol-ag-ui/)). Intervention events are how the human-in-the-loop gate ([05 §2](05-guardrails-reliability.md)) actually reaches a screen.
@@ -126,7 +126,7 @@ The registry carries the platform metadata the flywheel depends on: **version hi
 
 ## 8. Async job infrastructure
 
-The "task queue/scheduler" box in the deployment view ([15 §6](15-reference-architecture.md)) is a real subsystem. Agent tasks are long-running, expensive, and non-deterministic — they must survive worker crashes, deploys, and provider outages without re-executing completed (paid-for) steps. That is **durable execution**: persist every step's result; on failure, replay history to reconstruct state and resume from the failure point ([Inngest](https://www.inngest.com/blog/durable-execution-key-to-harnessing-ai-agents); [Temporal model](https://www.kunalganglani.com/blog/temporal-workflow-engine-guide)). The pattern went mainstream in 2025–26 — Temporal, Inngest, Restate, LangGraph checkpointing, cloud-native workflow services ([production survey](https://agentmarketcap.ai/blog/2026/04/10/durable-agent-execution-production-temporal-modal-event-sourced)).
+The "task queue/scheduler" box in the deployment view ([16 §6](16-reference-architecture.md)) is a real subsystem. Agent tasks are long-running, expensive, and non-deterministic — they must survive worker crashes, deploys, and provider outages without re-executing completed (paid-for) steps. That is **durable execution**: persist every step's result; on failure, replay history to reconstruct state and resume from the failure point ([Inngest](https://www.inngest.com/blog/durable-execution-key-to-harnessing-ai-agents); [Temporal model](https://www.kunalganglani.com/blog/temporal-workflow-engine-guide)). The pattern went mainstream in 2025–26 — Temporal, Inngest, Restate, LangGraph checkpointing, cloud-native workflow services ([production survey](https://agentmarketcap.ai/blog/2026/04/10/durable-agent-execution-production-temporal-modal-event-sourced)).
 
 This is the same event-sourced state design as [04 §2](04-orchestration.md) — the platform question is *where it runs*: queues with per-tenant fairness (§5), cron for scheduled agents, retry policies that distinguish transient provider errors from real failures ([05 §3](05-guardrails-reliability.md)), and timers/signals so a workflow can park for hours awaiting a human approval (§6) without holding a worker. Research is pushing one level deeper — transactional tool use, so a crashed multi-tool step rolls back atomically instead of half-applying ([Atomix, arXiv 2602.14849](https://arxiv.org/pdf/2602.14849)).
 
@@ -150,7 +150,7 @@ Scattered pieces already exist — PII-scrubbed traces ([12 §2](12-eval-pipelin
 
 ## 11. The request path, end to end
 
-Where the ring sits on a single request — compare the runtime-internal trace in [15 §2](15-reference-architecture.md):
+Where the ring sits on a single request — compare the runtime-internal trace in [16 §2](16-reference-architecture.md):
 
 ```mermaid
 sequenceDiagram
@@ -172,7 +172,7 @@ sequenceDiagram
     Note over IAM,GW: every hop: tenant-scoped, budget-checked,<br/>audit-logged with shared correlation ID
 ```
 
-**Build order:** these services slot into the roadmap ([15 §5](15-reference-architecture.md)) rather than extending it — gateway + secrets belong in Phase 0–1 (they're cheap early and painful to retrofit), sessions/API and job infra in Phase 2, tenancy + identity-for-agents + registry in Phase 3, cost and data governance hardening alongside the Phase 4 flywheel (the registry is where gate-passing versions get promoted).
+**Build order:** these services slot into the roadmap ([16 §5](16-reference-architecture.md)) rather than extending it — gateway + secrets belong in Phase 0–1 (they're cheap early and painful to retrofit), sessions/API and job infra in Phase 2, tenancy + identity-for-agents + registry in Phase 3, cost and data governance hardening alongside the Phase 4 flywheel (the registry is where gate-passing versions get promoted).
 
 ## 12. What stays out of scope
 
@@ -180,4 +180,4 @@ Two deliberate exclusions, consistent with [00 §1](00-overview.md): **inference
 
 ---
 
-→ Continue to the capstone: [Reference Architecture](15-reference-architecture.md) · sources indexed in the [Bibliography](17-bibliography.md).
+→ Continue to the capstone: [Reference Architecture](16-reference-architecture.md) · sources indexed in the [Bibliography](18-bibliography.md).

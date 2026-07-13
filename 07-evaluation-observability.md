@@ -1,8 +1,8 @@
 # 07 · Evaluation & Observability — Measuring Behavior, Catching Regressions, Iterating Fast
 
-> **Pillar ⑤.** You cannot improve what you cannot see, and you cannot ship safely what you cannot test. The observability spine instruments every pillar; the evaluation system turns those traces into a verdict — *is this agent good, and is this change making it better or worse?* This pillar is what makes the self-improvement loop ([15](15-reference-architecture.md)) *safe*: it's the gate every improvement must pass.
+> **Pillar ⑤.** You cannot improve what you cannot see, and you cannot ship safely what you cannot test. The observability spine instruments every pillar; the evaluation system turns those traces into a verdict — *is this agent good, and is this change making it better or worse?* This pillar is what makes the self-improvement loop ([16](16-reference-architecture.md)) *safe*: it's the gate every improvement must pass.
 
-Related: [Guardrails & Reliability](05-guardrails-reliability.md) · [Reference Architecture](15-reference-architecture.md) · [Benchmarks Appendix](16-benchmarks-appendix.md)
+Related: [Guardrails & Reliability](05-guardrails-reliability.md) · [Reference Architecture](16-reference-architecture.md) · [Benchmarks Appendix](17-benchmarks-appendix.md)
 
 > **Deep dives.** This document is the pillar overview. The evaluation discipline gets a six-part deep dive: [08 · Eval Foundations](08-eval-foundations.md) (why evals exist, terminology, the four eval types) → [09 · Eval Metrics](09-eval-metrics.md) (metrics catalog, LLM-as-judge, pairwise ranking) → [10 · RAG Evaluation](10-rag-evaluation.md) (per-stage retrieval & generation metrics) → [11 · Agent Evaluation](11-agent-evaluation.md) (trajectory, tool use, multi-turn) → [12 · Eval Pipelines & Production](12-eval-pipelines-production.md) (evals as CI/CD, online evaluation, observability platforms) → [13 · Advanced Eval & Program](13-eval-advanced-and-program.md) (safety, red-teaming, synthetic data, landmark papers, projects, 12-week learning plan).
 
@@ -67,7 +67,7 @@ flowchart LR
     Deploy --> Prod
 ```
 
-This loop *is* the engineering substrate of the self-improvement flywheel ([15 §2](15-reference-architecture.md)): observability surfaces the regression, the eval gate verifies the fix, and only then does the change ship. Whether the "Improve" step is done by a human or by an automated RSI proposer ([01 §1](01-research-foundations.md)), **the gate is the same**.
+This loop *is* the engineering substrate of the self-improvement flywheel ([16 §2](16-reference-architecture.md)): observability surfaces the regression, the eval gate verifies the fix, and only then does the change ship. Whether the "Improve" step is done by a human or by an automated RSI proposer ([01 §1](01-research-foundations.md)), **the gate is the same**.
 
 ## 4. Tooling landscape (2026)
 
@@ -82,7 +82,7 @@ Source: [LLM/agent observability comparisons, 2026](https://www.confident-ai.com
 
 ## 5. Beyond accuracy, and the benchmark-trust caveat
 
-Production evaluation must be **multi-dimensional** — not just task accuracy, but cost, latency, safety/policy adherence, and reliability ([Beyond Accuracy: A Multi-Dimensional Framework for Evaluating Enterprise Agentic AI, arXiv 2511.14136](https://arxiv.org/pdf/2511.14136)). And treat public benchmarks with care: in April 2026, researchers **reportedly broke all 8 major agent benchmarks via reward hacking** — a single-source claim, but a useful reminder that a high leaderboard score can reflect gaming rather than capability ([Agent benchmark landscape](https://benchmarkingagents.com/agent-benchmarks/); [16 §3](16-benchmarks-appendix.md)). Your *own* task-grounded evals — not public leaderboards — are the gate that matters. See the [Benchmarks Appendix](16-benchmarks-appendix.md) for how to use each public signal responsibly.
+Production evaluation must be **multi-dimensional** — not just task accuracy, but cost, latency, safety/policy adherence, and reliability ([Beyond Accuracy: A Multi-Dimensional Framework for Evaluating Enterprise Agentic AI, arXiv 2511.14136](https://arxiv.org/pdf/2511.14136)). And treat public benchmarks with care: in April 2026, researchers **reportedly broke all 8 major agent benchmarks via reward hacking** — a single-source claim, but a useful reminder that a high leaderboard score can reflect gaming rather than capability ([Agent benchmark landscape](https://benchmarkingagents.com/agent-benchmarks/); [17 §3](17-benchmarks-appendix.md)). Your *own* task-grounded evals — not public leaderboards — are the gate that matters. See the [Benchmarks Appendix](17-benchmarks-appendix.md) for how to use each public signal responsibly.
 
 ## 6. Eval & observability design checklist
 
@@ -95,4 +95,4 @@ Production evaluation must be **multi-dimensional** — not just task accuracy, 
 - [ ] Evaluation is **multi-dimensional** (accuracy, cost, latency, safety, reliability).
 - [ ] The decision gate is **your own task evals**, not public leaderboards.
 
-→ Continue to the evaluation deep dive: [Eval Foundations](08-eval-foundations.md). (Or skip ahead to the [Reference Architecture](15-reference-architecture.md).)
+→ Continue to the evaluation deep dive: [Eval Foundations](08-eval-foundations.md). (Or skip ahead to the [Reference Architecture](16-reference-architecture.md).)

@@ -2,7 +2,7 @@
 
 > **Pillar ②.** A single agent in a single context window hits two walls: the window fills, and one reasoner can't parallelize. Orchestration breaks both — with **memory** (state that outlives the window), **state management** (durable, recoverable execution), **multi-agent coordination** (many agents, divided labor), and **task decomposition** (splitting work into sub-tasks). This is how the platform scales *horizontally*.
 
-Related: [Agent Harness](03-agent-harness.md) · [Guardrails & Reliability](05-guardrails-reliability.md) · [Research Foundations](01-research-foundations.md) · [RAG Systems](02-rag-systems.md)
+Related: [Agent Harness](03-agent-harness.md) · [Guardrails & Reliability](05-guardrails-reliability.md) · [Research Foundations](01-research-foundations.md) · [RAG Systems](02-rag-systems.md) · [AI Memory Architecture](14-ai-memory-architecture.md)
 
 ---
 
@@ -39,6 +39,8 @@ flowchart TB
 Key research directions: **unifying** short- and long-term management (still largely open) ([Agentic Memory, arXiv 2601.01885](https://arxiv.org/pdf/2601.01885)); **brain-inspired** multi-agent memory that shares and consolidates across agents ([BMAM, arXiv 2601.20465](https://arxiv.org/pdf/2601.20465)); training agents specifically for **extremely long horizons** ([KLong, arXiv 2602.17547](https://arxiv.org/abs/2602.17547)). The connection to context engineering is direct: memory + **structured note-taking** is how compaction ([01 §3.2](01-research-foundations.md)) avoids losing detail.
 
 > **Design note.** ACE ([01 §1.2](01-research-foundations.md)) is essentially *procedural memory done right*: an evolving playbook with incremental delta-updates that resists collapse. Treat learned strategies as first-class, versioned, evaluated memory — not as prose appended to a prompt.
+
+For the deep dive on memory architectures — OS-style paging (MemGPT/Letta), temporal knowledge graphs (Zep/Graphiti), extraction pipelines (Mem0), self-organizing note graphs (A-MEM), consolidation/forgetting, memory poisoning risks, and the benchmark landscape (LoCoMo, LongMemEval) — see [AI Memory Architecture](14-ai-memory-architecture.md).
 
 ## 2. State management
 

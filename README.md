@@ -40,10 +40,11 @@ python3 -m http.server 8000
 | 11 | [Agent Evaluation](11-agent-evaluation.md) | Trajectory, tool-selection, planning, multi-turn evaluation + agent-eval frameworks |
 | 12 | [Eval Pipelines & Production](12-eval-pipelines-production.md) | Evals as CI/CD: golden datasets, versioning, regression gates; online eval & observability platforms |
 | 13 | [Advanced Eval & Program](13-eval-advanced-and-program.md) | Safety/red-teaming/synthetic-data topics, landmark papers, hands-on projects, 12-week plan, capstone |
-| 14 | [Platform Services](14-platform-services.md) | The production ring: model gateway, identity & delegation, secrets, tenancy, sessions/API, agent registry, durable jobs, cost & data governance |
-| 15 | [Reference Architecture](15-reference-architecture.md) | End-to-end platform blueprint, sequence + deployment views, the flywheel |
-| 16 | [Benchmarks Appendix](16-benchmarks-appendix.md) | Benchmark landscape table + how to use each signal |
-| 17 | [Bibliography](17-bibliography.md) | All sources, grouped, with annotations |
+| 14 | [AI Memory Architecture](14-ai-memory-architecture.md) | Memory types (working/episodic/semantic/procedural), retrieval-vs-memory, open-source & commercial systems, risks, benchmarks |
+| 15 | [Platform Services](15-platform-services.md) | The production ring: model gateway, identity & delegation, secrets, tenancy, sessions/API, agent registry, durable jobs, cost & data governance |
+| 16 | [Reference Architecture](16-reference-architecture.md) | End-to-end platform blueprint, sequence + deployment views, the flywheel |
+| 17 | [Benchmarks Appendix](17-benchmarks-appendix.md) | Benchmark landscape table + how to use each signal |
+| 18 | [Bibliography](18-bibliography.md) | All sources, grouped, with annotations |
 
 ## The five pillars at a glance
 
@@ -53,4 +54,4 @@ python3 -m http.server 8000
 4. **Extension layer** — the fast path to bring new tools, APIs, and environments online (MCP + sandboxes).
 5. **Evaluation & observability** — measure agent behavior, catch regressions, iterate quickly.
 
-> **Provenance & scope.** Every non-obvious claim links to a source in the document and in [17-bibliography](17-bibliography.md). Nothing here is sent to external services — it is a local set of files.
+> **Provenance & scope.** Every non-obvious claim links to a source in the document and in [18-bibliography](18-bibliography.md). Nothing here is sent to external services — it is a local set of files.

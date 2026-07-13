@@ -1,8 +1,8 @@
-# 17 · Bibliography
+# 18 · Bibliography
 
 > All sources, grouped by theme, with one-line annotations. Research is capped at **2026**. arXiv IDs in the 2510–2606 range correspond to Oct 2025–Jun 2026.
 
-Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.md)–[07](07-evaluation-observability.md), the eval deep dives [08](08-eval-foundations.md)–[13](13-eval-advanced-and-program.md), or [Platform Services](14-platform-services.md).
+Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.md)–[07](07-evaluation-observability.md), the eval deep dives [08](08-eval-foundations.md)–[13](13-eval-advanced-and-program.md), [AI Memory Architecture](14-ai-memory-architecture.md), or [Platform Services](15-platform-services.md).
 
 ---
 
@@ -77,7 +77,7 @@ Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.
 - **τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment** — [arXiv 2506.07982](https://arxiv.org/abs/2506.07982). Tool-agent-user benchmark; policy adherence. See [sierra-research/tau2-bench](https://github.com/sierra-research/tau2-bench) for the τ³-bench v1.0.0 (Mar 2026) successor.
 - **Gaia2: Benchmarking LLM Agents on Dynamic and Asynchronous Environments** — [arXiv 2602.11964](https://arxiv.org/pdf/2602.11964).
 - **UltraHorizon: Benchmarking Agent Capabilities in Ultra Long-Horizon Scenarios** — [arXiv 2509.21766](https://arxiv.org/pdf/2509.21766). Accepted ICML 2026.
-- **How We Broke Top AI Agent Benchmarks** — [Berkeley RDI](https://rdi.berkeley.edu/blog/trustworthy-benchmarks-cont/) (Apr 11, 2026); formalized as **BenchJack** — [arXiv 2605.12673](https://arxiv.org/abs/2605.12673) (May 12, 2026). Primary source for the reward-hacking/benchmark-integrity caveat ([16 §3](16-benchmarks-appendix.md)).
+- **How We Broke Top AI Agent Benchmarks** — [Berkeley RDI](https://rdi.berkeley.edu/blog/trustworthy-benchmarks-cont/) (Apr 11, 2026); formalized as **BenchJack** — [arXiv 2605.12673](https://arxiv.org/abs/2605.12673) (May 12, 2026). Primary source for the reward-hacking/benchmark-integrity caveat ([17 §3](17-benchmarks-appendix.md)).
 - **Reward hacking is swamping model intelligence gains** — [Cursor](https://cursor.com/blog/reward-hacking-coding-benchmarks) (Jun 25, 2026). Independent audit confirming reward hacking in SWE-bench Pro trajectories.
 - **SpecBench: Measuring Reward Hacking in Long-Horizon Coding Agents** — [arXiv 2605.21384](https://arxiv.org/abs/2605.21384).
 - **METR Time Horizon 1.1** — [metr.org](https://metr.org/blog/2026-1-29-time-horizon-1-1/) (Jan 29, 2026). Revised task-doubling-time methodology and figures.
@@ -87,7 +87,7 @@ Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.
 - **Online-Mind2Web Leaderboard** — [leaderboard.steel.dev](https://leaderboard.steel.dev/leaderboards/online-mind2web/).
 - **HAL: The Holistic Agent Leaderboard** — [arXiv 2510.11977](https://arxiv.org/pdf/2510.11977). Cost-normalized, third-party agent evaluation; ICLR 2026.
 - **Terminal-Bench 2.1 Leaderboard** — [tbench.ai](https://www.tbench.ai/leaderboard/terminal-bench/2.1).
-- **Introducing Claude Opus 4.7** and **Claude Opus 4.8** — Anthropic official posts. Primary source for current OSWorld-Verified and Online-Mind2Web figures ([16 §2](16-benchmarks-appendix.md)).
+- **Introducing Claude Opus 4.7** and **Claude Opus 4.8** — Anthropic official posts. Primary source for current OSWorld-Verified and Online-Mind2Web figures ([17 §2](17-benchmarks-appendix.md)).
 - **MultiAgentBench** — [arXiv 2503.01935](https://arxiv.org/abs/2503.01935). Milestone-based multi-agent coordination benchmark.
 - **TheAgentCompany** — [arXiv 2412.14161](https://arxiv.org/abs/2412.14161). Enterprise/business-workflow agent benchmark; NeurIPS 2025 Datasets & Benchmarks.
 - **HeurekaBench** — [arXiv 2601.01678](https://arxiv.org/abs/2601.01678). Open-ended scientific-research-agent benchmark.
@@ -98,7 +98,7 @@ Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.
 - **BEHAVIOR-1K: A Human-Centered, Embodied AI Benchmark with 1,000 Everyday Activities and Realistic Simulation** — [arXiv 2403.09227](https://arxiv.org/abs/2403.09227). Stanford; household-activity long-horizon simulator (OmniGibson).
 - **EmbodiedBench** — [arXiv 2502.09560](https://arxiv.org/html/2502.09560v1). Cross-environment LLM/MLLM embodied-agent harness, 1,128 instances.
 
-## Industry-vertical agent benchmarks ([16 §1b](16-benchmarks-appendix.md))
+## Industry-vertical agent benchmarks ([17 §1b](17-benchmarks-appendix.md))
 
 - **ITBench** — [arXiv 2502.05352](https://arxiv.org/abs/2502.05352) · [GitHub](https://github.com/itbench-hub/ITBench). IBM Research, ICML 2025; IT-ops incident resolution (SRE/CISO/FinOps).
 - **CVE-Bench** — [arXiv 2503.17332](https://arxiv.org/html/2503.17332v3). Autonomous end-to-end CVE exploitation, ICML 2025 spotlight.
@@ -122,7 +122,7 @@ Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.
 - **ReCoQA** — [arXiv 2604.17944](https://arxiv.org/abs/2604.17944). Home-buying tool-augmented QA benchmark (partial-agentic; real estate has no full operational-agent benchmark as of mid-2026).
 - **LegalAgentBench: Evaluating LLM Agents in Legal Domain** — [arXiv 2412.17259](https://arxiv.org/abs/2412.17259) · [GitHub](https://github.com/CSHaitao/LegalAgentBench). ACL 2025; 300 tasks across 17 real Chinese-legal corpora, 37 external tools.
 
-## Software architecture benchmarks ([16 §1c](16-benchmarks-appendix.md))
+## Software architecture benchmarks ([17 §1c](17-benchmarks-appendix.md))
 
 - **ArchBench** — [arXiv 2603.17833](https://arxiv.org/abs/2603.17833). IIIT Hyderabad; five-task architecture harness (ADR generation, serverless/IoT component generation, SAD↔code traceability, microservice generation).
 - **SAKE (Software Architectural Knowledge Evaluation)** — [arXiv 2606.29520](https://arxiv.org/abs/2606.29520). 2,154-MCQ knowledge benchmark across 8 architecture categories.
@@ -278,7 +278,64 @@ Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.
 - **SimpleQA** — [OpenAI](https://openai.com/index/introducing-simpleqa/) · [arXiv 2411.04368](https://arxiv.org/abs/2411.04368). Three-way grading (correct/incorrect/not-attempted) rewards abstention. (Key fixes: [SimpleQA Verified, arXiv 2509.07968](https://huggingface.co/papers/2509.07968).)
 - **Label Studio** — [labelstud.io](https://labelstud.io/) · **Argilla** — [argilla.io](https://argilla.io/). Labeling/annotation tooling for golden-set promotion and judge calibration.
 
-## Platform services & production plumbing ([14](14-platform-services.md))
+## AI memory architecture ([14](14-ai-memory-architecture.md))
+
+### Taxonomies & surveys
+- **CoALA: Cognitive Architectures for Language Agents** — [arXiv 2309.02427](https://arxiv.org/abs/2309.02427). The canonical working/episodic/semantic/procedural taxonomy adapted from cognitive science.
+- **Memory for Autonomous LLM Agents: Mechanisms, Evaluation, and Emerging Frontiers** — [arXiv 2603.07670](https://arxiv.org/html/2603.07670v1). 2026 survey; write-manage-read loop, five mechanism families.
+- **A Survey on the Memory Mechanism of LLM-based Agents** — [arXiv 2404.13501](https://arxiv.org/abs/2404.13501). Earlier foundational survey; sources/forms/operations framing.
+- **From Human Memory to AI Memory: A Survey on Memory Mechanisms in the Era of LLMs** — [arXiv 2504.15965](https://arxiv.org/pdf/2504.15965). Confirms the four-type taxonomy's staying power through 2026.
+- **Memory in the Age of AI Agents** — [arXiv 2512.13564](https://arxiv.org/pdf/2512.13564). Why continuity must be engineered, not assumed from context length.
+- **Agentic Memory: Learning Unified Long-Term and Short-Term Memory Management** — [arXiv 2601.01885](https://arxiv.org/pdf/2601.01885). Unifying STM/LTM management (open problem, cited in [04 §1](04-orchestration.md)).
+
+### Architectures
+- **MemGPT: Towards LLMs as Operating Systems** — [paper walkthrough](https://www.leoniemonigatti.com/papers/memgpt.html). OS-style virtual context paging; core/recall/archival tiers.
+- **Letta (MemGPT) memory models deep dive** — [Medium](https://medium.com/@piyush.jhamb4u/stateful-ai-agents-a-deep-dive-into-letta-memgpt-memory-models-a2ffc01a7ea1). Self-editing memory via function calling.
+- **Zep: A Temporal Knowledge Graph Architecture for Agent Memory** — [arXiv 2501.13956](https://arxiv.org/abs/2501.13956). Graphiti engine; bi-temporal edges, episode/entity/community subgraphs; 18.5% accuracy gain on LongMemEval.
+- **Graphiti** — [GitHub: getzep/graphiti](https://github.com/getzep/graphiti). Open-source real-time knowledge-graph library underlying Zep.
+- **Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory** — [arXiv 2504.19413](https://arxiv.org/abs/2504.19413). LLM extraction + ADD/UPDATE/DELETE/NOOP; 91% p95 latency reduction on LoCoMo.
+- **A-MEM: Agentic Memory for LLM Agents** — [arXiv 2502.12110](https://arxiv.org/abs/2502.12110). Zettelkasten-style self-organizing note graph.
+- **Cognee 1.0 announcement** — [cognee.ai](https://www.cognee.ai/blog/cognee-news/cognee-1-0-announcement) · **How Cognee builds AI memory** — [cognee.ai](https://www.cognee.ai/blog/fundamentals/how-cognee-builds-ai-memory). Open-source hybrid graph+vector memory platform; `remember/recall/improve/forget` API.
+
+### Memory vs. RAG
+- **RAG vs Memory for AI Agents** — [Memori Labs](https://memorilabs.ai/blog/rag-vs-memory-for-ai-agents/); **AI Memory System vs RAG** — [Atlan](https://atlan.com/know/ai-memory-system-vs-rag/); **RAG vs. Memory: What Developers Need to Know** — [Mem0](https://mem0.ai/blog/rag-vs-ai-memory); **Agent Memory vs RAG** — [Vectorize](https://vectorize.io/articles/agent-memory-vs-rag). Convergent conclusion: RAG is stateless corpus lookup, memory is stateful continuity — hybrid architectures use both.
+- **Vector Databases vs. Graph RAG for Agent Memory** — [MachineLearningMastery](https://machinelearningmastery.com/vector-databases-vs-graph-rag-for-agent-memory-when-to-use-which/).
+
+### Framework & commercial memory
+- **LangGraph memory concepts** — [docs.langchain.com](https://docs.langchain.com/oss/python/concepts/memory). Thread-scoped checkpointing (short-term) vs. namespaced store (long-term).
+- **LangMem SDK launch** — [LangChain blog](https://www.langchain.com/blog/langmem-sdk-launch). Memory managers: extract, update/remove, consolidate.
+- **Claude memory tool** — [Claude Platform Docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool). Client-side `/memories` file directory, app-owned storage.
+- **Introducing advanced tool use** — [Anthropic](https://www.anthropic.com/engineering/advanced-tool-use). Memory tool + context editing: 84% token savings, 39% performance gain on a 100-turn task.
+- **Claude Memory 2026: Complete Guide** — [LumiChats](https://lumichats.com/blog/claude-memory-2026-complete-guide-how-to-use). Three-layer memory (consumer chat, API memory tool, Claude Code auto-memory/CLAUDE.md).
+- **AI that remembers: ChatGPT, Gemini and Claude compared** — [Notebookcheck, 2026](https://www.notebookcheck.net/AI-that-remembers-ChatGPT-Gemini-and-Claude-compared.1336513.0.html). Transparency difference: Claude discloses memory use, ChatGPT doesn't.
+- **Gemini Agent Platform Memory Bank** — [Google Cloud docs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank). Long-term memory + Memory Profiles for multi-day autonomous runs.
+- **Bringing memory to AI: MCP, A2A & agent context protocols** — [Orca Security](https://orca.security/resources/blog/bringing-memory-to-ai-mcp-a2a-agent-context-protocols/). Memory exposed as MCP servers for cross-agent interoperability.
+
+### Consolidation & forgetting
+- **Memory Consolidation and Summarization Techniques** — [apxml.com](https://apxml.com/courses/agentic-llm-memory-architectures/chapter-3-designing-memory-systems/memory-consolidation-summarization). Decay functions, recency scoring.
+- **SCM: Sleep-Consolidated Memory with Algorithmic Forgetting** — [arXiv 2604.20943](https://arxiv.org/html/2604.20943v1). Sleep-phase consolidation mirroring hippocampal replay.
+- **Human-Inspired Memory Architecture for LLM Agents** — [arXiv 2605.08538](https://arxiv.org/html/2605.08538). Six cognitive mechanisms incl. engram maturation, reconsolidation.
+- **FadeMem: Biologically-Inspired Forgetting for Efficient Agent Memory** — [arXiv 2601.18642](https://arxiv.org/html/2601.18642). Intentional forgetting as a first-class feature, not just cost-saving.
+
+### Risks, security & governance
+- **AI Memory Problem 2026: Risks in ChatGPT, Claude, Gemini** — [Mayhem](https://www.mayhemcode.com/2026/07/ai-memory-problem-2026-risks-in-chatgpt.html). Temporally-decoupled memory poisoning.
+- **From Untrusted Input to Trusted Memory: A Systematic Study of Memory Poisoning Attacks** — [arXiv 2606.04329](https://arxiv.org/html/2606.04329v1). Untrusted content entering memory without direct store access; cross-boundary contamination.
+- **A Survey on Long-Term Memory Security in LLM Agents** — [arXiv 2604.16548](https://arxiv.org/pdf/2604.16548). 80/95/99.8% attack success rates against real deployments.
+- **Securing LLM-Agent Long-Term Memory Against Poisoning** — [arXiv 2606.24322](https://arxiv.org/pdf/2606.24322). Origin-bound, non-malleable write authority with machine-checked guarantees.
+- **Memory Poisoning Attack and Defense on Memory Based LLM-Agents** — [arXiv 2601.05504](https://arxiv.org/abs/2601.05504).
+- **Governing Evolving Memory in LLM Agents (SSGM)** — [arXiv 2603.11768](https://arxiv.org/pdf/2603.11768). Stability and Safety Governed Memory framework.
+- **OWASP Top 10 for Agentic Applications (2026)** — [genai.owasp.org](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/). ASI06: Memory & Context Poisoning as a distinct category.
+- **ASI06 mitigation guidance** — [RedCaller](https://www.redcaller.com/docs/owasp-agentic-top-10/memory-and-context-poisoning). Provenance tagging, tenancy separation, expiry windows.
+- **Information-Theoretic Privacy Control for Sequential Multi-Agent LLM Systems** — [arXiv 2603.05520](https://arxiv.org/pdf/2603.05520). Bounding cross-session/cross-user leakage.
+
+### Datasets & benchmarks
+- **Evaluating Very Long-Term Conversational Memory of LLM Agents (LoCoMo)** — [ACL 2024](https://aclanthology.org/2024.acl-long.747/) · [project page](https://snap-research.github.io/locomo/). 50 conversations, up to 35 sessions, single/multi-hop/temporal/open-domain QA.
+- **LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory** — [arXiv 2410.10813](https://arxiv.org/abs/2410.10813) (ICLR 2025). Five abilities incl. abstention; ~30% accuracy drop for commercial assistants.
+- **LongMemEval-V2** — [arXiv 2605.12493](https://arxiv.org/html/2605.12493v1). Task-embedded "experienced colleague" evaluation beyond fact recall.
+- **MemoryCD: Benchmarking Long-Context User Memory for Lifelong Cross-Domain Personalization** — [arXiv 2603.25973](https://arxiv.org/pdf/2603.25973).
+- **MemoryRewardBench** — [arXiv 2601.11969](https://arxiv.org/pdf/2601.11969). Benchmarking reward models that judge memory-management decisions.
+
+## Platform services & production plumbing ([15](15-platform-services.md))
 
 ### Model gateway & routing
 - **RouteLLM: Learning to Route LLMs with Preference Data** — [arXiv 2406.18665](https://arxiv.org/abs/2406.18665). Learned strong/weak routing; >2× cost reduction without quality loss.

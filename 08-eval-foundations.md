@@ -51,7 +51,7 @@ The words get used loosely; the platform should not. Precise definitions, with t
 
 | Term | Definition | Relationship / gotcha |
 |------|------------|----------------------|
-| **Benchmark** | A *public, standardized* dataset + scoring protocol for comparing **models** (MMLU, SWE-bench, BFCL) | Measures the model in general, not your system on your task. Subject to contamination and gaming — see [16 §3](16-benchmarks-appendix.md). Never your deploy gate. |
+| **Benchmark** | A *public, standardized* dataset + scoring protocol for comparing **models** (MMLU, SWE-bench, BFCL) | Measures the model in general, not your system on your task. Subject to contamination and gaming — see [17 §3](17-benchmarks-appendix.md). Never your deploy gate. |
 | **Evaluation (eval)** | A *task-specific* measurement of **your system**: dataset → execution → grader → score ([OpenAI](https://developers.openai.com/api/docs/guides/evals); [HF Evaluation Guidebook](https://huggingface.co/spaces/OpenEvals/evaluation-guidebook)) | The private, task-grounded counterpart of a benchmark. What this six-doc arc is about. |
 | **Regression test** | An eval case pinned from a *previously fixed failure*, re-run on every change | The production-to-fix loop of [07 §3](07-evaluation-observability.md): every bug becomes a dataset row. |
 | **Ground truth** | The verified-correct answer (or verified-correct *label*) for an input | Exists for extraction/classification; often *doesn't exist* for generation — then you grade against criteria, not a reference. |
@@ -129,7 +129,7 @@ The deterministic end also never stops paying rent: it runs on every trial of ev
 
 - [ ] No one on the team expects `assertEqual` semantics from the system; every quality claim is a **rate over repeated trials**, not a single-shot pass.
 - [ ] Every LLM-touching feature has an **offline eval dataset before it ships** — built from real inputs and observed failures, not invented cases.
-- [ ] **Benchmarks pick the model; evals gate the system** — no public leaderboard number appears in a deploy decision ([16 §4](16-benchmarks-appendix.md)).
+- [ ] **Benchmarks pick the model; evals gate the system** — no public leaderboard number appears in a deploy decision ([17 §4](17-benchmarks-appendix.md)).
 - [ ] The team vocabulary distinguishes benchmark / eval / regression test / ground truth / preference — and the golden dataset is treated as the **executable spec**.
 - [ ] All four eval types are deliberately placed: offline gates changes, online detects drift, humans mint the standard, judges scale it.
 - [ ] Human evaluation has **written guidelines and measured inter-annotator agreement** (κ/α) — no agreement number, no "ground truth."
