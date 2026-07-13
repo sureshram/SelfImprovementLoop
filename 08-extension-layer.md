@@ -1,8 +1,8 @@
-# 06 · Extension Layer — Bringing New Capabilities Online, Fast and Safely
+# 08 · Extension Layer — Bringing New Capabilities Online, Fast and Safely
 
 > **Pillar ④.** The value of an agent is bounded by what it can *do* in the world. The extension layer is the fabric between the model and external tools, APIs, and environments — and the metric that matters is **time-to-new-capability**: how fast (and how safely) can you give the agent a new tool? In 2026 the answer is built on **MCP (Model Context Protocol)** plus **sandboxed execution**.
 
-Related: [Agent Harness](03-agent-harness.md) · [Guardrails & Reliability](05-guardrails-reliability.md) · [Orchestration](04-orchestration.md) · [RAG Systems](02-rag-systems.md)
+Related: [Agent Harness](03-agent-harness.md) · [Guardrails & Reliability](06-guardrails-reliability.md) · [Orchestration](05-orchestration.md) · [RAG Systems](02-rag-systems.md)
 
 ---
 
@@ -65,7 +65,7 @@ flowchart LR
 1. **Define** the capability and its risk profile.
 2. **Wrap** it as an MCP server with typed tools/resources — the uniform interface.
 3. **Sandbox & scope** it with least-privilege credentials and resource limits ([§4](#4-sandboxing--isolation)).
-4. **Evaluate** it: does the agent use it correctly? unit + integration evals ([07](07-evaluation-observability.md)).
+4. **Evaluate** it: does the agent use it correctly? unit + integration evals ([09](09-evaluation-observability.md)).
 5. **Register** it in a catalog so it's discoverable (heading toward MCP Server Cards).
 6. **Expose selectively** — the harness shows each agent only the tools relevant to its current task ([03 §4](03-agent-harness.md)), keeping context lean.
 
@@ -95,7 +95,7 @@ flowchart TB
     L1-->L2-->L3-->L4-->L5
 ```
 
-Principles (OWASP-aligned, least privilege): scoped credentials per capability; no shared blast radius between tools; egress allow-lists; every action traced for provenance ([05 §2.1](05-guardrails-reliability.md)). MCP Apps' sandboxed-iframe model and the spec's authorization hardening push this into the protocol itself.
+Principles (OWASP-aligned, least privilege): scoped credentials per capability; no shared blast radius between tools; egress allow-lists; every action traced for provenance ([06 §2.1](06-guardrails-reliability.md)). MCP Apps' sandboxed-iframe model and the spec's authorization hardening push this into the protocol itself.
 
 ## 5. Extension-layer design checklist
 
@@ -105,6 +105,6 @@ Principles (OWASP-aligned, least privilege): scoped credentials per capability; 
 - [ ] Every extension runs under **least-privilege credentials** and **sandboxed isolation** (Docker/gVisor + resource limits + egress allow-list).
 - [ ] Tools are **selectively exposed** per task to keep context lean ([03](03-agent-harness.md)).
 - [ ] Capabilities are **discoverable via a catalog** (toward MCP Server Cards / A2A).
-- [ ] Every extension action is **traced** for semantic + procedural provenance ([05](05-guardrails-reliability.md), [07](07-evaluation-observability.md)).
+- [ ] Every extension action is **traced** for semantic + procedural provenance ([06](06-guardrails-reliability.md), [09](09-evaluation-observability.md)).
 
-→ Continue to [Evaluation & Observability](07-evaluation-observability.md).
+→ Continue to [Evaluation & Observability](09-evaluation-observability.md).

@@ -1,8 +1,8 @@
-# 17 · Benchmarks Appendix — The Agent Evaluation Landscape (≤2026)
+# 20 · Benchmarks Appendix — The Agent Evaluation Landscape (≤2026)
 
-> Public benchmarks are *signal sources*, not the gate (the gate is your own task evals, [07 §5](07-evaluation-observability.md)). This appendix maps the benchmarks that carry the most signal as of 2026, what each actually measures, and how a platform should use it.
+> Public benchmarks are *signal sources*, not the gate (the gate is your own task evals, [09 §5](09-evaluation-observability.md)). This appendix maps the benchmarks that carry the most signal as of 2026, what each actually measures, and how a platform should use it.
 
-Related: [Evaluation & Observability](07-evaluation-observability.md) · [Guardrails & Reliability](05-guardrails-reliability.md)
+Related: [Evaluation & Observability](09-evaluation-observability.md) · [Guardrails & Reliability](06-guardrails-reliability.md)
 
 ---
 
@@ -17,7 +17,7 @@ Six benchmark families carry most of the signal across the agent skill surface. 
 | **OSWorld (Verified) / OSWorld 2.0** | Computer use | Verified: real OS/GUI task completion, now frontier-saturating. **OSWorld 2.0** ([arXiv 2606.29537](https://arxiv.org/abs/2606.29537)) resets the difficulty floor with 108 long-horizon, multimodal-editing workflows | OSWorld 2.0 is the current "hardest frontier" citation for computer-use primitives |
 | **τ²-bench → τ³-bench** ([sierra-research/tau2-bench](https://github.com/sierra-research/tau2-bench)) | Tool-agent-user | Multi-turn dialogue + **policy adherence**; v1.0.0 (Mar 2026) added voice full-duplex mode + a Banking-Knowledge/RAG domain alongside Airline/Retail/Telecom | Guardrails + conversational reliability — cite **domain-specific** scores, not aggregator "overall" numbers |
 | **WebArena / Online-Mind2Web** | Browser | WebArena: realistic sandboxed web navigation (812 tasks, frozen environment). **Online-Mind2Web** (300 live-site tasks) is now what frontier labs quote in release posts | Web extension capabilities; WebVoyager is saturated (~97–98%), WebChoreArena is its harder successor |
-| **METR HCAST / Time Horizons** | Long-horizon | Longest task finishable at 50% success; TH1.1 refresh (Jan 2026) expanded the task suite and revised the doubling-time estimate | Reliability science ([05 §1.1](05-guardrails-reliability.md)) |
+| **METR HCAST / Time Horizons** | Long-horizon | Longest task finishable at 50% success; TH1.1 refresh (Jan 2026) expanded the task suite and revised the doubling-time estimate | Reliability science ([06 §1.1](06-guardrails-reliability.md)) |
 
 Supporting / specialized:
 
@@ -176,7 +176,7 @@ Platform use: none of these gate agent work in this architecture — grammatical
 - **OSWorld:** OSWorld-Verified frontier has moved from the old "high-30s" to **75–85%** (GPT-5.4 75.0%, GPT-5.5 78.7%, Claude Opus 4.7 82.3%, Claude Opus 4.8 83.4%) as eval-quality fixes and real capability gains landed together. The new **OSWorld 2.0** resets the "hardest frontier" framing back down to **~20.6% binary / 54.8% partial** (Claude Opus 4.8, best-in-class) — cite OSWorld 2.0, not Verified, when the point is "computer use is still hard."
 - **Harness/scaffold dependence is now a first-class finding, not a footnote:** the *same* model can swing by up to **~30 points** on GAIA depending on agent scaffold (HAL's scaffold vs. HuggingFace's Open Deep Research vs. a bare, tool-less run), and Terminal-Bench's own leaderboard reports scores per model **and per harness** for exactly this reason. Never cite a bare score without naming the scaffold it ran under.
 - **Spread matters:** agent scores still sit far *below* knowledge-benchmark levels on the hardest tasks (OSWorld 2.0 ~20%, enterprise workflows ~30%), which is the entire reason the five pillars exist — the gap is a systems gap, not just a model gap ([00 §4](00-overview.md)).
-- **Long-horizon:** METR's TH1.1 refresh (Jan 2026) puts the **all-time** 50%-success doubling time at **~196 days (~6.5 months)** — close to the old "~7 months" folklore — but the **since-2024** window is doubling faster, at **~89 days (~3 months)**. METR itself cautions that part of this is a task-suite-composition artifact (older models lost 35–57% of their horizon under the expanded task mix), not a clean physical constant. Current longest-task-at-50%: Claude Opus 4.5, ~320 minutes. Reliability variance ([05 §1.1](05-guardrails-reliability.md)) is still the more decision-relevant signal than a single horizon number.
+- **Long-horizon:** METR's TH1.1 refresh (Jan 2026) puts the **all-time** 50%-success doubling time at **~196 days (~6.5 months)** — close to the old "~7 months" folklore — but the **since-2024** window is doubling faster, at **~89 days (~3 months)**. METR itself cautions that part of this is a task-suite-composition artifact (older models lost 35–57% of their horizon under the expanded task mix), not a clean physical constant. Current longest-task-at-50%: Claude Opus 4.5, ~320 minutes. Reliability variance ([06 §1.1](06-guardrails-reliability.md)) is still the more decision-relevant signal than a single horizon number.
 
 ## 3. ⚠️ The benchmark-trust caveat
 
@@ -189,7 +189,7 @@ This isn't a one-off "gotcha" — it's an ongoing integrity problem with no unif
 Implications for the platform:
 
 - A high public score can reflect **gaming, not capability** — never promote a change on leaderboard movement alone, and treat any Verified/Pro/Terminal-Bench number without a stated isolation/harness methodology as unverified.
-- **Your own task-grounded evals are the gate** ([07 §3](07-evaluation-observability.md)); public benchmarks are directional context.
+- **Your own task-grounded evals are the gate** ([09 §3](09-evaluation-observability.md)); public benchmarks are directional context.
 - Prefer benchmarks with **dynamic/async** (Gaia2) or **controllable** (LOCA-bench) setups that are harder to overfit, weight **reliability distributions** over single pass rates, and where possible use **cost-normalized** comparisons (HAL) instead of accuracy alone.
 
 ## 4. How to use benchmarks in the platform
@@ -198,11 +198,11 @@ Implications for the platform:
 flowchart LR
     Pub["Public benchmarks<br/>(directional signal)"] --> Pick["Pick those matching<br/>your capability surface"]
     Pick --> Adapt["Adapt tasks into<br/>your own eval dataset"]
-    Adapt --> Gate["Regression gate [07]<br/>(reliability distributions)"]
+    Adapt --> Gate["Regression gate [09]<br/>(reliability distributions)"]
     Gate --> Ship["Ship / promote"]
     Prod["Production traces"] --> Adapt
 ```
 
 Use public benchmarks to **choose what to measure** and to **sanity-check** against the field; use *your own* adapted, task-grounded evals — fed continuously by production traces — as the **actual gate**. That keeps you honest against reward-hacking while still benefiting from the community's signal. HAL's approach (§1) — standardized, cost-normalized, third-party — is a concrete template for what "sanity-check against the field" should look like in practice.
 
-→ Reference: [Bibliography](18-bibliography.md).
+→ Reference: [Bibliography](21-bibliography.md).

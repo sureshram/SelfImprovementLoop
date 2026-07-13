@@ -1,8 +1,8 @@
-# 09 · Eval Metrics — The Measurement Catalog, from Exact Match to LLM-as-Judge
+# 11 · Eval Metrics — The Measurement Catalog, from Exact Match to LLM-as-Judge
 
-> **The metric is the contract.** Every eval ([08](08-eval-foundations.md)) reduces to a scoring function: `score(input, output, reference?) → number`. Pick a scorer that's too rigid and you punish correct answers phrased differently; pick one that's too loose and regressions sail through the gate. This doc is the catalog — four families of metrics ordered by how much judgment they encode (string match → n-gram overlap → embedding similarity → LLM-as-judge → pairwise ranking), what each one actually measures, and a decision guide for assembling the right stack per task.
+> **The metric is the contract.** Every eval ([10](10-eval-foundations.md)) reduces to a scoring function: `score(input, output, reference?) → number`. Pick a scorer that's too rigid and you punish correct answers phrased differently; pick one that's too loose and regressions sail through the gate. This doc is the catalog — four families of metrics ordered by how much judgment they encode (string match → n-gram overlap → embedding similarity → LLM-as-judge → pairwise ranking), what each one actually measures, and a decision guide for assembling the right stack per task.
 
-Related: [Eval Foundations](08-eval-foundations.md) · [RAG Evaluation](10-rag-evaluation.md) · [Evaluation & Observability](07-evaluation-observability.md)
+Related: [Eval Foundations](10-eval-foundations.md) · [RAG Evaluation](12-rag-evaluation.md) · [Evaluation & Observability](09-evaluation-observability.md)
 
 ---
 
@@ -18,7 +18,7 @@ The classical metrics apply whenever the output can be projected onto a **discre
 | **Recall** | TP / (TP + FN) — *of what was there, how much did I find* | Cost of misses is high (e.g., PII detection, extraction completeness) |
 | **F1** | Harmonic mean of precision & recall | Imbalanced classes; entity extraction; token-overlap QA (SQuAD-style) |
 
-Two engineering notes. First, **normalization is part of the metric**: raw EM on LLM output fails on trivial formatting drift, so canonicalize (parse the JSON, lower-case, strip punctuation) before comparing — or better, make the task *deterministically checkable by construction* (structured output schemas, code that must pass tests, SQL that must return the right rows). Second, these metrics are per-example **binary or set-based verdicts**, which makes them the cheapest, most trustworthy tier of the eval stack — the "unit evals" of [07 §2](07-evaluation-observability.md).
+Two engineering notes. First, **normalization is part of the metric**: raw EM on LLM output fails on trivial formatting drift, so canonicalize (parse the JSON, lower-case, strip punctuation) before comparing — or better, make the task *deterministically checkable by construction* (structured output schemas, code that must pass tests, SQL that must return the right rows). Second, these metrics are per-example **binary or set-based verdicts**, which makes them the cheapest, most trustworthy tier of the eval stack — the "unit evals" of [09 §2](09-evaluation-observability.md).
 
 The catch: **they cover only a sliver of LLM behavior.** Most production outputs — summaries, explanations, plans, drafted emails, multi-step agent transcripts — have no single correct string. There are thousands of valid summaries of the same document; EM scores all but one of them zero. Everything below exists because of this gap ([Confident AI — LLM evaluation metrics guide](https://www.confident-ai.com/blog/llm-evaluation-metrics-everything-you-need-for-llm-evaluation)).
 
@@ -60,11 +60,11 @@ The next rung replaces token overlap with **meaning proximity**: embed the candi
 - **Cosine similarity itself is not a semantics oracle.** For some embedding models, cosine similarities are artifacts of the training objective and regularization, and can be arbitrary or misleading ([Steck et al., "Is Cosine-Similarity of Embeddings Really About Similarity?", arXiv 2403.05440](https://arxiv.org/abs/2403.05440)).
 - **Threshold arbitrariness.** Is 0.83 a pass? The threshold must be calibrated per embedding model and per task against labeled examples, and silently shifts when you upgrade the embedding model — version-pin it like any dependency.
 
-Treat semantic similarity as a **soft EM**: great for "did it say roughly the right thing," useless for "is it *true*" — factuality belongs to groundedness/faithfulness checks ([10](10-rag-evaluation.md)) or an LLM judge (§4).
+Treat semantic similarity as a **soft EM**: great for "did it say roughly the right thing," useless for "is it *true*" — factuality belongs to groundedness/faithfulness checks ([12](12-rag-evaluation.md)) or an LLM judge (§4).
 
 ## 4. LLM-as-a-judge — the deep dive
 
-The industry-standard answer to open-ended quality: use a strong LLM, given a rubric, to score another model's output. The foundational result is **MT-Bench** ([Zheng et al., "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", arXiv 2306.05685](https://arxiv.org/abs/2306.05685)): GPT-4-as-judge agreed with human experts ~85% of the time — *higher* than humans agreed with each other (~81%). That single finding is why judges became the default second tier of every eval stack ([07 §2](07-evaluation-observability.md)): the ceiling on judge quality is roughly the ceiling on human-rater consistency, at a fraction of the cost and latency.
+The industry-standard answer to open-ended quality: use a strong LLM, given a rubric, to score another model's output. The foundational result is **MT-Bench** ([Zheng et al., "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", arXiv 2306.05685](https://arxiv.org/abs/2306.05685)): GPT-4-as-judge agreed with human experts ~85% of the time — *higher* than humans agreed with each other (~81%). That single finding is why judges became the default second tier of every eval stack ([09 §2](09-evaluation-observability.md)): the ceiling on judge quality is roughly the ceiling on human-rater consistency, at a fraction of the cost and latency.
 
 ### 4.1 Three judging modes
 
@@ -120,7 +120,7 @@ Use the **strongest affordable model from a different family** than the system u
 | Tier | Judge | Volume | Optimize for |
 |---|---|---|---|
 | Pre-merge regression suite | Frontier model, different family, temperature 0 | Hundreds of cases per change | Agreement with human labels; auditability of CoT |
-| Production trace sampling | Smaller/cheaper judge, often distilled or fine-tuned on the frontier judge's calibrated verdicts | Thousands of traces/day | Cost per verdict; throughput; drift alarms → [12](12-eval-pipelines-production.md) |
+| Production trace sampling | Smaller/cheaper judge, often distilled or fine-tuned on the frontier judge's calibrated verdicts | Thousands of traces/day | Cost per verdict; throughput; drift alarms → [14](14-eval-pipelines-production.md) |
 
 Judge cost is real but bounded: a 500-case suite at ~1K judge tokens/case is on the order of one engineer-minute of salary per run, and it replaces hours of human review — the economics, plus the MT-Bench agreement result, are *why* LLM-as-judge became the industry standard ([Comet — LLM-as-a-judge in practice](https://www.comet.com/site/blog/llm-as-a-judge/)).
 
@@ -130,7 +130,7 @@ Absolute scoring asks raters (human or LLM) to hold a stable internal scale; pai
 
 The protocol: show the same prompt's two responses (anonymized, order-randomized to kill position bias), collect win/lose/tie verdicts, then aggregate many comparisons into a global ranking with the **Bradley–Terry model** — each system gets a latent strength θ, with `P(A beats B) = e^θA / (e^θA + e^θB)`, fit by maximum likelihood over all comparisons. BT is the batch, order-insensitive cousin of chess **Elo**; **Chatbot Arena** (LMSYS) runs exactly this over millions of crowdsourced human votes, with bootstrap confidence intervals on the ratings ([Chiang et al., arXiv 2403.04132](https://arxiv.org/abs/2403.04132)). Inside a platform, the same machinery answers *"prompt v2 vs v3"* or *"model A vs model B on our tasks"*: run pairwise LLM-judge comparisons across the suite and read off the BT ranking with error bars — far more sensitive to small quality deltas than comparing two noisy absolute-score averages. The costs: comparisons scale O(n²) in candidates (mitigated by active sampling), and a ranking is **relative** — pairwise tells you v3 beats v2, never whether either clears the ship bar, so pair it with calibrated absolute gates (§4.4).
 
-One connection worth naming, then leaving: pairwise preference verdicts are the *same data structure* RLHF reward models are trained on — InstructGPT chose ranked comparisons over Likert scores precisely because annotators are more consistent at relative judgments ([Ouyang et al., arXiv 2203.02155](https://arxiv.org/abs/2203.02155)). Your eval infrastructure and your preference-data pipeline are siblings; reward-model training itself is covered in [13](13-eval-advanced-and-program.md).
+One connection worth naming, then leaving: pairwise preference verdicts are the *same data structure* RLHF reward models are trained on — InstructGPT chose ranked comparisons over Likert scores precisely because annotators are more consistent at relative judgments ([Ouyang et al., arXiv 2203.02155](https://arxiv.org/abs/2203.02155)). Your eval infrastructure and your preference-data pipeline are siblings; reward-model training itself is covered in [15](15-eval-advanced-and-program.md).
 
 ## 6. Metric-selection decision guide
 
@@ -152,13 +152,13 @@ flowchart TB
 | Structured extraction | Field-level EM (normalized) + set-level P/R/F1 |
 | Closed-form QA | EM + token-F1; semantic similarity as tie-breaker |
 | Translation / constrained generation | BLEU or chrF as tripwire + BERTScore + spot-check judge |
-| Summarization | Reference-guided judge (coverage, faithfulness → [10](10-rag-evaluation.md)) + ROUGE only as a drift alarm |
+| Summarization | Reference-guided judge (coverage, faithfulness → [12](12-rag-evaluation.md)) + ROUGE only as a drift alarm |
 | Open-ended generation (chat, drafting, explanation) | Rubric-based binary judges per criterion, calibrated (§4.4) |
-| RAG answers | Stage-specific metrics — retrieval + faithfulness + relevancy → [10](10-rag-evaluation.md) |
-| Agent runs (trajectories, tool use) | Trajectory & tool-selection metrics → [11](11-agent-evaluation.md) |
+| RAG answers | Stage-specific metrics — retrieval + faithfulness + relevancy → [12](12-rag-evaluation.md) |
+| Agent runs (trajectories, tool use) | Trajectory & tool-selection metrics → [13](13-agent-evaluation.md) |
 | Choosing between two prompts/models | Pairwise judge + Bradley–Terry, then absolute gates before ship |
 
-Two composition rules. **Cheap before expensive:** deterministic checks filter first, similarity second, judges last — most regressions are caught before a judge token is spent. **Never a single number:** every task gets a small *portfolio* (a correctness signal, a quality signal, and cost/latency from the trace, per [07 §5](07-evaluation-observability.md)); one blended score is where regressions hide.
+Two composition rules. **Cheap before expensive:** deterministic checks filter first, similarity second, judges last — most regressions are caught before a judge token is spent. **Never a single number:** every task gets a small *portfolio* (a correctness signal, a quality signal, and cost/latency from the trace, per [09 §5](09-evaluation-observability.md)); one blended score is where regressions hide.
 
 ## 7. Design checklist
 
@@ -173,4 +173,4 @@ Two composition rules. **Cheap before expensive:** deterministic checks filter f
 - [ ] Variant comparisons (prompts, models) use **pairwise + Bradley–Terry**, backed by absolute pass/fail gates before shipping.
 - [ ] Score-vs-length correlation is monitored to catch **verbosity bias** in your own judges.
 
-→ Continue to [RAG Evaluation](10-rag-evaluation.md).
+→ Continue to [RAG Evaluation](12-rag-evaluation.md).

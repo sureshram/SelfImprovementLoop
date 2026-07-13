@@ -1,8 +1,8 @@
-# 04 · Orchestration — Scaling Beyond One Agent and One Window
+# 05 · Orchestration — Scaling Beyond One Agent and One Window
 
 > **Pillar ②.** A single agent in a single context window hits two walls: the window fills, and one reasoner can't parallelize. Orchestration breaks both — with **memory** (state that outlives the window), **state management** (durable, recoverable execution), **multi-agent coordination** (many agents, divided labor), and **task decomposition** (splitting work into sub-tasks). This is how the platform scales *horizontally*.
 
-Related: [Agent Harness](03-agent-harness.md) · [Guardrails & Reliability](05-guardrails-reliability.md) · [Research Foundations](01-research-foundations.md) · [RAG Systems](02-rag-systems.md) · [AI Memory Architecture](14-ai-memory-architecture.md)
+Related: [Agent Harness](03-agent-harness.md) · [Guardrails & Reliability](06-guardrails-reliability.md) · [Research Foundations](01-research-foundations.md) · [RAG Systems](02-rag-systems.md) · [AI Memory Architecture](16-ai-memory-architecture.md)
 
 ---
 
@@ -40,30 +40,13 @@ Key research directions: **unifying** short- and long-term management (still lar
 
 > **Design note.** ACE ([01 §1.2](01-research-foundations.md)) is essentially *procedural memory done right*: an evolving playbook with incremental delta-updates that resists collapse. Treat learned strategies as first-class, versioned, evaluated memory — not as prose appended to a prompt.
 
-For the deep dive on memory architectures — OS-style paging (MemGPT/Letta), temporal knowledge graphs (Zep/Graphiti), extraction pipelines (Mem0), self-organizing note graphs (A-MEM), consolidation/forgetting, memory poisoning risks, and the benchmark landscape (LoCoMo, LongMemEval) — see [AI Memory Architecture](14-ai-memory-architecture.md).
+For the deep dive on memory architectures — OS-style paging (MemGPT/Letta), temporal knowledge graphs (Zep/Graphiti), extraction pipelines (Mem0), self-organizing note graphs (A-MEM), consolidation/forgetting, memory poisoning risks, and the benchmark landscape (LoCoMo, LongMemEval) — see [AI Memory Architecture](16-ai-memory-architecture.md).
 
 ## 2. State management
 
-Long-horizon work must be **durable and recoverable**. The three dominant models ([Multi-agent frameworks, 2026](https://www.truefoundry.com/blog/multi-agent-orchestration-frameworks)):
+Long-horizon work must be **durable and recoverable**. The three dominant models ([Multi-agent frameworks, 2026](https://www.truefoundry.com/blog/multi-agent-orchestration-frameworks)): **checkpointed** (persist a snapshot at each node — LangGraph), **event-sourced** (record the event stream, rebuild by replay — CrewAI Flows, Temporal), and **ephemeral** (no durable state — useless beyond a single turn). The platform mandates checkpointed or event-sourced state for any task longer than a single turn, so recovery ([06](06-guardrails-reliability.md)) resumes rather than restarts.
 
-- **Checkpointed** (e.g., LangGraph) — persist a snapshot at each node; resume from the last good checkpoint after a crash. Supports human-in-the-loop pauses natively ([LangGraph guide](https://latenode.com/blog/ai-frameworks-technical-infrastructure/langgraph-multi-agent-orchestration/langgraph-multi-agent-orchestration-complete-framework-guide-architecture-analysis-2025)).
-- **Event-sourced** (e.g., CrewAI Flows) — record the stream of events; reconstruct state by replay. Strong audit trail.
-- **Ephemeral** — no durable state; cheapest, but useless for long horizons.
-
-The platform mandates **checkpointed or event-sourced** state for any task longer than a single turn, so recovery ([05](05-guardrails-reliability.md)) resumes rather than restarts.
-
-```mermaid
-sequenceDiagram
-    participant L as Loop
-    participant S as State store
-    L->>S: checkpoint(plan)
-    L->>L: execute step 1
-    L->>S: checkpoint(after step 1)
-    L->>L: execute step 2 💥 crash
-    Note over L,S: restart / resume
-    S-->>L: load last checkpoint (after step 1)
-    L->>L: re-execute step 2
-```
+How the models actually deliver that guarantee — journaled LLM/tool calls, deterministic replay, idempotent side effects, supervision, time travel, and the 2026 engine landscape (Temporal, Restate, Inngest, DBOS, LangGraph's checkpointer) — is the subject of its own deep dive: see [Durable Execution](07-durable-execution.md).
 
 ## 3. Multi-agent coordination
 
@@ -104,7 +87,7 @@ Anthropic's Research system uses **orchestrator–worker**: a lead agent (Opus) 
 
 ### 3.3 Coordination failures dominate
 
-Across 1,600+ annotated traces from seven frameworks, **inter-agent coordination failures (~37%)** and **specification failures (~42%)** were the leading causes — **79% of failures are not infrastructure problems** (MAST taxonomy, [*Why Do Multi-Agent LLM Systems Fail?*, arXiv 2503.13657](https://arxiv.org/abs/2503.13657); discussed in [05 §1.2](05-guardrails-reliability.md)). Multi-agent is not free: more agents means more coordination surface to get wrong. Add agents only when parallelism or context isolation clearly pays for the coordination cost.
+Across 1,600+ annotated traces from seven frameworks, **inter-agent coordination failures (~37%)** and **specification failures (~42%)** were the leading causes — **79% of failures are not infrastructure problems** (MAST taxonomy, [*Why Do Multi-Agent LLM Systems Fail?*, arXiv 2503.13657](https://arxiv.org/abs/2503.13657); discussed in [06 §1.2](06-guardrails-reliability.md)). Multi-agent is not free: more agents means more coordination surface to get wrong. Add agents only when parallelism or context isolation clearly pays for the coordination cost.
 
 ## 4. Task decomposition
 
@@ -121,7 +104,7 @@ flowchart TB
     Synth --> R["Result"]
 ```
 
-**AOrchestra** ([arXiv 2602.03786](https://arxiv.org/pdf/2602.03786)) automates *sub-agent creation* for orchestration — generating the right specialized agents for a decomposition rather than hand-authoring them. This is where orchestration meets RSI ([01 §1](01-research-foundations.md)): the system improves not just its prompts but the *shape of its own agent team*. Keep it bounded by evaluation ([07](07-evaluation-observability.md)).
+**AOrchestra** ([arXiv 2602.03786](https://arxiv.org/pdf/2602.03786)) automates *sub-agent creation* for orchestration — generating the right specialized agents for a decomposition rather than hand-authoring them. This is where orchestration meets RSI ([01 §1](01-research-foundations.md)): the system improves not just its prompts but the *shape of its own agent team*. Keep it bounded by evaluation ([09](09-evaluation-observability.md)).
 
 ## 5. Orchestration design checklist
 
@@ -131,6 +114,6 @@ flowchart TB
 - [ ] Topology is chosen deliberately; **add agents only when parallelism/isolation pays for coordination cost**.
 - [ ] Every sub-agent has an explicit **contract** `{objective, output_format, tools, boundaries}`.
 - [ ] Sub-agents run in **isolated context windows**, returning distilled results.
-- [ ] Decomposition output is **observable and evaluated** ([07](07-evaluation-observability.md)).
+- [ ] Decomposition output is **observable and evaluated** ([09](09-evaluation-observability.md)).
 
-→ Continue to [Guardrails & Reliability](05-guardrails-reliability.md).
+→ Continue to [Guardrails & Reliability](06-guardrails-reliability.md).

@@ -1,8 +1,8 @@
-# 18 · Bibliography
+# 21 · Bibliography
 
 > All sources, grouped by theme, with one-line annotations. Research is capped at **2026**. arXiv IDs in the 2510–2606 range correspond to Oct 2025–Jun 2026.
 
-Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.md)–[07](07-evaluation-observability.md), the eval deep dives [08](08-eval-foundations.md)–[13](13-eval-advanced-and-program.md), [AI Memory Architecture](14-ai-memory-architecture.md), or [Platform Services](15-platform-services.md).
+Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.md)–[09](09-evaluation-observability.md), the deep dives [Context Engineering](04-context-engineering.md) · [Durable Execution](07-durable-execution.md) · [Agent Identity](18-agent-identity.md), the eval deep dives [10](10-eval-foundations.md)–[15](15-eval-advanced-and-program.md), [AI Memory Architecture](16-ai-memory-architecture.md), or [Platform Services](17-platform-services.md).
 
 ---
 
@@ -27,12 +27,19 @@ Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.
 - **Agentic Harness Engineering: LLMs as the New OS** — [Decoding AI](https://www.decodingai.com/p/agentic-harness-engineering).
 - **awesome-harness-engineering** — [GitHub](https://github.com/ai-boost/awesome-harness-engineering). Curated list: patterns, evals, memory, MCP, permissions, observability.
 
-## Context engineering
+## Context engineering ([04](04-context-engineering.md))
 
+- **A Survey of Context Engineering for Large Language Models** — [arXiv 2507.13334](https://arxiv.org/abs/2507.13334). The 1,400-paper survey that formalized the discipline: retrieval/generation, processing, management.
 - **Effective context engineering for AI agents** — [Anthropic](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Compaction, structured note-taking, sub-agent isolation; quality > size.
-- **Automatic context compaction** — [Claude cookbook](https://platform.claude.com/cookbook/tool-use-automatic-context-compaction). Production compaction API (`compact-2026-01-12`).
+- **Automatic context compaction** — [Claude cookbook](https://platform.claude.com/cookbook/tool-use-automatic-context-compaction). Production compaction API (`compact-2026-01-12`). (Companion: [context-engineering tools — memory, compaction, tool clearing](https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools).)
+- **Context Engineering for AI Agents: Lessons from Building Manus** — [Manus, Yichao "Peak" Ji](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus). KV-cache hit rate as the #1 production KPI; ~100:1 input:output ratio; logit-masked tool loadout; file-system-as-context. Four framework rebuilds' worth of lessons.
+- **Don't Build Multi-Agents** — [Cognition (Walden Yan)](https://cognition.com/blog/dont-build-multi-agents). Context engineering as the core of reliability; share full traces, not summaries; single-threaded continuity.
+- **Context Engineering for Agents** — [LangChain blog](https://www.langchain.com/blog/context-engineering-for-agents). The write / select / compress / isolate taxonomy, surveyed from popular agent products.
+- **How Long Contexts Fail** — [Drew Breunig](https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html). The four failure modes: poisoning, distraction, confusion, clash. (Companion: [How to Fix Your Context](https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html) — the mitigation catalog.)
 - **Context Rot: How Increasing Input Tokens Impacts LLM Performance** — [Chroma technical report](https://research.trychroma.com/context-rot). The 18-model study: performance degrades at every increment of context growth. (Practitioner summary: [Fighting Context Rot — Inkeep](https://inkeep.com/blog/fighting-context-rot).)
 - **Lost in the Middle: How Language Models Use Long Contexts** — [arXiv 2307.03172](https://arxiv.org/abs/2307.03172). The original mid-context accuracy-drop result (Liu et al., 2023).
+- **RULER: What's the Real Context Size of Your Long-Context Language Models?** — [arXiv 2404.06654](https://arxiv.org/abs/2404.06654). Effective vs. claimed context length.
+- **LongBench v2** — [arXiv 2412.15204](https://arxiv.org/abs/2412.15204). Realistic long-context multitask benchmark.
 - **LOCA-bench: Benchmarking Language Agents Under Controllable and Extreme Context Growth** — [arXiv 2602.07962](https://arxiv.org/pdf/2602.07962).
 - **AgentSwing: Adaptive Parallel Context Management Routing for Long-Horizon Web Agents** — [arXiv 2603.27490](https://arxiv.org/pdf/2603.27490).
 - **Tokalator: A Context Engineering Toolkit for AI Coding Assistants** — [arXiv 2604.08290](https://arxiv.org/pdf/2604.08290).
@@ -58,6 +65,23 @@ Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.
 - **LLM Agent Guardrails: Taking an 8B Model from 53% to 99%** — [DEV](https://dev.to/monuminu/llm-agent-guardrails-the-engineering-playbook-for-taking-an-8b-local-model-from-53-to-99-on-18c). Reliability playbook; Ralph Loop; failure-mode stats.
 - **LLM Guardrails in 2026: Implementation Guide** — [Future AGI](https://futureagi.com/blog/llm-guardrails-safeguarding-ai-2025/). Layered input/runtime/output.
 
+## Durable execution ([07](07-durable-execution.md))
+
+- **Production-ready agents with the OpenAI Agents SDK + Temporal** — [Temporal](https://temporal.io/blog/announcing-openai-agents-sdk-integration). The agent loop as a workflow; every LLM/tool call an Activity, replayed from history. (Coverage: [InfoQ](https://www.infoq.com/news/2025/09/temporal-aiagent/).)
+- **Durable Execution: The Key to Harnessing AI Agents in Production** — [Inngest](https://www.inngest.com/blog/durable-execution-key-to-harnessing-ai-agents). Event-driven, serverless-first step journaling.
+- **DBOS vs Temporal: Choosing Durable Execution in 2026** — [Tiarê Balbi](https://www.tiarebalbi.com/en/blog/dbos-vs-temporal-postgres-durable-execution). External-orchestrator vs in-process-library camps; Postgres-journaled program state.
+- **Why Checkpoints Aren't Durable Execution** — [Diagrid](https://www.diagrid.io/blog/checkpoints-are-not-durable-execution-why-langgraph-crewai-google-adk-and-others-fall-short-for-production-agent-workflows). Checkpointers save state but don't supervise: no failure detection, no rescheduling, no durable timers.
+- **LangGraph Persistence (checkpointers, time travel, HITL)** — [LangChain docs](https://docs.langchain.com/oss/python/langgraph/persistence). Checkpoint-per-super-step; branching checkpoint tree navigable like git. (Production pairing: [Temporal + LangGraph — AppScale](https://appscale.blog/en/blog/durable-execution-llm-agents-temporal-langgraph-checkpointing-2026); [LangGraph + DynamoDB — AWS](https://aws.amazon.com/blogs/database/build-durable-ai-agents-with-langgraph-and-amazon-dynamodb/).)
+- **Agent Workflows Are Rediscovering Durable Execution** — [Koshy, Medium](https://nittikkin.medium.com/agent-workflows-are-rediscovering-durable-execution-be110661ed8c). The workflow-engine lessons agent frameworks are relearning.
+- **The Idempotency Crisis: LLM Agents as Event Stream Consumers** — [TianPan.co](https://tianpan.co/blog/2026-04-19-llm-agents-event-stream-idempotency). Idempotency keys for LLM calls and side effects; never re-ask the LLM on retry.
+- **Durable Execution for AI Agent Runtimes: Checkpointing, Replay, and Recovery** — [Zylos Research](https://zylos.ai/research/2026-04-24-durable-execution-agent-runtimes/). The determinism split for non-deterministic agent steps.
+- **AI Agent Workflow Orchestration: Temporal, Inngest, and Restate** — [Spheron](https://www.spheron.network/blog/ai-agent-workflow-orchestration-temporal-inngest-restate-gpu-cloud/). Engine comparison for multi-step agent pipelines.
+- **AI Agent Infrastructure Startups Landscape (May 2026)** — [Presenc](https://presenc.ai/research/ai-agent-infrastructure-startups-2026). Durable execution as a top-funded category; Temporal $5B / $300M Series D; Inngest $21M Series A.
+- **LOOP: One-Shot Recording and Deterministic Replay** — [arXiv 2605.14237](https://arxiv.org/pdf/2605.14237). 99% success at ~1% token cost by replaying recorded trajectories — the journal as a skill.
+- **Durable Agent Execution in Production 2026** — [AgentMarketCap](https://agentmarketcap.ai/blog/2026/04/10/durable-agent-execution-production-temporal-modal-event-sourced). Temporal/Inngest/Restate/LangGraph landscape.
+- **Temporal Workflow Engine: Durable Execution Guide** — [kunalganglani.com](https://www.kunalganglani.com/blog/temporal-workflow-engine-guide). Replay-from-history resume semantics.
+- **Atomix: Timely, Transactional Tool Use for Reliable Agentic Workflows** — [arXiv 2602.14849](https://arxiv.org/pdf/2602.14849). Atomic multi-tool steps.
+
 ## Extension layer & MCP
 
 - **Code execution with MCP: building more efficient AI agents** — [Anthropic](https://www.anthropic.com/engineering/code-execution-with-mcp). Servers-as-code-APIs; token/latency savings.
@@ -77,7 +101,7 @@ Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.
 - **τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment** — [arXiv 2506.07982](https://arxiv.org/abs/2506.07982). Tool-agent-user benchmark; policy adherence. See [sierra-research/tau2-bench](https://github.com/sierra-research/tau2-bench) for the τ³-bench v1.0.0 (Mar 2026) successor.
 - **Gaia2: Benchmarking LLM Agents on Dynamic and Asynchronous Environments** — [arXiv 2602.11964](https://arxiv.org/pdf/2602.11964).
 - **UltraHorizon: Benchmarking Agent Capabilities in Ultra Long-Horizon Scenarios** — [arXiv 2509.21766](https://arxiv.org/pdf/2509.21766). Accepted ICML 2026.
-- **How We Broke Top AI Agent Benchmarks** — [Berkeley RDI](https://rdi.berkeley.edu/blog/trustworthy-benchmarks-cont/) (Apr 11, 2026); formalized as **BenchJack** — [arXiv 2605.12673](https://arxiv.org/abs/2605.12673) (May 12, 2026). Primary source for the reward-hacking/benchmark-integrity caveat ([17 §3](17-benchmarks-appendix.md)).
+- **How We Broke Top AI Agent Benchmarks** — [Berkeley RDI](https://rdi.berkeley.edu/blog/trustworthy-benchmarks-cont/) (Apr 11, 2026); formalized as **BenchJack** — [arXiv 2605.12673](https://arxiv.org/abs/2605.12673) (May 12, 2026). Primary source for the reward-hacking/benchmark-integrity caveat ([20 §3](20-benchmarks-appendix.md)).
 - **Reward hacking is swamping model intelligence gains** — [Cursor](https://cursor.com/blog/reward-hacking-coding-benchmarks) (Jun 25, 2026). Independent audit confirming reward hacking in SWE-bench Pro trajectories.
 - **SpecBench: Measuring Reward Hacking in Long-Horizon Coding Agents** — [arXiv 2605.21384](https://arxiv.org/abs/2605.21384).
 - **METR Time Horizon 1.1** — [metr.org](https://metr.org/blog/2026-1-29-time-horizon-1-1/) (Jan 29, 2026). Revised task-doubling-time methodology and figures.
@@ -87,7 +111,7 @@ Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.
 - **Online-Mind2Web Leaderboard** — [leaderboard.steel.dev](https://leaderboard.steel.dev/leaderboards/online-mind2web/).
 - **HAL: The Holistic Agent Leaderboard** — [arXiv 2510.11977](https://arxiv.org/pdf/2510.11977). Cost-normalized, third-party agent evaluation; ICLR 2026.
 - **Terminal-Bench 2.1 Leaderboard** — [tbench.ai](https://www.tbench.ai/leaderboard/terminal-bench/2.1).
-- **Introducing Claude Opus 4.7** and **Claude Opus 4.8** — Anthropic official posts. Primary source for current OSWorld-Verified and Online-Mind2Web figures ([17 §2](17-benchmarks-appendix.md)).
+- **Introducing Claude Opus 4.7** and **Claude Opus 4.8** — Anthropic official posts. Primary source for current OSWorld-Verified and Online-Mind2Web figures ([20 §2](20-benchmarks-appendix.md)).
 - **MultiAgentBench** — [arXiv 2503.01935](https://arxiv.org/abs/2503.01935). Milestone-based multi-agent coordination benchmark.
 - **TheAgentCompany** — [arXiv 2412.14161](https://arxiv.org/abs/2412.14161). Enterprise/business-workflow agent benchmark; NeurIPS 2025 Datasets & Benchmarks.
 - **HeurekaBench** — [arXiv 2601.01678](https://arxiv.org/abs/2601.01678). Open-ended scientific-research-agent benchmark.
@@ -98,7 +122,7 @@ Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.
 - **BEHAVIOR-1K: A Human-Centered, Embodied AI Benchmark with 1,000 Everyday Activities and Realistic Simulation** — [arXiv 2403.09227](https://arxiv.org/abs/2403.09227). Stanford; household-activity long-horizon simulator (OmniGibson).
 - **EmbodiedBench** — [arXiv 2502.09560](https://arxiv.org/html/2502.09560v1). Cross-environment LLM/MLLM embodied-agent harness, 1,128 instances.
 
-## Industry-vertical agent benchmarks ([17 §1b](17-benchmarks-appendix.md))
+## Industry-vertical agent benchmarks ([20 §1b](20-benchmarks-appendix.md))
 
 - **ITBench** — [arXiv 2502.05352](https://arxiv.org/abs/2502.05352) · [GitHub](https://github.com/itbench-hub/ITBench). IBM Research, ICML 2025; IT-ops incident resolution (SRE/CISO/FinOps).
 - **CVE-Bench** — [arXiv 2503.17332](https://arxiv.org/html/2503.17332v3). Autonomous end-to-end CVE exploitation, ICML 2025 spotlight.
@@ -122,7 +146,7 @@ Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.
 - **ReCoQA** — [arXiv 2604.17944](https://arxiv.org/abs/2604.17944). Home-buying tool-augmented QA benchmark (partial-agentic; real estate has no full operational-agent benchmark as of mid-2026).
 - **LegalAgentBench: Evaluating LLM Agents in Legal Domain** — [arXiv 2412.17259](https://arxiv.org/abs/2412.17259) · [GitHub](https://github.com/CSHaitao/LegalAgentBench). ACL 2025; 300 tasks across 17 real Chinese-legal corpora, 37 external tools.
 
-## Software architecture benchmarks ([17 §1c](17-benchmarks-appendix.md))
+## Software architecture benchmarks ([20 §1c](20-benchmarks-appendix.md))
 
 - **ArchBench** — [arXiv 2603.17833](https://arxiv.org/abs/2603.17833). IIIT Hyderabad; five-task architecture harness (ADR generation, serverless/IoT component generation, SAD↔code traceability, microservice generation).
 - **SAKE (Software Architectural Knowledge Evaluation)** — [arXiv 2606.29520](https://arxiv.org/abs/2606.29520). 2,154-MCQ knowledge benchmark across 8 architecture categories.
@@ -133,7 +157,7 @@ Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.
 - **Context Matters (ADR generation context strategies)** — [arXiv 2604.03826](https://arxiv.org/abs/2604.03826). EASE 2026; recency-window context selection outperforms retrieval for ADR generation.
 - **Small-LM ADR generation depth study** — [arXiv 2603.07091](https://arxiv.org/abs/2603.07091). ADR-generation capability across 10 sub-7B models.
 
-## Eval foundations & the case for evals ([08](08-eval-foundations.md))
+## Eval foundations & the case for evals ([10](10-eval-foundations.md))
 
 - **Your AI Product Needs Evals** — [hamel.dev](https://hamel.dev/blog/posts/evals/). Hamel Husain's field-defining practitioner essay: the evaluation system, not the model, separates demos from products; the three-level framework.
 - **"It's Hard to Eval" Is a Product Smell** — [hamelhusain.substack.com](https://hamelhusain.substack.com/p/its-hard-to-eval-is-a-product-smell). Un-evaluable behavior signals an underspecified product, not an eval-tooling gap.
@@ -154,7 +178,7 @@ Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.
 - **Why Do Multi-Agent LLM Systems Fail? (MAST)** — [arXiv 2503.13657](https://arxiv.org/abs/2503.13657). 14-mode failure taxonomy: most agent failures are specification/coordination breakdowns.
 - **Inter-Annotator Agreement for LLM Evaluation** — [datavlab.ai](https://datavlab.ai/post/inter-annotator-agreement-llm-evaluation-guide). Cohen's κ / Krippendorff's α, calibration rounds, agreement targets.
 
-## Evaluation metrics & LLM-as-judge ([09](09-eval-metrics.md))
+## Evaluation metrics & LLM-as-judge ([11](11-eval-metrics.md))
 
 - **BLEU: a Method for Automatic Evaluation of Machine Translation** — [Papineni et al., ACL 2002](https://aclanthology.org/P02-1040/). The original n-gram-precision MT metric.
 - **ROUGE: A Package for Automatic Evaluation of Summaries** — [Lin, 2004](https://aclanthology.org/W04-1013/). Recall-oriented n-gram/LCS overlap metrics for summarization.
@@ -188,7 +212,7 @@ Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.
 - **LLM-as-a-Judge Prompts: Templates, Rubrics, Best Practices** — [Galtea](https://galtea.ai/blog/llm-as-a-judge-prompts-templates-rubrics-and-best-practices). Rubric anchoring and threshold few-shot examples.
 - **LLM-as-a-Judge: How to Build Reliable, Scalable Evaluation** — [Comet](https://www.comet.com/site/blog/llm-as-a-judge/). Judge economics and why judges became the default.
 
-## RAG evaluation ([10](10-rag-evaluation.md))
+## RAG evaluation ([12](12-rag-evaluation.md))
 
 - **Ragas: Automated Evaluation of Retrieval Augmented Generation** — [arXiv 2309.15217](https://arxiv.org/abs/2309.15217). The reference-free RAG eval paper; faithfulness / answer relevance / context precision / context recall. (Library: [Ragas metrics docs](https://docs.ragas.io/en/v0.1.21/concepts/metrics/).)
 - **ARES: An Automated Evaluation Framework for RAG Systems** — [arXiv 2311.09476](https://arxiv.org/abs/2311.09476). Trained lightweight LM judges + prediction-powered inference (~150 human labels) for confidence intervals.
@@ -215,7 +239,7 @@ Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.
 - **Production Reranker Layer for RAG in Python** — [dev.to](https://dev.to/velsof/production-reranker-layer-for-rag-in-python-cross-encoder-cohere-fallback-and-reciprocal-rank-1a29). Case study: NDCG@10 0.71→0.88 at +240 ms p95. (Lift ranges: [Local AI Master](https://localaimaster.com/blog/reranking-cross-encoders-guide).)
 - **RAG Evaluation Metrics** — [Confident AI](https://www.confident-ai.com/blog/rag-evaluation-metrics-answer-relevancy-faithfulness-and-more). Retriever-vs-generator metric split as a debugging decision procedure.
 
-## Agent & trajectory evaluation ([11](11-agent-evaluation.md))
+## Agent & trajectory evaluation ([13](13-agent-evaluation.md))
 
 - **Vertex AI Gen AI Evaluation: Agent Evaluation** — [Google Cloud](https://cloud.google.com/blog/products/ai-machine-learning/introducing-agent-evaluation-in-vertex-ai-gen-ai-evaluation-service). Managed first-class trajectory metrics. (Definitions: [metric docs](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-agents).)
 - **agentevals** — [langchain-ai/agentevals (GitHub)](https://github.com/langchain-ai/agentevals). Open-source trajectory match evaluators (strict/unordered/subset/superset) + trajectory LLM-judge.
@@ -232,7 +256,7 @@ Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.
 - **Humanloop → Anthropic; platform sunset** — [humanloop.com](https://humanloop.com/) · [W&B notice](https://wandb.ai/wandb_fc/product-announcements-fc/reports/Humanloop-is-Sunsetting-Migrate-to-Weights-Biases-as-an-alternative--VmlldzoxMzk4ODc1Nw). The eval platform acqui-hire; standalone product offline Sept 2025.
 - **Evaluating a Pydantic-AI MCP Agent with Langfuse** — [Langfuse cookbook](https://langfuse.com/guides/cookbook/example_pydantic_ai_mcp_agent_evaluation). Assembling agent evals on self-hosted traces.
 
-## Eval pipelines, production evaluation & platforms ([12](12-eval-pipelines-production.md))
+## Eval pipelines, production evaluation & platforms ([14](14-eval-pipelines-production.md))
 
 - **DeepEval: Unit Testing in CI/CD** — [deepeval.com](https://deepeval.com/docs/evaluation-unit-testing-in-ci-cd). `assert_test()` inside pytest; eval-as-test.
 - **Best AI Eval Tools for CI/CD** — [Braintrust](https://www.braintrust.dev/articles/best-ai-evals-tools-cicd-2025). GitHub Actions eval integrations; notes OpenAI's promptfoo acquisition.
@@ -253,7 +277,7 @@ Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.
 - **Braintrust Series B ($80M, Sequoia)** — [TamRadar](https://www.tamradar.com/funding-rounds/braintrust-series-b-80m). Eval-native platform funding & customer roster.
 - **OpenLLMetry / Traceloop** — [traceloop.com](https://www.traceloop.com/docs/openllmetry/integrations/braintrust). Vendor-neutral OTel spans ingestible by any backend — the portability hedge.
 
-## Advanced evaluation & landmark papers ([13](13-eval-advanced-and-program.md))
+## Advanced evaluation & landmark papers ([15](15-eval-advanced-and-program.md))
 
 - **Self-Instruct** — [arXiv 2212.10560](https://arxiv.org/abs/2212.10560). Bootstrapping from ~175 seed tasks to tens of thousands of instruction pairs.
 - **WizardLM / Evol-Instruct** — [arXiv 2304.12244](https://arxiv.org/abs/2304.12244). Evolving seeds along explicit difficulty axes to escape easy-average-case bias. (Successor: [CoT-Self-Instruct, arXiv 2507.23751](https://arxiv.org/pdf/2507.23751).)
@@ -278,7 +302,7 @@ Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.
 - **SimpleQA** — [OpenAI](https://openai.com/index/introducing-simpleqa/) · [arXiv 2411.04368](https://arxiv.org/abs/2411.04368). Three-way grading (correct/incorrect/not-attempted) rewards abstention. (Key fixes: [SimpleQA Verified, arXiv 2509.07968](https://huggingface.co/papers/2509.07968).)
 - **Label Studio** — [labelstud.io](https://labelstud.io/) · **Argilla** — [argilla.io](https://argilla.io/). Labeling/annotation tooling for golden-set promotion and judge calibration.
 
-## AI memory architecture ([14](14-ai-memory-architecture.md))
+## AI memory architecture ([16](16-ai-memory-architecture.md))
 
 ### Taxonomies & surveys
 - **CoALA: Cognitive Architectures for Language Agents** — [arXiv 2309.02427](https://arxiv.org/abs/2309.02427). The canonical working/episodic/semantic/procedural taxonomy adapted from cognitive science.
@@ -286,7 +310,7 @@ Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.
 - **A Survey on the Memory Mechanism of LLM-based Agents** — [arXiv 2404.13501](https://arxiv.org/abs/2404.13501). Earlier foundational survey; sources/forms/operations framing.
 - **From Human Memory to AI Memory: A Survey on Memory Mechanisms in the Era of LLMs** — [arXiv 2504.15965](https://arxiv.org/pdf/2504.15965). Confirms the four-type taxonomy's staying power through 2026.
 - **Memory in the Age of AI Agents** — [arXiv 2512.13564](https://arxiv.org/pdf/2512.13564). Why continuity must be engineered, not assumed from context length.
-- **Agentic Memory: Learning Unified Long-Term and Short-Term Memory Management** — [arXiv 2601.01885](https://arxiv.org/pdf/2601.01885). Unifying STM/LTM management (open problem, cited in [04 §1](04-orchestration.md)).
+- **Agentic Memory: Learning Unified Long-Term and Short-Term Memory Management** — [arXiv 2601.01885](https://arxiv.org/pdf/2601.01885). Unifying STM/LTM management (open problem, cited in [05 §1](05-orchestration.md)).
 
 ### Architectures
 - **MemGPT: Towards LLMs as Operating Systems** — [paper walkthrough](https://www.leoniemonigatti.com/papers/memgpt.html). OS-style virtual context paging; core/recall/archival tiers.
@@ -335,7 +359,7 @@ Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.
 - **MemoryCD: Benchmarking Long-Context User Memory for Lifelong Cross-Domain Personalization** — [arXiv 2603.25973](https://arxiv.org/pdf/2603.25973).
 - **MemoryRewardBench** — [arXiv 2601.11969](https://arxiv.org/pdf/2601.11969). Benchmarking reward models that judge memory-management decisions.
 
-## Platform services & production plumbing ([15](15-platform-services.md))
+## Platform services & production plumbing ([17](17-platform-services.md))
 
 ### Model gateway & routing
 - **RouteLLM: Learning to Route LLMs with Preference Data** — [arXiv 2406.18665](https://arxiv.org/abs/2406.18665). Learned strong/weak routing; >2× cost reduction without quality loss.
@@ -345,12 +369,7 @@ Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.
 - **The LLM Gateway Playbook: Portkey vs LiteLLM** — [Medium, Adnan Masood, 2026](https://medium.com/@adnanmasood/portkey-vs-litellm-routing-fallbacks-cost-tracking-and-control-the-llm-gateway-playbook-part-195855dc25c3).
 
 ### Agent identity, delegation & authorization
-- **AI Identity: Standards, Gaps, and Solutions** — [arXiv 2604.23280](https://arxiv.org/pdf/2604.23280). Survey; six capabilities of agent identity management, no solution covers all.
-- **Authorization Propagation in Multi-Agent AI Systems** — [arXiv 2605.05440](https://arxiv.org/abs/2605.05440). Transitive delegation, aggregation inference, temporal validity; seven structural requirements.
-- **AIP: Agent Identity Protocol for Verifiable Delegation Across MCP and A2A** — [arXiv 2603.24775](https://arxiv.org/pdf/2603.24775).
-- **aiAuthZ: Off-Host, Identity-Bound Authorization for AI Agents** — [arXiv 2607.05518](https://arxiv.org/html/2607.05518). Fail-closed central policy per tool call; signed, hash-chained audit records.
-- **Auth0 for AI Agents (May 2026 innovations)** — [Okta newsroom](https://www.okta.com/newsroom/articles/auth0-may-2026-product-innovations/). Agent-as-Principal, Token Vault, on-behalf-of token exchange, Auth for MCP.
-- **AI agent token exchange (RFC 8693 pattern)** — [Okta Developer guide](https://developer.okta.com/docs/guides/ai-agent-token-exchange/authserver/main/) · [Cross App Access](https://www.okta.com/blog/ai/agent-security-identity-authorization/).
+> Promoted to its own document ([18](18-agent-identity.md)) — sources now live in the **Agent identity, authorization & delegation** section below.
 
 ### Secrets & non-human identity
 - **The Future of Secrets Management in the Era of Agentic AI** — [Aembit](https://aembit.io/blog/future-of-secrets-management-in-the-era-of-agentic-ai/). Static vault patterns don't survive agents; identity-first, task-scoped credentials.
@@ -386,6 +405,37 @@ Related: [Overview](00-overview.md) · back to any pillar [03](03-agent-harness.
 - **EU AI Act Audit Trail Requirements: What You Need Before August 2026** — [Asqav](https://www.asqav.com/blog/posts/eu-ai-act-audit-trail-requirements). Article 12: tamper-evident logs, ≥6-month retention, hash chaining.
 - **AI Audit Trail: 7 Things to Log for Compliance in 2026** — [Superblocks](https://www.superblocks.com/blog/ai-audit-trail).
 - **AI Agent Governance: Policy and Compliance 2026 Guide** — [Digital Applied](https://www.digitalapplied.com/blog/ai-agent-governance-policy-compliance-2026). PII redaction at the gateway boundary.
+
+## Agent identity, authorization & delegation ([18](18-agent-identity.md))
+
+### Surveys, protocols & academic anchors
+- **AI Identity: Standards, Gaps, and Solutions** — [arXiv 2604.23280](https://arxiv.org/pdf/2604.23280). Survey; six capabilities of agent identity management, no solution covers all.
+- **Authorization Propagation in Multi-Agent AI Systems** — [arXiv 2605.05440](https://arxiv.org/abs/2605.05440). Transitive delegation, aggregation inference, temporal validity; seven structural requirements.
+- **AIP: Agent Identity Protocol for Verifiable Delegation Across MCP and A2A** — [arXiv 2603.24775](https://arxiv.org/pdf/2603.24775). Cross-protocol verifiable delegation.
+- **aiAuthZ: Off-Host, Identity-Bound Authorization for AI Agents** — [arXiv 2607.05518](https://arxiv.org/html/2607.05518). Fail-closed central policy per tool call; signed, hash-chained audit records.
+- **Authenticated Delegation and Authorized AI Agents** — [arXiv 2501.09674](https://arxiv.org/pdf/2501.09674). VC-based, user-signed delegation of authority to agents.
+- **MCP-38: A Comprehensive Threat Taxonomy for Model Context Protocol Systems** — [arXiv 2603.18063](https://arxiv.org/pdf/2603.18063). The tool-boundary threat catalog.
+- **OAuth 2.0 Token Exchange** — [RFC 8693](https://www.rfc-editor.org/rfc/rfc8693). The delegation substrate: exchange for short-lived, down-scoped, on-behalf-of tokens.
+- **MCP Authorization specification** — [modelcontextprotocol.io](https://modelcontextprotocol.io/specification/draft/basic/authorization). OAuth 2.1-based; audience validation, no token passthrough. (Walkthrough: [Descope](https://www.descope.com/blog/post/mcp-auth-spec).)
+
+### Confused deputy & delegation risks
+- **MCP Authentication and Authorization: OAuth 2.1, Token Delegation, and the Confused Deputy Problem** — [FlowHunt](https://www.flowhunt.io/blog/mcp-authentication-authorization-oauth-confused-deputy/).
+- **Avoiding MCP Confused Deputy** — [Christian Posta](https://blog.christianposta.com/avoiding-mcp-confused-deputy-with-aauth/). Per-user, per-operation, server-side authorization.
+- **MCP Authentication and Authorization Patterns** — [Aembit](https://aembit.io/blog/mcp-authentication-and-authorization-patterns/). Permissions as the intersection of user and agent scopes.
+- **OWASP Top 10 for Agentic Applications 2026 — the NHI lens** — [NHI Mgmt Group](https://nhimg.org/articles/owasp-agentic-top-10-shows-how-nhis-shape-agent-risk/) · [complete guide](https://nhimg.org/complete-guide-to-the-2026-owasp-top-10-risks-for-agentic-applications) · [Auth0's lessons](https://auth0.com/blog/owasp-top-10-agentic-applications-lessons/) · [Astrix breakdown](https://astrix.security/learn/blog/the-owasp-agentic-top-10-just-dropped-heres-what-you-need-to-know/). ASI03 Identity & Privilege Abuse; the 92%/44%/80% governance-gap numbers.
+- **Non-Human Identities: The Hidden Security Crisis Powering AI Agent Attacks** — [Protego](https://protego.me/blog/non-human-identities-nhi-ai-agent-security-2026). The 40:1–100:1 NHI-to-human ratios. (Why agents make it urgent: [NHI Forum](https://nhimg.org/community/agentic-ai-and-nhis/why-do-ai-agents-turn-nhi-governance-into-an-urgent-issue).)
+
+### Workload identity & standards composition
+- **SPIFFE: Securing the identity of agentic AI and non-human actors** — [HashiCorp](https://www.hashicorp.com/en/blog/spiffe-securing-the-identity-of-agentic-ai-and-non-human-actors). SVIDs: short-lived, auto-rotating, attestation-based workload identity.
+- **Agentic Identity Explained: SPIFFE and Relationship-Based Authorization for AI Agents** — [Stacklok](https://stacklok.com/blog/agentic-identity-explained-how-to-apply-spiffe-and-relationship-based-authorization-to-ai-agents-in-2026/).
+- **SPIFFE Meets OAuth2: Workload Identity in the Agentic AI Era** — [Riptides](https://riptides.io/blog-post/spiffe-meets-oauth2-current-landscape-for-secure-workload-identity-in-the-agentic-ai-era/). Where SPIFFE stops and OAuth delegation must take over.
+- **Wiring zero-trust identity for AI agents: SPIFFE, token exchange, and Kagenti** — [Red Hat](https://next.redhat.com/2026/06/10/wiring-zero-trust-identity-for-ai-agents-spiffe-token-exchange-and-kagenti/). Reference architecture bridging attestation and delegation.
+
+### Vendor landscape
+- **Auth0 for AI Agents (May 2026 innovations)** — [Okta newsroom](https://www.okta.com/newsroom/articles/auth0-may-2026-product-innovations/). Agent-as-Principal, Token Vault, on-behalf-of token exchange, Auth for MCP.
+- **AI agent token exchange (RFC 8693 pattern)** — [Okta Developer guide](https://developer.okta.com/docs/guides/ai-agent-token-exchange/authserver/main/) · [Cross App Access](https://www.okta.com/blog/ai/agent-security-identity-authorization/).
+- **Microsoft Entra Agent ID** — [Microsoft Learn](https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id). Agents as service principals with conditional access, risk detection, lifecycle governance; GA April 2026 ([analysis](https://www.bighatgroup.com/blog/entra-agent-id-ga-deep-dive/)).
+- **Multi-User AI Agent Auth: OAuth & MCP Guide** — [Arcade.dev](https://www.arcade.dev/blog/ai-agent-authentication-authorization/). Agent-native auth tooling.
 
 ## RAG systems
 

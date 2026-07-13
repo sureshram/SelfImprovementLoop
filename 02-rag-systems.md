@@ -2,7 +2,7 @@
 
 > **TL;DR.** A RAG system lets a language model **look things up before it answers** — it retrieves relevant documents from an external knowledge store and generates a response *grounded in* what it found. It solves hallucination, stale knowledge, and the "model has never seen my private data" problem far more cheaply than fine-tuning. It works through two pipelines (index the knowledge; retrieve + generate at query time), fails most often at the **retrieval step and the input data**, is fixed with hybrid retrieval, reranking, self-checking loops, and evaluation gates, and is served by a mature 2026 ecosystem: open-source frameworks (LangChain, LlamaIndex, Haystack), vector databases (pgvector, Qdrant, Weaviate, Milvus vs managed Pinecone), and enterprise platforms (Glean, Squirro, hyperscaler RAG stacks).
 
-Related: [Research Foundations](01-research-foundations.md) (context engineering is RAG's sibling discipline) · [Orchestration](04-orchestration.md) (semantic memory *is* internal RAG) · [AI Memory Architecture](14-ai-memory-architecture.md) (why memory and RAG are not the same problem, §2.3 there) · [Extension Layer](06-extension-layer.md) (retrieval as a capability) · [Evaluation & Observability](07-evaluation-observability.md)
+Related: [Research Foundations](01-research-foundations.md) (context engineering is RAG's sibling discipline) · [Orchestration](05-orchestration.md) (semantic memory *is* internal RAG) · [AI Memory Architecture](16-ai-memory-architecture.md) (why memory and RAG are not the same problem, §2.3 there) · [Extension Layer](08-extension-layer.md) (retrieval as a capability) · [Evaluation & Observability](09-evaluation-observability.md)
 
 ---
 
@@ -45,7 +45,7 @@ Four problems, all stemming from the same root — a model's weights are a **fro
 | **Long context** ("stuff everything in") | Small, stable corpora | Cost/latency scale with tokens; **context rot** — recall degrades as the window fills ([01 §3](01-research-foundations.md)) |
 | **RAG** | Large, changing, access-controlled knowledge | Adds moving parts (this doc's §4) |
 
-In practice the three combine: fine-tune for behavior, RAG for knowledge, and keep the context window for *working* state. RAG is also not only an app pattern — inside the platform, the **semantic memory tier is internal RAG** over the agent's own accumulated knowledge ([04 §1](04-orchestration.md)).
+In practice the three combine: fine-tune for behavior, RAG for knowledge, and keep the context window for *working* state. RAG is also not only an app pattern — inside the platform, the **semantic memory tier is internal RAG** over the agent's own accumulated knowledge ([05 §1](05-orchestration.md)).
 
 ## 3. Components — and how they work
 
@@ -137,7 +137,7 @@ The load-bearing findings:
 - **Retrieval ≠ use.** Even with the right chunk in context, models under-attend to the middle of long contexts — the same *lost-in-the-middle* effect behind context rot ([Liu et al., arXiv 2307.03172](https://arxiv.org/abs/2307.03172); [01 §3](01-research-foundations.md)).
 - **Grounding is not a guarantee.** Models hallucinate *despite* retrieval — extrapolating past the evidence, or **sycophantically agreeing** with incorrect retrieved content instead of flagging the conflict ([FVA-RAG, arXiv 2512.07015](https://arxiv.org/abs/2512.07015)).
 - **GraphRAG has its own failure mode.** Retrieved subgraphs must be *linearized* into text; transformers lack an inductive bias for relational structure, so the model can misread the graph it was handed — a hallucination class detectable via attention patterns and semantic alignment ([arXiv 2512.09148](https://arxiv.org/abs/2512.09148)).
-- **Retrieved content is untrusted input.** A poisoned document in the index becomes a **prompt-injection vector**; permission-unaware retrieval becomes a **data-leakage** channel. Treat retrieval output the way the platform treats any external input ([05 §2](05-guardrails-reliability.md)).
+- **Retrieved content is untrusted input.** A poisoned document in the index becomes a **prompt-injection vector**; permission-unaware retrieval becomes a **data-leakage** channel. Treat retrieval output the way the platform treats any external input ([06 §2](06-guardrails-reliability.md)).
 - **Embeddings pin you to a model.** Vectors from different embedding models aren't comparable, so upgrading or switching the embedder means **re-embedding the entire corpus** — a real migration cost (time, compute, dual-index cutover) that is the operational sibling of the stale-index problem and worth planning for on day one.
 
 ## 5. How the risks are addressed
@@ -154,7 +154,7 @@ Each failure class has a matching mitigation — and the discipline that ties th
 | Insufficient evidence | **CRAG** — corrective retrieval when evidence is judged weak ([arXiv 2401.15884](https://arxiv.org/abs/2401.15884)); **FAIR-RAG** — iterative refinement until evidence is adjudicated sufficient ([arXiv 2510.22344](https://arxiv.org/abs/2510.22344)) |
 | Sycophantic agreement with bad context | **FVA-RAG** — generate a falsification draft and verify against it ([arXiv 2512.07015](https://arxiv.org/abs/2512.07015)) |
 | Multi-hop / relational questions | **GraphRAG** with benchmark-validated reasoning ([GraphRAG-Bench, arXiv 2506.02404](https://arxiv.org/abs/2506.02404)); **agentic RAG** for adaptive multi-step retrieval ([arXiv 2603.07379](https://arxiv.org/abs/2603.07379)) |
-| Injection / leakage | Sanitize retrieved content as untrusted input; permission-aware (ACL-filtered) retrieval — RAG's instance of the input guardrail layer ([05 §2](05-guardrails-reliability.md)) |
+| Injection / leakage | Sanitize retrieved content as untrusted input; permission-aware (ACL-filtered) retrieval — RAG's instance of the input guardrail layer ([06 §2](06-guardrails-reliability.md)) |
 | Cost & latency | Semantic caching of frequent queries; retrieve wide but *feed narrow* (rerank hard, cap the context budget); smaller/distilled rerankers; route easy queries past retrieval entirely |
 | "Is it actually better?" | **Evaluation as the gate** — see below |
 
@@ -165,7 +165,7 @@ The evaluation layer deserves emphasis because it's what makes every other mitig
 - **Context precision** — of what was retrieved, how much was needed?
 - **Context recall** — of what was needed, how much was retrieved?
 
-The first two score the generator; the last two score the retriever — so a failing metric tells you *which pipeline stage to fix*. Benchmarks stress specific weaknesses: [MultiHop-RAG (arXiv 2401.15391)](https://arxiv.org/abs/2401.15391) for multi-hop queries, the [CRAG benchmark (Meta KDD Cup, arXiv 2406.04744)](https://arxiv.org/abs/2406.04744) for broad factual QA — *not* the same work as the Corrective RAG mitigation above, despite sharing the acronym — and [GraphRAG-Bench](https://arxiv.org/abs/2506.02404) for graph reasoning. This slots directly into the platform's three-tier eval system ([07 §2](07-evaluation-observability.md)):
+The first two score the generator; the last two score the retriever — so a failing metric tells you *which pipeline stage to fix*. Benchmarks stress specific weaknesses: [MultiHop-RAG (arXiv 2401.15391)](https://arxiv.org/abs/2401.15391) for multi-hop queries, the [CRAG benchmark (Meta KDD Cup, arXiv 2406.04744)](https://arxiv.org/abs/2406.04744) for broad factual QA — *not* the same work as the Corrective RAG mitigation above, despite sharing the acronym — and [GraphRAG-Bench](https://arxiv.org/abs/2506.02404) for graph reasoning. This slots directly into the platform's three-tier eval system ([09 §2](09-evaluation-observability.md)):
 
 ```mermaid
 flowchart LR
@@ -176,7 +176,7 @@ flowchart LR
     Prod["Production traces<br/>+ user feedback"] --> Eval
 ```
 
-This is the dossier's flywheel ([16 §3](16-reference-architecture.md)) applied to retrieval: production failures become eval cases, mitigations must pass the gate, and the RAG system improves in bounded, verified steps.
+This is the dossier's flywheel ([19 §3](19-reference-architecture.md)) applied to retrieval: production failures become eval cases, mitigations must pass the gate, and the RAG system improves in bounded, verified steps.
 
 ## 6. Tools & technologies
 
@@ -187,7 +187,7 @@ This is the dossier's flywheel ([16 §3](16-reference-architecture.md)) applied 
 | Orchestration frameworks | **LangChain/LangGraph**, **LlamaIndex**, **Haystack** | LlamaIndex leads on retrieval quality & connectors (160+); LangChain/LangGraph on ecosystem & agentic orchestration; Haystack on inspectable modular pipelines ([2026 stack comparison](https://webscraft.org/blog/naykraschi-opensource-instrumenti-dlya-ragsistem?lang=en)) |
 | Vector stores | **pgvector**, **Qdrant**, **Weaviate**, **Milvus**, **Chroma** | pgvector: Postgres extension, often the right answer at 1–10M vectors; Qdrant: Rust, strong filtering; Weaviate: best native hybrid search; Milvus: 100M+ scale, Kubernetes-native; Chroma: prototyping |
 | Embeddings & rerankers | **BGE** family (open), cross-encoder rerankers | Pair any embedder with a reranker — the reranker is the cheap accuracy win |
-| Evaluation | **Ragas**, **TruLens** | Plus the platform's Langfuse/LangSmith/Braintrust tracing from [07 §4](07-evaluation-observability.md) |
+| Evaluation | **Ragas**, **TruLens** | Plus the platform's Langfuse/LangSmith/Braintrust tracing from [09 §4](09-evaluation-observability.md) |
 
 **Commercial / managed:**
 
@@ -244,7 +244,7 @@ flowchart TB
 
 The strategic tension: standalone vector DBs vs. **incumbents adding vector search** (Postgres/pgvector, Elastic, MongoDB Atlas, Redis). The incumbents' pitch — *your vectors next to your data* — is why pgvector keeps absorbing the mid-market from below.
 
-**Context/memory databases.** A newer layer sits between raw stores and agents: **Zep**, **Mem0**, and **Letta** (MemGPT lineage) manage *conversational and agent memory* — temporal knowledge graphs, fact extraction, session summarization — rather than static document retrieval. This is the productized form of the platform's memory tiers ([04 §1](04-orchestration.md)): what a vector DB is to documents, these aim to be to *agent experience*.
+**Context/memory databases.** A newer layer sits between raw stores and agents: **Zep**, **Mem0**, and **Letta** (MemGPT lineage) manage *conversational and agent memory* — temporal knowledge graphs, fact extraction, session summarization — rather than static document retrieval. This is the productized form of the platform's memory tiers ([05 §1](05-orchestration.md)): what a vector DB is to documents, these aim to be to *agent experience*.
 
 **Semantic-search / enterprise-knowledge platforms.** **Glean** (permission-aware search across all workplace apps), **Squirro** (regulated-industry focus), **Elastic ESRE** (hybrid retrieval on the existing Elastic estate), and **Vespa** (large-scale serving engine) sell RAG as a product, not a stack — connectors, ACLs, and UI included. The hyperscalers bundle the same into their clouds (Bedrock KBs, Azure AI Search, Vertex AI Search).
 
@@ -271,12 +271,12 @@ Note how the industries with the strongest ROI are exactly those where **the cos
 
 ## 9. How RAG connects to this platform
 
-- **Retrieval is a capability** behind the extension layer ([06](06-extension-layer.md)): a search/retrieval MCP server the agent calls like any other tool — sandboxed, typed, and traced.
-- **The semantic memory tier is internal RAG** ([04 §1](04-orchestration.md)): the agent retrieving its own accumulated knowledge is the same architecture pointed inward.
+- **Retrieval is a capability** behind the extension layer ([08](08-extension-layer.md)): a search/retrieval MCP server the agent calls like any other tool — sandboxed, typed, and traced.
+- **The semantic memory tier is internal RAG** ([05 §1](05-orchestration.md)): the agent retrieving its own accumulated knowledge is the same architecture pointed inward.
 - **Agentic RAG is the harness loop specialized for evidence** ([03](03-agent-harness.md)): plan the query, execute retrieval, *verify sufficiency* — PEV with a library card.
-- **Ragas-style metrics slot into the three-tier eval system** ([07 §2](07-evaluation-observability.md)) as the retrieval-specific unit evals; retrieved-content sanitization is an instance of the input guardrail layer ([05 §2](05-guardrails-reliability.md)).
+- **Ragas-style metrics slot into the three-tier eval system** ([09 §2](09-evaluation-observability.md)) as the retrieval-specific unit evals; retrieved-content sanitization is an instance of the input guardrail layer ([06 §2](06-guardrails-reliability.md)).
 
-→ Continue to [Agent Harness](03-agent-harness.md) · all sources also indexed in the [Bibliography](18-bibliography.md).
+→ Continue to [Agent Harness](03-agent-harness.md) · all sources also indexed in the [Bibliography](21-bibliography.md).
 
 ---
 

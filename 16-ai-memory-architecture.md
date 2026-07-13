@@ -1,8 +1,8 @@
-# 14 · AI Memory Architecture — Giving a Stateless Reasoner a Past
+# 16 · AI Memory Architecture — Giving a Stateless Reasoner a Past
 
-> [04 §1](04-orchestration.md) introduced memory as one of orchestration's four jobs and sketched the working/episodic/semantic/procedural split. This document is the deep dive: the taxonomies underneath that split, how production systems actually implement each memory type (OS-style paging, temporal knowledge graphs, note-graph consolidation, extract-and-score pipelines), what breaks when memory is wrong, and how the field measures whether a memory system works at all. Memory is what turns "a model that answers well" into "an agent that knows you, remembers what it tried, and doesn't repeat its mistakes."
+> [05 §1](05-orchestration.md) introduced memory as one of orchestration's four jobs and sketched the working/episodic/semantic/procedural split. This document is the deep dive: the taxonomies underneath that split, how production systems actually implement each memory type (OS-style paging, temporal knowledge graphs, note-graph consolidation, extract-and-score pipelines), what breaks when memory is wrong, and how the field measures whether a memory system works at all. Memory is what turns "a model that answers well" into "an agent that knows you, remembers what it tried, and doesn't repeat its mistakes."
 
-Related: [Orchestration](04-orchestration.md) · [Research Foundations](01-research-foundations.md) · [RAG Systems](02-rag-systems.md) · [Platform Services](15-platform-services.md) · [Reference Architecture](16-reference-architecture.md)
+Related: [Orchestration](05-orchestration.md) · [Research Foundations](01-research-foundations.md) · [RAG Systems](02-rag-systems.md) · [Platform Services](17-platform-services.md) · [Reference Architecture](19-reference-architecture.md)
 
 ---
 
@@ -57,7 +57,7 @@ A 2026 survey covering work from 2022 through early 2026 argues the *content* ta
 | **Retrieval-augmented stores** | Externalize memory, retrieve on demand | Mem0, most vector-backed systems |
 | **Reflective self-improvement** | Agent critiques its own history to extract lessons | Reflexion-style loops, ACE playbooks |
 | **Hierarchical virtual context** | OS-style paging between memory tiers | MemGPT / Letta |
-| **Policy-learned management** | A learned controller decides what to keep/evict | Emerging; see [§6](14-ai-memory-architecture.md) |
+| **Policy-learned management** | A learned controller decides what to keep/evict | Emerging; see [§6](16-ai-memory-architecture.md) |
 
 An earlier and still-cited survey ([A Survey on the Memory Mechanism of LLM-based Agents, arXiv 2404.13501](https://arxiv.org/abs/2404.13501)) organizes the same space around memory **sources, forms, and operations** — the terminology differs but the shape doesn't: every system has to decide *what* gets written, *where* it lives, and *how* it comes back.
 
@@ -117,7 +117,7 @@ flowchart TB
     Ent -.bi-temporal edges<br/>t_valid / t_invalid.-> Ent
 ```
 
-The key mechanism is a **bi-temporal model**: every edge tracks both when an event occurred and when it was ingested, and facts are **invalidated, not deleted**, when information changes — so the system can answer "what's true now" *and* "what was true at time T." On the LongMemEval benchmark ([§5](14-ai-memory-architecture.md)), this bought Zep up to **18.5% higher accuracy and 90% lower latency** than naive full-context baselines ([Zep paper](https://arxiv.org/html/2501.13956v1)). **Graphiti** is open-sourced separately as a general-purpose real-time knowledge-graph library ([GitHub: getzep/graphiti](https://github.com/getzep/graphiti)).
+The key mechanism is a **bi-temporal model**: every edge tracks both when an event occurred and when it was ingested, and facts are **invalidated, not deleted**, when information changes — so the system can answer "what's true now" *and* "what was true at time T." On the LongMemEval benchmark ([§5](16-ai-memory-architecture.md)), this bought Zep up to **18.5% higher accuracy and 90% lower latency** than naive full-context baselines ([Zep paper](https://arxiv.org/html/2501.13956v1)). **Graphiti** is open-sourced separately as a general-purpose real-time knowledge-graph library ([GitHub: getzep/graphiti](https://github.com/getzep/graphiti)).
 
 ### 3.3 Extraction-and-scoring pipelines — Mem0
 
@@ -143,7 +143,7 @@ The key mechanism is a **bi-temporal model**: every edge tracks both when an eve
 
 ### 4.1 Framework-native memory (build-it-yourself layer)
 
-**LangGraph/LangMem** separates the two timescales explicitly: **short-term memory** is thread-scoped checkpointing (the same mechanism that gives crash recovery, [04 §2](04-orchestration.md)), while **long-term memory** lives in a namespaced store (JSON documents under `namespace/key`, analogous to folders/files) that survives across threads ([LangGraph memory concepts](https://docs.langchain.com/oss/python/concepts/memory)). **LangMem** adds memory *managers* on top: LLM-driven extraction of new memories, updating/removing outdated ones, and consolidating/generalizing from accumulated conversation ([LangMem SDK launch](https://www.langchain.com/blog/langmem-sdk-launch)).
+**LangGraph/LangMem** separates the two timescales explicitly: **short-term memory** is thread-scoped checkpointing (the same mechanism that gives crash recovery, [05 §2](05-orchestration.md)), while **long-term memory** lives in a namespaced store (JSON documents under `namespace/key`, analogous to folders/files) that survives across threads ([LangGraph memory concepts](https://docs.langchain.com/oss/python/concepts/memory)). **LangMem** adds memory *managers* on top: LLM-driven extraction of new memories, updating/removing outdated ones, and consolidating/generalizing from accumulated conversation ([LangMem SDK launch](https://www.langchain.com/blog/langmem-sdk-launch)).
 
 ### 4.2 Commercial, product-level memory
 
@@ -159,11 +159,11 @@ Anthropic's approach is architecturally the most instructive because it treats m
 2. **The `memory` tool (API/Agent SDK)** — a client-side tool exposing a **file-style `/memories` directory** that Claude itself reads and writes via ordinary tool calls; the *application* owns the storage backend, Claude only issues file operations ([Memory tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)). Paired with **context editing** (auto-clearing stale tool results as the window fills), Anthropic reports **84% token savings and a 39% performance improvement** on a 100-turn benchmark task ([Advanced tool use announcement](https://www.anthropic.com/engineering/advanced-tool-use)).
 3. **Claude Code's auto-memory + `CLAUDE.md`** — plain markdown on disk, git-visible, human-readable project memory (the mechanism this very dossier session uses).
 
-A load-bearing transparency difference: **Claude tells the user when a memory is being used; ChatGPT does not** ("AI that remembers" comparison, [Notebookcheck, 2026](https://www.notebookcheck.net/AI-that-remembers-ChatGPT-Gemini-and-Claude-compared.1336513.0.html)) — a design choice with direct consequences for the trust and auditability concerns in [§6](14-ai-memory-architecture.md).
+A load-bearing transparency difference: **Claude tells the user when a memory is being used; ChatGPT does not** ("AI that remembers" comparison, [Notebookcheck, 2026](https://www.notebookcheck.net/AI-that-remembers-ChatGPT-Gemini-and-Claude-compared.1336513.0.html)) — a design choice with direct consequences for the trust and auditability concerns in [§6](16-ai-memory-architecture.md).
 
 ### 4.3 Interoperability: memory meets MCP
 
-Memory stores are increasingly exposed as **MCP servers** rather than bespoke SDKs, letting any MCP-speaking agent (Claude Code, Cursor, custom harnesses) read/write the same memory store through the extension fabric ([06](06-extension-layer.md)) instead of a proprietary API — Cognee, for instance, ships as an MCP-connectable service ([MCP & agent interoperability, 2026](https://orca.security/resources/blog/bringing-memory-to-ai-mcp-a2a-agent-context-protocols/)). This is the same "one fabric for new capabilities" principle from [00 §3](00-overview.md) applied to memory specifically: a memory backend change should not require rewriting every agent that reads from it.
+Memory stores are increasingly exposed as **MCP servers** rather than bespoke SDKs, letting any MCP-speaking agent (Claude Code, Cursor, custom harnesses) read/write the same memory store through the extension fabric ([08](08-extension-layer.md)) instead of a proprietary API — Cognee, for instance, ships as an MCP-connectable service ([MCP & agent interoperability, 2026](https://orca.security/resources/blog/bringing-memory-to-ai-mcp-a2a-agent-context-protocols/)). This is the same "one fabric for new capabilities" principle from [00 §3](00-overview.md) applied to memory specifically: a memory backend change should not require rewriting every agent that reads from it.
 
 ## 5. Consolidation and forgetting
 
@@ -217,7 +217,7 @@ Facts change ("I moved to Seattle") but naive memory stores either never update 
 
 ### 6.3 Cross-user / cross-session leakage and privacy
 
-Shared memory stores in multi-tenant deployments risk one user's facts surfacing in another's session — a blast-radius concern that compounds the multi-tenancy problem already covered at the platform-services layer ([15 §5](15-platform-services.md)). Information-theoretic approaches to bounding what a sequential multi-agent system can leak are an active research direction ([Information-Theoretic Privacy Control, arXiv 2603.05520](https://arxiv.org/pdf/2603.05520)), and the practical baseline mitigation is unglamorous but effective: **segment memory per tenant/user as a hard boundary**, not a soft filter applied at read time.
+Shared memory stores in multi-tenant deployments risk one user's facts surfacing in another's session — a blast-radius concern that compounds the multi-tenancy problem already covered at the platform-services layer ([17 §5](17-platform-services.md)). Information-theoretic approaches to bounding what a sequential multi-agent system can leak are an active research direction ([Information-Theoretic Privacy Control, arXiv 2603.05520](https://arxiv.org/pdf/2603.05520)), and the practical baseline mitigation is unglamorous but effective: **segment memory per tenant/user as a hard boundary**, not a soft filter applied at read time.
 
 ### 6.4 Retrieval precision decay at scale
 
@@ -237,11 +237,11 @@ Unlike a static QA benchmark, memory correctness is a moving target: the "right"
 | **MemoryCD** | Long-context user memory for lifelong, **cross-domain** personalization | — | Tests whether memory generalizes across task domains, not just within one | [arXiv 2603.25973](https://arxiv.org/pdf/2603.25973) |
 | **MemoryRewardBench** | Reward-model quality for judging long-term memory management decisions | — | Targets the *judge*, not just the memory system — evaluating evaluators | [arXiv 2601.11969](https://arxiv.org/pdf/2601.11969) |
 
-**Abstention** — knowing when *not* to claim a memory — is worth calling out specifically: LongMemEval treats it as a scored capability precisely because confidently hallucinating a false memory is worse than admitting uncertainty, mirroring the provenance/groundedness concerns already covered for RAG ([10 §3](10-rag-evaluation.md)).
+**Abstention** — knowing when *not* to claim a memory — is worth calling out specifically: LongMemEval treats it as a scored capability precisely because confidently hallucinating a false memory is worse than admitting uncertainty, mirroring the provenance/groundedness concerns already covered for RAG ([12 §3](12-rag-evaluation.md)).
 
 ## 8. Where this fits in the platform blueprint
 
-Memory is not a bolt-on service — it's the persistent half of the Data Plane ([16 §1](16-reference-architecture.md)), sitting alongside the checkpoint/event store and feeding the context manager every turn:
+Memory is not a bolt-on service — it's the persistent half of the Data Plane ([19 §1](19-reference-architecture.md)), sitting alongside the checkpoint/event store and feeding the context manager every turn:
 
 ```mermaid
 flowchart TB
@@ -256,7 +256,7 @@ flowchart TB
     MCP --> Mem
 ```
 
-Build-order placement: memory belongs in **Phase 2 (Scale)** of the roadmap ([16 §5](16-reference-architecture.md)) alongside tiered memory's first mention in orchestration — but the **governance controls** from §6 (provenance tagging, tenant segmentation, forgetting windows) should land no later than **Phase 3**, when the platform first serves multiple tenants, not retrofitted after an incident.
+Build-order placement: memory belongs in **Phase 2 (Scale)** of the roadmap ([19 §5](19-reference-architecture.md)) alongside tiered memory's first mention in orchestration — but the **governance controls** from §6 (provenance tagging, tenant segmentation, forgetting windows) should land no later than **Phase 3**, when the platform first serves multiple tenants, not retrofitted after an incident.
 
 ## 9. Design checklist
 
@@ -267,6 +267,6 @@ Build-order placement: memory belongs in **Phase 2 (Scale)** of the roadmap ([16
 - [ ] **Consolidation and forgetting** are governed, evaluated operations — not silent background deletion.
 - [ ] Facts that change over time use **bi-temporal or invalidate-don't-delete** semantics where "what did we believe then" matters.
 - [ ] The system is evaluated against **temporal, multi-hop, and abstention** test cases, not just single-turn recall.
-- [ ] Memory is exposed through the **same extension fabric** ([06](06-extension-layer.md)) as other capabilities, so backend changes don't require rewriting every calling agent.
+- [ ] Memory is exposed through the **same extension fabric** ([08](08-extension-layer.md)) as other capabilities, so backend changes don't require rewriting every calling agent.
 
-→ Continue to [Platform Services](15-platform-services.md) for the production ring, or the capstone: [Reference Architecture](16-reference-architecture.md) · sources indexed in the [Bibliography](18-bibliography.md).
+→ Continue to [Platform Services](17-platform-services.md) for the production ring, or the capstone: [Reference Architecture](19-reference-architecture.md) · sources indexed in the [Bibliography](21-bibliography.md).

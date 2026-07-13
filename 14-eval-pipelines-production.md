@@ -1,8 +1,8 @@
-# 12 · Eval Pipelines & Production — Treating Evals as CI/CD and Production as the Test Set
+# 14 · Eval Pipelines & Production — Treating Evals as CI/CD and Production as the Test Set
 
-> **Evals are software artifacts, not research rituals.** A prompt change is a code change: it goes through a PR, runs against a versioned golden dataset, gets compared to a baseline with real statistics, and is blocked or shipped by a regression gate — then production traffic becomes the ongoing test set through implicit signals, A/B tests, and canary rollouts. This doc supplies the operational machinery for the three-tier system and production-to-fix loop defined in [07 §2–3](07-evaluation-observability.md): pipelines, datasets, versioning, statistics, online evaluation, and the 2026 platform landscape.
+> **Evals are software artifacts, not research rituals.** A prompt change is a code change: it goes through a PR, runs against a versioned golden dataset, gets compared to a baseline with real statistics, and is blocked or shipped by a regression gate — then production traffic becomes the ongoing test set through implicit signals, A/B tests, and canary rollouts. This doc supplies the operational machinery for the three-tier system and production-to-fix loop defined in [09 §2–3](09-evaluation-observability.md): pipelines, datasets, versioning, statistics, online evaluation, and the 2026 platform landscape.
 
-Related: [Evaluation & Observability](07-evaluation-observability.md) · [Eval Foundations](08-eval-foundations.md) · [Eval Metrics](09-eval-metrics.md) · [RAG Evaluation](10-rag-evaluation.md) · [Agent Evaluation](11-agent-evaluation.md) · [Advanced Eval & Program](13-eval-advanced-and-program.md)
+Related: [Evaluation & Observability](09-evaluation-observability.md) · [Eval Foundations](10-eval-foundations.md) · [Eval Metrics](11-eval-metrics.md) · [RAG Evaluation](12-rag-evaluation.md) · [Agent Evaluation](13-agent-evaluation.md) · [Advanced Eval & Program](15-eval-advanced-and-program.md)
 
 ---
 
@@ -53,7 +53,7 @@ The load-bearing details:
 - **Thresholds live in code, not heads.** Every metric gets an explicit floor (`faithfulness >= 0.85`) and an explicit *regression tolerance* vs the baseline (`delta >= -0.02`), reviewed like any other config. Absolute floors catch decay; deltas catch the change under review.
 - **Reports are PR artifacts.** The action uploads the full run (scores, traces, judge rationales) as a build artifact and posts a summary comment: which cases improved, which regressed, by how much — so review happens on evidence, not vibes ([Kinde: CI/CD for evals in GitHub Actions](https://www.kinde.com/learn/ai-for-software-engineering/ai-devops/ci-cd-for-evals-running-prompt-and-agent-regression-tests-in-github-actions/)).
 - **Two lanes.** Deterministic checks (schema validity, tool-call shape, exact-match subsets) run on every push in seconds; the full LLM-judge sweep runs on PR-ready and nightly against the versioned dataset — the judge lane is too slow and costly for every keystroke ([Pragmatic Engineer: a pragmatic guide to LLM evals](https://newsletter.pragmaticengineer.com/p/evals)).
-- **The gate is the same gate as [07 §3](07-evaluation-observability.md)** — whether the change came from an engineer or an automated improvement proposer. CI is simply where the gate physically lives.
+- **The gate is the same gate as [09 §3](09-evaluation-observability.md)** — whether the change came from an engineer or an automated improvement proposer. CI is simply where the gate physically lives.
 
 The market read this as inevitable: eval tooling became central enough that OpenAI acquired promptfoo in early 2026 ([Braintrust, CI/CD eval tools review](https://www.braintrust.dev/articles/best-ai-evals-tools-cicd-2025)).
 
@@ -63,13 +63,13 @@ The eval suite is only as good as the dataset behind it — and a golden dataset
 
 | Dimension | Practice |
 |-----------|----------|
-| **Sources** | Three, blended: (1) **production traces** — sampled failures and representative successes from [07 §3](07-evaluation-observability.md)'s loop, PII-scrubbed; (2) **expert-written** cases encoding known edge cases and policy requirements; (3) **synthetic expansion** for coverage of rare slices (generation techniques → [13 §1](13-eval-advanced-and-program.md)) ([Maxim: building a golden dataset](https://www.getmaxim.ai/articles/building-a-golden-dataset-for-ai-evaluation-a-step-by-step-guide/)) |
+| **Sources** | Three, blended: (1) **production traces** — sampled failures and representative successes from [09 §3](09-evaluation-observability.md)'s loop, PII-scrubbed; (2) **expert-written** cases encoding known edge cases and policy requirements; (3) **synthetic expansion** for coverage of rare slices (generation techniques → [15 §1](15-eval-advanced-and-program.md)) ([Maxim: building a golden dataset](https://www.getmaxim.ai/articles/building-a-golden-dataset-for-ai-evaluation-a-step-by-step-guide/)) |
 | **Size** | Start 20–50 (per [§1](#1-evals-as-cicd)), grow toward low hundreds per capability surface; past ~500 cases per suite, prefer stratified sampling per run over running everything |
 | **Stratification** | Tag every case by intent, difficulty, user segment, and failure mode; report scores *per slice*, not just the aggregate — an aggregate that holds while one slice collapses is the classic silent regression |
 | **Refresh cadence** | Quarterly minimum, plus event-triggered refresh on any model swap, prompt overhaul, or production incident ([TrustEvals](https://www.trustevals.ai/resources/golden-datasets-for-ai-evaluation)) |
 | **Review** | Dataset changes go through PR review like code: new cases need a rationale and a verified expected output; deletions need a justification. The dataset diff is part of the change history |
 
-**Guarding against overfitting to the golden set.** A static golden set decays two ways: the world drifts away from it, and the team quietly tunes *to* it. Known failure patterns: reusing few-shot examples from the prompt as eval cases, fine-tuning on data that overlaps the golden set, and iterating on a prompt until the eval passes — which optimizes the score, not the capability ([Galileo: beyond golden datasets](https://galileo.ai/blog/beyond-golden-datasets-static-evals-failures)). Countermeasures: keep a **held-out split** that engineers never see per-case results for; rotate a fraction of cases every refresh; and treat the continuous production-sampling tier ([07 §2](07-evaluation-observability.md), mechanics in §5 below) as the drift detector that the frozen set cannot be.
+**Guarding against overfitting to the golden set.** A static golden set decays two ways: the world drifts away from it, and the team quietly tunes *to* it. Known failure patterns: reusing few-shot examples from the prompt as eval cases, fine-tuning on data that overlaps the golden set, and iterating on a prompt until the eval passes — which optimizes the score, not the capability ([Galileo: beyond golden datasets](https://galileo.ai/blog/beyond-golden-datasets-static-evals-failures)). Countermeasures: keep a **held-out split** that engineers never see per-case results for; rotate a fraction of cases every refresh; and treat the continuous production-sampling tier ([09 §2](09-evaluation-observability.md), mechanics in §5 below) as the drift detector that the frozen set cannot be.
 
 ## 3. The versioning trifecta
 
@@ -79,7 +79,7 @@ An eval result is meaningless unless you can say *exactly what was measured*. Th
 2. **Model version** — the exact model snapshot ID (plus temperature/params), never an alias like `gpt-x-latest`; provider-side silent upgrades are a top cause of "nothing changed but scores moved."
 3. **Dataset version** — content-hashed snapshots of the golden set (DVC-style or platform-native), so last quarter's run can be re-executed against last quarter's cases ([Latitude: dataset version control](https://latitude.so/blog/best-practices-for-dataset-version-control)).
 
-Plus the axis teams forget: **the judge is part of the system under version control.** The judge model snapshot, judge prompt, and judge params must be pinned per run — changing the judge prompt can move scores more than changing the model being evaluated ([Reproducible AI](https://medium.com/the-modern-scientist/reproducible-ai-versioning-models-prompts-and-data-96dd0337af65); judge mechanics → [09](09-eval-metrics.md)).
+Plus the axis teams forget: **the judge is part of the system under version control.** The judge model snapshot, judge prompt, and judge params must be pinned per run — changing the judge prompt can move scores more than changing the model being evaluated ([Reproducible AI](https://medium.com/the-modern-scientist/reproducible-ai-versioning-models-prompts-and-data-96dd0337af65); judge mechanics → [11](11-eval-metrics.md)).
 
 Operationally: every eval run is an **experiment record** — `(prompt_vN, model_M, dataset_vK, judge_vJ) → scores + traces + config` — stored in an experiment tracker (Braintrust experiments, Langfuse runs, MLflow, W&B). That's what makes three comparisons possible from the same infrastructure: *same prompt across models* (model migration), *same model across prompts* (prompt iteration), and *same system across dataset versions* (drift in the world). Only ever vary one axis per comparison; a run that changes prompt and model together answers no question.
 
@@ -87,7 +87,7 @@ Operationally: every eval run is an **experiment record** — `(prompt_vN, model
 
 LLM systems are non-deterministic even at `temperature=0` — batching and floating-point non-associativity on GPUs produce measurably different outputs across identical calls ([Non-determinism of "deterministic" LLM settings, arXiv 2408.04667](https://arxiv.org/html/2408.04667v5)). And the judge adds its own noise. So a single eval run is a *sample*, not a measurement — the pipeline needs the same statistical hygiene a distributed-systems team applies to latency benchmarks:
 
-- **Run each case multiple times** (3–5 for gating decisions) and score the distribution — the same discipline [07 §2](07-evaluation-observability.md) demands for reliability, applied to the pipeline itself.
+- **Run each case multiple times** (3–5 for gating decisions) and score the distribution — the same discipline [09 §2](09-evaluation-observability.md) demands for reliability, applied to the pipeline itself.
 - **Put error bars on the aggregate.** Anthropic's statistical treatment shows how to compute standard errors on eval scores, use **paired differences** when comparing two variants on the same cases (dramatically tighter than comparing two independent means), and adjust for clustered cases — clustering alone can understate the true standard error by up to 3× ([Adding Error Bars to Evals, arXiv 2411.00640](https://arxiv.org/html/2411.00640v1)).
 - **A delta is real when its confidence interval excludes zero.** On a 200-case suite, a 1–2 point move is usually noise; the PR comment from §1 should render deltas *with* intervals so reviewers can't be fooled by leaderboard-style bolding of the highest number ([ibid.](https://arxiv.org/html/2411.00640v1)).
 
@@ -97,7 +97,7 @@ LLM systems are non-deterministic even at `temperature=0` — batching and float
 
 ## 5. Online / production evaluation
 
-Offline suites answer "did this change regress the cases we know about?" Production answers "is the system actually good for real users on real inputs?" — the two disagree often enough that mature teams instrument both and manage the gap explicitly ([Offline vs online LLM evaluation](https://qaskills.sh/blog/offline-vs-online-llm-evaluation-2026)). This section operationalizes tier 3 of [07 §2](07-evaluation-observability.md).
+Offline suites answer "did this change regress the cases we know about?" Production answers "is the system actually good for real users on real inputs?" — the two disagree often enough that mature teams instrument both and manage the gap explicitly ([Offline vs online LLM evaluation](https://qaskills.sh/blog/offline-vs-online-llm-evaluation-2026)). This section operationalizes tier 3 of [09 §2](09-evaluation-observability.md).
 
 **Explicit feedback is real but scarce.** Thumbs up/down is easy to ship and notoriously sparse — on the order of **1–3% of users** ever click, and the clickers skew toward the annoyed and the delighted, so the signal is both thin and biased ([Implementing feedback loops for LLMs](https://apxml.com/courses/mlops-for-large-models-llmops/chapter-5-llm-monitoring-observability-maintenance/llm-feedback-loops)). Use it for triage (a thumbs-down is a trace worth reading), never as the success-rate denominator.
 
@@ -128,11 +128,11 @@ flowchart LR
 
 For deliberate comparisons, run **A/B tests on prompts and models** via the gateway or prompt-management layer (Langfuse ships this natively): randomize per session, freeze the judge for the test's duration, prefer pairwise judging over absolute scores, and pre-register the metric and sample size like any product experiment ([Langfuse: prompt A/B testing](https://langfuse.com/docs/prompt-management/features/a-b-testing); [A/B testing LLM prompts, 2026](https://futureagi.com/blog/ab-testing-llm-prompts-best-practices-2026/)).
 
-**Closing the offline↔online gap.** The gap has two failure directions — offline-pass/online-fail (golden set doesn't cover reality) and offline-fail/online-fine (golden set is stale or over-strict). The mechanic that fixes both is the sampling pump: continuously sample production traces (uniformly *and* oversampling flagged ones — thumbs-down, retries, guardrail hits), score them asynchronously with the same judges as CI, and promote scored traces into the golden set through §2's review process. Every promoted case makes the offline suite a strictly better predictor of production — this is [07 §3](07-evaluation-observability.md)'s loop with plumbing attached.
+**Closing the offline↔online gap.** The gap has two failure directions — offline-pass/online-fail (golden set doesn't cover reality) and offline-fail/online-fine (golden set is stale or over-strict). The mechanic that fixes both is the sampling pump: continuously sample production traces (uniformly *and* oversampling flagged ones — thumbs-down, retries, guardrail hits), score them asynchronously with the same judges as CI, and promote scored traces into the golden set through §2's review process. Every promoted case makes the offline suite a strictly better predictor of production — this is [09 §3](09-evaluation-observability.md)'s loop with plumbing attached.
 
 ## 6. Observability platform landscape 2026 — deeper than 07's table
 
-[07 §4](07-evaluation-observability.md) gave the four-row strategic view; here is the operating comparison a platform leader actually decides with ([Confident AI: top 7 LLM observability tools](https://www.confident-ai.com/knowledge-base/compare/top-7-llm-observability-tools); [Laminar: Langfuse alternatives 2026](https://laminar.sh/article/langfuse-alternatives-2026); [Firecrawl: best LLM observability tools](https://www.firecrawl.dev/blog/best-llm-observability-tools)):
+[09 §4](09-evaluation-observability.md) gave the four-row strategic view; here is the operating comparison a platform leader actually decides with ([Confident AI: top 7 LLM observability tools](https://www.confident-ai.com/knowledge-base/compare/top-7-llm-observability-tools); [Laminar: Langfuse alternatives 2026](https://laminar.sh/article/langfuse-alternatives-2026); [Firecrawl: best LLM observability tools](https://www.firecrawl.dev/blog/best-llm-observability-tools)):
 
 | Platform | Model | Center of gravity | Self-host | Pricing shape | Distinctive strength |
 |----------|-------|-------------------|-----------|---------------|---------------------|
@@ -146,9 +146,9 @@ For deliberate comparisons, run **A/B tests on prompts and models** via the gate
 
 **Build-vs-buy for a platform-engineering leader.** The decision decomposes cleanly because the stack has three layers with different economics:
 
-1. **Instrumentation — never build, never buy: standardize.** Emit OTel GenAI / OpenLLMetry spans ([07 §1](07-evaluation-observability.md)); this is the layer where lock-in lives, and the standard makes every backend swappable.
+1. **Instrumentation — never build, never buy: standardize.** Emit OTel GenAI / OpenLLMetry spans ([09 §1](09-evaluation-observability.md)); this is the layer where lock-in lives, and the standard makes every backend swappable.
 2. **Trace storage & viewing — buy or self-host OSS.** This is commodity infrastructure with real operational weight (ingest, retention, search); Langfuse or Phoenix self-hosted covers data-residency and cost-sensitivity, cloud versions cover everyone else. Building it yourself recreates a Grafana-class product with no differentiation.
-3. **Eval workflow — the real decision.** Buy eval-native (Braintrust-style) if shipping AI features is core business and the team will live in the trace→dataset→experiment loop daily — the integration is what you're paying for. Choose OSS (Langfuse/Phoenix + DeepEval/promptfoo in CI) when you need self-host control, have platform engineers to own it, or your eval logic is deeply custom (agent trajectories, [11](11-agent-evaluation.md)). The only layer worth *building* is your domain-specific scorers and the golden-dataset governance of §2 — that's proprietary judgment, not infrastructure.
+3. **Eval workflow — the real decision.** Buy eval-native (Braintrust-style) if shipping AI features is core business and the team will live in the trace→dataset→experiment loop daily — the integration is what you're paying for. Choose OSS (Langfuse/Phoenix + DeepEval/promptfoo in CI) when you need self-host control, have platform engineers to own it, or your eval logic is deeply custom (agent trajectories, [13](13-agent-evaluation.md)). The only layer worth *building* is your domain-specific scorers and the golden-dataset governance of §2 — that's proprietary judgment, not infrastructure.
 
 Decision heuristics: data-residency or regulated workloads → self-host OSS lane; LangChain-committed stack → LangSmith; eval-first culture with budget → Braintrust; gateway needs (cost controls, caching, key management) → Helicone in front of any of the above; and in every case, instrumentation stays OTel so the answer can change later without a rewrite.
 
@@ -167,4 +167,4 @@ Decision heuristics: data-residency or regulated workloads → self-host OSS lan
 - [ ] A **sampling pump** continuously scores production traces and promotes them into the golden set — the offline↔online gap is actively managed.
 - [ ] Platform stack: **OTel instrumentation (standard) + trace backend (buy/self-host) + eval workflow (the deliberate build-vs-buy call)**; only domain scorers and dataset governance are built in-house.
 
-→ Continue to [Advanced Eval & Program](13-eval-advanced-and-program.md).
+→ Continue to [Advanced Eval & Program](15-eval-advanced-and-program.md).

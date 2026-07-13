@@ -2,7 +2,7 @@
 
 > **Pillar ①.** The harness is everything around the model that turns a stateless token predictor into an agent: the **loop** that drives it, the **tools** it can call, the **prompt scaffolding** that frames each turn, the **execution environments** it acts in, and the **capability primitives** it composes. This is where most production reliability is won or lost.
 
-Related: [Research Foundations](01-research-foundations.md) · [Orchestration](04-orchestration.md) · [Extension Layer](06-extension-layer.md)
+Related: [Research Foundations](01-research-foundations.md) · [Orchestration](05-orchestration.md) · [Extension Layer](08-extension-layer.md)
 
 ---
 
@@ -69,7 +69,7 @@ stateDiagram-v2
 | **Turn budget** | Cap steps/tokens/wallclock; escalate or summarize on exhaustion |
 | **Tool-call validation** | Validate args against schema *before* dispatch; reject/repair malformed calls |
 | **Verification gate** | Run explicit success checks (tests, assertions, judge) before finalizing |
-| **Recovery** | Catch tool/network errors; resume from last checkpoint, don't restart ([05](05-guardrails-reliability.md)) |
+| **Recovery** | Catch tool/network errors; resume from last checkpoint, don't restart ([06](06-guardrails-reliability.md)) |
 | **Continuity** | Detect premature-exit ("context anxiety"); reinject intent (Ralph Loop, [01 §2.3](01-research-foundations.md)) |
 
 ## 3. Capability primitives
@@ -80,10 +80,10 @@ A small, composable set of primitives keeps the surface area testable. Most harn
 - **write** — persist an artifact (file, note, memory entry).
 - **exec** — run code/commands in a sandbox ([§5](#5-execution-environments)).
 - **search** — query an index/web/repo to *find* before reading (cheaper than dumping everything into context).
-- **delegate** — spawn a sub-agent with an isolated context for a sub-task ([04](04-orchestration.md)).
-- **ask** — escalate to a human for a decision the agent shouldn't make alone ([05](05-guardrails-reliability.md)).
+- **delegate** — spawn a sub-agent with an isolated context for a sub-task ([05](05-orchestration.md)).
+- **ask** — escalate to a human for a decision the agent shouldn't make alone ([06](06-guardrails-reliability.md)).
 
-Everything else (a Jira ticket, a SQL query, a browser click) is a *tool* exposed through the extension layer ([06](06-extension-layer.md)) and ultimately reduces to these primitives. Keeping the primitive set small is a deliberate KISS choice: fewer things to secure, validate, and evaluate.
+Everything else (a Jira ticket, a SQL query, a browser click) is a *tool* exposed through the extension layer ([08](08-extension-layer.md)) and ultimately reduces to these primitives. Keeping the primitive set small is a deliberate KISS choice: fewer things to secure, validate, and evaluate.
 
 ## 4. Prompt scaffolding
 
@@ -102,26 +102,21 @@ Principles: keep scaffolding **versioned and evaluated** (it's code, not prose y
 
 ## 5. Execution environments
 
-`exec` is the highest-risk, highest-value primitive. Agent-generated code must run in a **sandbox** with isolation, resource limits, and monitoring — Docker or gVisor-class isolation, capped CPU/memory/time, least-privilege network and filesystem ([06 §sandboxing](06-extension-layer.md)). The 2026 trend is **code execution *as* the tool interface**: rather than exposing dozens of tool schemas, expose MCP servers as code APIs and let the agent *write code* that calls them, loading only what it needs and processing data inside the sandbox ([Anthropic — Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)). This cuts token usage and latency dramatically and is detailed in [06 §2](06-extension-layer.md).
+`exec` is the highest-risk, highest-value primitive. Agent-generated code must run in a **sandbox** with isolation, resource limits, and monitoring — Docker or gVisor-class isolation, capped CPU/memory/time, least-privilege network and filesystem ([08 §sandboxing](08-extension-layer.md)). The 2026 trend is **code execution *as* the tool interface**: rather than exposing dozens of tool schemas, expose MCP servers as code APIs and let the agent *write code* that calls them, loading only what it needs and processing data inside the sandbox ([Anthropic — Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)). This cuts token usage and latency dramatically and is detailed in [08 §2](08-extension-layer.md).
 
 ## 6. Context assembly (the per-turn decision)
 
-The context manager is arguably the most important harness component. Each turn it must fit **system + policy + tools + memory + history + observations** into a finite window without triggering context rot ([01 §3](01-research-foundations.md)). Strategies:
-
-- **Retrieve, don't dump.** Pull only the memory/notes relevant to the current step ([04 §1](04-orchestration.md)).
-- **Selective tool exposure.** Show the model only the tools plausibly needed for the current phase.
-- **Compaction on pressure.** Summarize-and-reinitialize when nearing the limit ([01 §3.2](01-research-foundations.md)).
-- **Externalize state.** Push durable facts to notes/memory so the window holds *working set*, not *everything*.
+The context manager is arguably the most important harness component. Each turn it must fit **system + policy + tools + memory + history + observations** into a finite window without triggering context rot ([01 §3](01-research-foundations.md)). The core rules: **retrieve, don't dump**; **expose tools selectively**; **compact under pressure**; **externalize durable state** to notes/memory. The full treatment — cache-aware window layout, per-source token budgets, the write/select/compress/isolate strategies, and the failure taxonomy — is the next document: [Context Engineering](04-context-engineering.md).
 
 ## 7. Harness design checklist
 
 - [ ] Loop is an explicit, observable **PEV state machine**, not an implicit ReAct stream.
 - [ ] Every tool call is **schema-validated** before dispatch.
 - [ ] A distinct **Verify** phase gates finalization with concrete success criteria.
-- [ ] State is **checkpointed** at each transition; recovery resumes, never restarts ([04](04-orchestration.md), [05](05-guardrails-reliability.md)).
-- [ ] Prompt scaffolding is **versioned and evaluated** like code ([07](07-evaluation-observability.md)).
-- [ ] `exec` runs only in a **sandbox** with resource limits ([06](06-extension-layer.md)).
+- [ ] State is **checkpointed** at each transition; recovery resumes, never restarts ([05](05-orchestration.md), [06](06-guardrails-reliability.md)).
+- [ ] Prompt scaffolding is **versioned and evaluated** like code ([09](09-evaluation-observability.md)).
+- [ ] `exec` runs only in a **sandbox** with resource limits ([08](08-extension-layer.md)).
 - [ ] Context assembly **retrieves selectively** and **compacts under pressure**.
 - [ ] Capability primitives are a **small, composable** set.
 
-→ Continue to [Orchestration](04-orchestration.md).
+→ Continue to [Context Engineering](04-context-engineering.md).

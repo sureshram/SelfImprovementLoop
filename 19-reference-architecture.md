@@ -1,6 +1,6 @@
-# 16 · Reference Architecture — The Whole Platform, and the Flywheel
+# 19 · Reference Architecture — The Whole Platform, and the Flywheel
 
-> This is the synthesis: the five pillars assembled into one platform, an end-to-end trace of a long-horizon task moving through it, the **self-improvement flywheel** that makes the system get better over time, and a build-order roadmap. The production ring *around* this runtime — model gateway, identity, secrets, tenancy, sessions, agent registry, durable jobs, cost & data governance — is [15 · Platform Services](15-platform-services.md). Read [00](00-overview.md)–[07](07-evaluation-observability.md) first; this ties them together.
+> This is the synthesis: the five pillars assembled into one platform, an end-to-end trace of a long-horizon task moving through it, the **self-improvement flywheel** that makes the system get better over time, and a build-order roadmap. The production ring *around* this runtime — model gateway, identity, secrets, tenancy, sessions, agent registry, durable jobs, cost & data governance — is [15 · Platform Services](17-platform-services.md). Read [00](00-overview.md)–[09](09-evaluation-observability.md) first; this ties them together.
 
 Related: every prior doc. This is the capstone.
 
@@ -8,7 +8,7 @@ Related: every prior doc. This is the capstone.
 
 ## 1. The platform blueprint
 
-Four planes plus the model, instrumented by a fifth (observability) that cuts across all of them — and wrapped by the **platform-services ring** ([15](15-platform-services.md)), which every external interaction crosses.
+Four planes plus the model, instrumented by a fifth (observability) that cuts across all of them — and wrapped by the **platform-services ring** ([17](17-platform-services.md)), which every external interaction crosses.
 
 ```mermaid
 flowchart TB
@@ -24,11 +24,11 @@ flowchart TB
 
     subgraph DP["Data Plane — ② State & Memory"]
         Ckpt["Checkpoint / event store"]
-        Mem["Tiered memory<br/>working·episodic·semantic·procedural [14]"]
+        Mem["Tiered memory<br/>working·episodic·semantic·procedural [16]"]
         RAG["RAG — indexing pipeline<br/>· retrieval + rerank"]
     end
 
-    subgraph PS["Platform Services ring — ⑥ [15]"]
+    subgraph PS["Platform Services ring — ⑥ [17]"]
         APIs["Session / API surface"]
         IAM["Identity & access"]
         GW["Model gateway"]
@@ -86,11 +86,11 @@ flowchart TB
 | Plane | Pillars | Responsibility |
 |-------|---------|----------------|
 | **Control** | ① ② | Drive the loop, assemble context, decompose & orchestrate |
-| **Data** | ② | Durable state, checkpoints, tiered memory ([deep dive: 14](14-ai-memory-architecture.md)) |
+| **Data** | ② | Durable state, checkpoints, tiered memory ([deep dive: 14](16-ai-memory-architecture.md)) |
 | **Reliability** | ③ | Guard input/runtime/output, recover from failure |
 | **Extension fabric** | ④ | Typed, sandboxed access to the world via MCP |
 | **Observability spine** | ⑤ | Trace everything, evaluate, gate changes |
-| **Platform services ring** | ⑥ ([15](15-platform-services.md)) | Gateway, identity, secrets, tenancy, sessions, agent registry, jobs, cost & data governance |
+| **Platform services ring** | ⑥ ([17](17-platform-services.md)) | Gateway, identity, secrets, tenancy, sessions, agent registry, jobs, cost & data governance |
 
 ## 2. End-to-end: a long-horizon task
 
@@ -135,7 +135,7 @@ sequenceDiagram
     Note over T: every span traced → evals → regression gate
 ```
 
-Note how each pillar earns its place: without the **input guardrail** the task is under-specified (the #1 failure mode, [05 §1.2](05-guardrails-reliability.md)); without **checkpoints** a crash restarts from zero; without **sub-agent contracts** the orchestrator sprawls; without **compaction** the window rots; without **provenance** you can't trust the output; without **traces** none of it is measurable.
+Note how each pillar earns its place: without the **input guardrail** the task is under-specified (the #1 failure mode, [06 §1.2](06-guardrails-reliability.md)); without **checkpoints** a crash restarts from zero; without **sub-agent contracts** the orchestrator sprawls; without **compaction** the window rots; without **provenance** you can't trust the output; without **traces** none of it is measurable.
 
 ## 3. The self-improvement flywheel
 
@@ -143,11 +143,11 @@ The platform's reason for being: it improves itself over time, **bounded by the 
 
 ```mermaid
 flowchart LR
-    Run["Agents run<br/>(production + evals)"] --> Obs["Observe<br/>(traces, [07])"]
+    Run["Agents run<br/>(production + evals)"] --> Obs["Observe<br/>(traces, [09])"]
     Obs --> Detect["Detect regressions /<br/>failure modes / drift"]
     Detect --> Propose["Propose improvement<br/>loop · prompt · tool · memory<br/>(human OR RSI proposer [01])"]
-    Propose --> Gate{"Regression gate<br/>[07] — same gate for<br/>human & machine"}
-    Gate -->|pass| Promote["Promote<br/>(version, deploy,<br/>compile if stable [05])"]
+    Propose --> Gate{"Regression gate<br/>[09] — same gate for<br/>human & machine"}
+    Gate -->|pass| Promote["Promote<br/>(version, deploy,<br/>compile if stable [06])"]
     Gate -->|fail| Propose
     Promote --> Run
     classDef hot fill:#fee,stroke:#c66;
@@ -158,7 +158,7 @@ This is RSI ([01 §1](01-research-foundations.md)) made operational and safe:
 
 - **What can improve automatically (low risk):** contexts/playbooks (ACE-style procedural memory, [01 §1.2](01-research-foundations.md)), prompt scaffolding, tool selection, sub-agent contracts, decomposition strategies.
 - **What stays human-gated (high risk):** core safety/policy logic, irreversible-action permissions, the eval gate itself.
-- **The invariant:** *every* change — whether a human edited a prompt or an RSI proposer rewrote a playbook — passes the **same regression gate** ([07 §3](07-evaluation-observability.md)) before promotion. The Darwin-Gödel archive pattern ([01 §1.2](01-research-foundations.md)) is a natural fit: keep an archive of agent/playbook variants, evolve openly, promote only gate-passers.
+- **The invariant:** *every* change — whether a human edited a prompt or an RSI proposer rewrote a playbook — passes the **same regression gate** ([09 §3](09-evaluation-observability.md)) before promotion. The Darwin-Gödel archive pattern ([01 §1.2](01-research-foundations.md)) is a natural fit: keep an archive of agent/playbook variants, evolve openly, promote only gate-passers.
 
 ## 4. Key design decisions & trade-offs
 
@@ -166,10 +166,10 @@ This is RSI ([01 §1](01-research-foundations.md)) made operational and safe:
 |----------|--------|-----------|
 | Loop style | **PEV phase-gate** over raw ReAct | More structure/latency; far better observability & recovery |
 | State | **Checkpointed/event-sourced** | Storage + complexity; enables resume-not-restart |
-| Multi-agent | **Only when parallelism/isolation pays** | ~15× tokens ([04 §3.2](04-orchestration.md)); 90%+ gains when warranted |
+| Multi-agent | **Only when parallelism/isolation pays** | ~15× tokens ([05 §3.2](05-orchestration.md)); 90%+ gains when warranted |
 | Tool interface | **Code-execution-with-MCP** | Sandbox complexity; big token/latency savings |
 | Improvement | **Bounded RSI behind eval gate** | Slower than free self-modify; safe & regression-proof |
-| Stable workflows | **Compile to deterministic code** ([05 §4](05-guardrails-reliability.md)) | Less flexibility; maximal reliability where it counts |
+| Stable workflows | **Compile to deterministic code** ([06 §4](06-guardrails-reliability.md)) | Less flexibility; maximal reliability where it counts |
 | Instrumentation | **OTel GenAI conventions** | Upfront wiring; vendor-neutral, swappable backends |
 
 ## 5. Build-order roadmap
@@ -184,7 +184,7 @@ flowchart LR
 
 Rationale: **observability and the loop come first** (you can't improve what you can't see, and the loop is where reliability lives). Reliability before scale (a fast way to fail in parallel is not progress). The extension fabric once the core is trustworthy. The self-improvement flywheel **last** — it depends on a working regression gate, which depends on everything before it.
 
-The platform-services ring slots into these phases rather than extending them ([15 §11](15-platform-services.md)): **gateway + secrets in Phase 0–1** (cheap early, painful to retrofit), **sessions/API + job infrastructure in Phase 2**, **tenancy + agent identity + registry in Phase 3**, and **cost/data-governance hardening alongside the Phase 4 flywheel** — the registry is where gate-passing versions get promoted.
+The platform-services ring slots into these phases rather than extending them ([17 §11](17-platform-services.md)): **gateway + secrets in Phase 0–1** (cheap early, painful to retrofit), **sessions/API + job infrastructure in Phase 2**, **tenancy + agent identity + registry in Phase 3**, and **cost/data-governance hardening alongside the Phase 4 flywheel** — the registry is where gate-passing versions get promoted.
 
 ## 6. Deployment & scaling view
 
@@ -203,6 +203,6 @@ flowchart TB
     class STATE,MEMDB,SEC store;
 ```
 
-Horizontal scaling is **stateless agent workers over shared durable stores**: clients hold resumable streams against the API/session layer ([15 §6](15-platform-services.md)), workers pull tasks from the durable queue ([15 §8](15-platform-services.md)), hydrate state from the checkpoint store, retrieve from the memory store, call models through the gateway ([15 §2](15-platform-services.md)), and act through the MCP fleet inside sandbox pools with runtime-injected credentials ([15 §4](15-platform-services.md)) — emitting traces throughout. Because state lives outside the worker, any worker can resume any task after a crash — the operational expression of "checkpoint everything" ([04 §2](04-orchestration.md), [05 §3](05-guardrails-reliability.md)). Every store and queue in this view is tenant-partitioned ([15 §5](15-platform-services.md)).
+Horizontal scaling is **stateless agent workers over shared durable stores**: clients hold resumable streams against the API/session layer ([17 §6](17-platform-services.md)), workers pull tasks from the durable queue ([17 §8](17-platform-services.md)), hydrate state from the checkpoint store, retrieve from the memory store, call models through the gateway ([17 §2](17-platform-services.md)), and act through the MCP fleet inside sandbox pools with runtime-injected credentials ([17 §4](17-platform-services.md)) — emitting traces throughout. Because state lives outside the worker, any worker can resume any task after a crash — the operational expression of "checkpoint everything" ([05 §2](05-orchestration.md), [06 §3](06-guardrails-reliability.md)). Every store and queue in this view is tenant-partitioned ([17 §5](17-platform-services.md)).
 
-→ Reference material: [Benchmarks Appendix](17-benchmarks-appendix.md) · [Bibliography](18-bibliography.md).
+→ Reference material: [Benchmarks Appendix](20-benchmarks-appendix.md) · [Bibliography](21-bibliography.md).
