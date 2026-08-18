@@ -70,3 +70,8 @@ First-class systems identified in review but not yet promoted to their own docum
 7. **The Improvement Engine** — automated prompt/loop optimization (DSPy/GEPA-class) that mechanically closes the flywheel; today only conceptual in [01](01-research-foundations.md) and [19 §3](19-reference-architecture.md).
 
 > **Provenance & scope.** Every non-obvious claim links to a source in the document and in [21-bibliography](21-bibliography.md). Nothing here is sent to external services — it is a local set of files.
+
+## Additional References
+
+ 1. [Harness Design](https://lilianweng.github.io/posts/2026-07-04-harness/#workflow-design)
+ 2. [AI Agents](https://docs.haystack.deepset.ai/docs/intro)

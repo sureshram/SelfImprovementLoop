@@ -39,11 +39,11 @@ Four problems, all stemming from the same root — a model's weights are a **fro
 
 **Why not just fine-tune, or use a huge context window?**
 
-| Approach | Best for | Weakness |
-|----------|----------|----------|
-| **Fine-tuning** | Teaching *style, format, skills* | Expensive to refresh; bakes data into weights (governance risk); still hallucinates facts |
-| **Long context** ("stuff everything in") | Small, stable corpora | Cost/latency scale with tokens; **context rot** — recall degrades as the window fills ([01 §3](01-research-foundations.md)) |
-| **RAG** | Large, changing, access-controlled knowledge | Adds moving parts (this doc's §4) |
+| Approach                                 | Best for                                     | Weakness                                                                                                                    |
+| ---------------------------------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| **Fine-tuning**                          | Teaching *style, format, skills*             | Expensive to refresh; bakes data into weights (governance risk); still hallucinates facts                                   |
+| **Long context** ("stuff everything in") | Small, stable corpora                        | Cost/latency scale with tokens; **context rot** — recall degrades as the window fills ([01 §3](01-research-foundations.md)) |
+| **RAG**                                  | Large, changing, access-controlled knowledge | Adds moving parts (this doc's §4)                                                                                           |
 
 In practice the three combine: fine-tune for behavior, RAG for knowledge, and keep the context window for *working* state. RAG is also not only an app pattern — inside the platform, the **semantic memory tier is internal RAG** over the agent's own accumulated knowledge ([05 §1](05-orchestration.md)).
 
