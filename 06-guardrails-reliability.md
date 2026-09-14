@@ -47,11 +47,11 @@ flowchart TB
     G3 --> out["Output"]
 ```
 
-| Layer | Mechanisms |
-|-------|------------|
-| **Input** | Sanitize/validate; detect prompt injection; **resolve under-specification** before acting (the #1 failure source) |
+| Layer       | Mechanisms                                                                                                                                                                                                                                                                                      |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Input**   | Sanitize/validate; detect prompt injection; **resolve under-specification** before acting (the #1 failure source)                                                                                                                                                                               |
 | **Runtime** | Action allow/deny lists; least-privilege tool/scopes ([08](08-extension-layer.md)); rate & resource limits; **probabilistic runtime monitoring** of agent behavior ([ProbGuard, arXiv 2508.00500](https://arxiv.org/pdf/2508.00500)); human-in-the-loop gate for irreversible/high-risk actions |
-| **Output** | Verify claims against retrieved evidence (semantic provenance); check execution followed authorized steps (procedural provenance); schema/format validation |
+| **Output**  | Verify claims against retrieved evidence (semantic provenance); check execution followed authorized steps (procedural provenance); schema/format validation                                                                                                                                     |
 
 ### 2.1 Provenance: semantic + procedural
 

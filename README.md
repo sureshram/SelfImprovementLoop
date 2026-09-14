@@ -75,3 +75,5 @@ First-class systems identified in review but not yet promoted to their own docum
 
  1. [Harness Design](https://lilianweng.github.io/posts/2026-07-04-harness/#workflow-design)
  2. [AI Agents](https://docs.haystack.deepset.ai/docs/intro)
+ 3. Using company knowledge base document retrieval as an example explain AI trade-offs (cost, latency, accuracy, compliance): https://chatgpt.com/c/6a8dfca2-9f38-83e8-a69e-2992b49ad36c
+ 4. MCP: https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/cli
